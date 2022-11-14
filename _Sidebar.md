@@ -5,7 +5,7 @@
 - **[Code style]()**
     - [C++ code style](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp--code-style)
 - **[Compile guide](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-guide)**
-    - **[v1.0](https://github.com/PaddlePaddle/FlyCV/wiki/compile-guide-v1.0)**
+    - [v1.0](https://github.com/PaddlePaddle/FlyCV/wiki/compile-guide-v1.0)
 - **[Code development]()**
 ### [Usage]()
 - **[API Documents]()**
