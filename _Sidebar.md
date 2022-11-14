@@ -4,13 +4,15 @@
 - **[Workflow]()**
 - **[Code style]()**
     - [C++ code style](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp--code-style)
-
 - <details close> 
   <summary><b><a href="https://github.com/PaddlePaddle/FlyCV/wiki/Compile-guide">Compile guide</a></b></summary>
         <ul><li><a href="https://github.com/PaddlePaddle/FlyCV/wiki/compile-guide-v1.0">v1.0</a></li></ul>
 </details>
-   
+
 - **[Code development]()**
+
 ### [Usage]()
-- **[API Documents]()**
-    - [v1.0](https://github.com/PaddlePaddle/FlyCV/wiki/API-v1.0)
+- <details close> 
+  <summary><b><a href="">API documents</a></b></summary>
+        <ul><li><a href="https://github.com/PaddlePaddle/FlyCV/wiki/API-v1.0">v1.0</a></li></ul>
+</details>
