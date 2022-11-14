@@ -1,180 +1,106 @@
-For easy compilation, we provide docker images for different platforms, you can also compile it on your local machine without docker.
-
-
-Go to install docker（optional）: [Docker Installation](https://www.docker.com/)
-
-### Contents
-
-- <a href="#compile-options">:bulb: Compile Options Support</a>
-  - <a href="#function-compile-options">:round_pushpin: Function compile options</a>
-  - <a href="#cpu-compile-options">:round_pushpin: CPU optimization compile options</a>
-  - <a href="#other-compile-options">:round_pushpin: Other compile options</a>
-
-- <a href="#android">:bulb: Compile Android Libraries</a>
-
-- <a href="#armlinux">:bulb: Compile Armlinux Libraries</a>
-
-- <a href="#macos">:bulb: Compile MacOS (x86 & arm) Libraries</a>
-
-- <a href="#windows">:bulb: Compile Windows Libraries</a>
-
-- <a href="#linux">:bulb: Compile Linux Libraries</a>
-
-<br>
-
-### <span id="compile-options">Compile Options Support</span>
-#### <span id="function-compile-options">Function compile options</span>
-|compile options|default|description|
-|:--|:--:|:--|
-|:card_index_dividers: BUILD_FCV_CORE|ON|core functions cannot be turned off|
-|:card_index_dividers: BUILD_FCV_IMG_TRANSFORM|ON|image transform functions|
-|:page_with_curl: WITH_FCV_COLOR_CONVERT|ON|supports frequently used color space conversion functions|
-|:page_with_curl: WITH_FCV_RESIZE|ON|image resize|
-|:page_with_curl: WITH_FCV_WARP_AFFINE|ON|image affine transformation|
-|:page_with_curl: WITH_FCV_WARP_PERSPECTIVE|ON|image perspective transformation|
-|:page_with_curl: WITH_FCV_ROTATION|ON|image rotation|
-|:page_with_curl: WITH_FCV_FLIP|ON|image flipped along the axes|
-|:page_with_curl: WITH_FCV_SUBTRACT|ON|image subtraction|
-|:page_with_curl: WITH_FCV_COPY_MAKE_BORDER|ON|image border padding|
-|:page_with_curl: WITH_FCV_CROP|ON|crop image|
-|:page_with_curl: WITH_FCV_REMAP|ON|image remap|
-|:page_with_curl: WITH_FCV_ADD_WEIGHTED|ON|fusion of two images|
-|:page_with_curl: WITH_FCV_EXTRACT_CHANNEL|ON|extract the data of the specified channel|
-|:card_index_dividers: BUILD_FCV_IMG_CALCULATION|ON|calculate from image|
-|:page_with_curl: WITH_FCV_MATRIX_MUL|ON|matrix multiplication|
-|:page_with_curl: WITH_FCV_NORM|ON|calculate image norm|
-|:page_with_curl: WITH_FCV_MEAN|ON|calculate image mean|
-|:page_with_curl: WITH_FCV_MIN_AREA_RECT|ON|generate the min bounding rectangle|
-|:page_with_curl: WITH_FCV_MIN_MAX_LOC|ON|get the minimum and maximum coordinate points|
-|:page_with_curl: WITH_FCV_CONNECTED_COMPONENTS|ON|calculate the connected domain|
-|:page_with_curl: WITH_FCV_FIND_HOMOGRAPHY|ON|calculate the optimal single-map transformation|
-|:card_index_dividers: BUILD_FCV_FUSION_API|ON|fusion of image processing|
-|:page_with_curl: WITH_FCV_BGR_TO_RGBA_WITH_MASK|ON|convert bgr to bgra with mask|
-|:page_with_curl: WITH_FCV_NORMALIZE_TO_SUBMEAN_TO_REORDER|ON|image normalize & submean & reorder|
-|:page_with_curl: WITH_FCV_SPLIT_TO_MEMCPY|ON|split image and copy to the specific memory|
-|:page_with_curl: WITH_FCV_Y420SP_TO_RESIZE_TO_BGR|ON|convert yuv to bgr with resize|
-|:page_with_curl: WITH_FCV_BGRA_TO_RESIZE_TO_BGR|ON|convert bgra to bgr with resize|
-|:card_index_dividers: BUILD_FCV_MATH_OPERATOR|ON|base math operators|
-|:page_with_curl: WITH_FCV_VECTOR_OPERATOR|ON|vector operators|
-|:card_index_dividers: BUILD_FCV_MEDIA_IO|ON|media io|
-|:page_with_curl: WITH_FCV_IMGCODECS|ON|image codesc|
-|:page_with_curl: WITH_LIB_JPEG_TURBO|ON|support jpg codesc|
-|:page_with_curl: WITH_LIB_PNG|ON|support png codesc|
-|:card_index_dividers: BUILD_FCV_IMG_DRAW|ON|drawing on image|
-|:page_with_curl: WITH_FCV_FILL_POLY|ON|polygon drawing and filling|
-|:page_with_curl: WITH_FCV_POLY_LINES|ON|polygon drawing|
-|:page_with_curl: WITH_FCV_CIRCLE|ON|circle drawing|
-|:page_with_curl: WITH_FCV_LINE|ON|line drawing|
-
-#### <span id="cpu-compile-options">CPU compile options</span>
-|compile options|default|description|
-|:--|:--:|:--|
-|:rocket: ENABLE_SSE|ON|enable SSE instruction set optimization on x86 architecture|
-|:rocket: ENABLE_AVX|ON|enable AVX instruction set optimization on x86 architecture|
-|:rocket: ENABLE_NEON|ON|enable neon instruction set optimization on arm architecture|
-|:rocket: ENABLE_SVE2|OFF|enable SVE2 instruction set optimization on arm architecture|
-
-#### <span id="other-compile-options">Other compile options</span>
-|compile options|default|description|
-|:--|:--:|:--|
-|:bookmark: BUILD_TEST|ON|enable unit test|
-|:bookmark: BUILD_BENCHMARK|ON|enable performance test|
-|:bookmark: BUILD_SAMPLES|ON|enable samples|
+![](https://img.shields.io/static/v1?label=&message=enumeration&color=brightgreen&style=for-the-badge) 
+![](https://img.shields.io/static/v1?label=&message=class&color=orange&style=for-the-badge) 
+![](https://img.shields.io/static/v1?label=&message=function&color=00BFFF&style=for-the-badge) 
 
 <hr>
 
-### <span id="android">For Android Libraries<span>
-  
-#### :desktop_computer: Compile locally
+### :book: [core - click for more details](core.md) 
 
-```
-# clone code
-git clone git@github.com:PaddlePaddle/FlyCV.git
-git checkout <branch name or tag name>
-  
-# set the ndk path, the NDK_PATH needs to be set to the NDK path on your local machine
-export ANDROID_NDK=${NDK_PATH}
-
-# compile
-cd FlyCV
-./scripts/android/build.sh
-```
-
-#### :whale: Compile in docker container
-  
-```
-docker pull flycv/x86_64:android_17c_23c
-docker attach
-source /etc/ndk/r17c.env
-./scripts/armlinux/build.sh
-```
-
-<hr>
-
-### <span id="armlinux">For Armlinux Libraries</span>
-  
-#### :desktop_computer: Compile locally
-  
-```
-# clone code
-git clone git@github.com:PaddlePaddle/FlyCV.git
-git checkout <branch name or tag name>
-
-# compile
-cd FlyCV
-./scripts/armlinux/build.sh
-```
-
-<hr>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=FCVImageType&color=brightgreen&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=InterpolationType&color=brightgreen&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=BorderTypes&color=brightgreen&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=NormTypes&color=brightgreen&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Size_&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=SizeI&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=SizeL&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=SizeF&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=SizeD&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Size&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Point_&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Point&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Point2i&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Point2f&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Point2d&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Rect_&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=RectI&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=RectF&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=RectD&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Rect&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=RotatedRect&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Scalar_&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Scalar&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=Mat&color=orange&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=fcv_round&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=fcv_floor&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=fcv_ceil&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=fcv_clamp&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=fcv_cast_s16&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=fcv_cast_u16&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=fcv_cast_s8&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=fcv_cast_u8&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=parallel_run&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=set_thread_num&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=get_thread_num&color=00BFFF&style=flat-square)</a>
 
 
-### <span id="macos">For Macos Libraries</span>
-  
-#### :desktop_computer: Compile locally
-  
-```
-# clone code
-git clone git@github.com:PaddlePaddle/FlyCV.git
-git checkout <branch name or tag name>
+### :book: [img_transform - click for more details](img_transform.md)
 
-# compile
-# if your computer is x86 architecture, execute the following command
-cd FlyCV
-./scripts/macos/build_x86.sh
-  
-# if your computer is arm architecture, execute the following command
-./scripts/macos/build_arm.sh
-```
+<a href="/">![](https://img.shields.io/static/v1?label=&message=ColorConvertType&color=brightgreen&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=FlipType&color=brightgreen&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=cvt_color&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=copy_make_border&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=crop&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=flip&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=remap&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=resize&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=transpose&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=subtract&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=get_affine_transform&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=get_rotation_matrix_2D&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=warp_affine&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=get_perspective_transform&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=warp_perspective&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=add_weighted&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=extract_channel&color=00BFFF&style=flat-square)</a>
 
-<hr>
 
-### <span id="windows">For Windows Libraries</span>
-  
-#### :desktop_computer: Compile locally
-  
-```
-# clone code
-git clone git@github.com:PaddlePaddle/FlyCV.git
-git checkout <branch name or tag name>  
+### :book: [img_calculation - click for more details](img_calculation.md)
 
-# compile
-# generate solutions with the following command
-./scripts/windows/build.sh
-  
-# open the solution to compile with Visual Studio
-```
+<a href="/">![](https://img.shields.io/static/v1?label=&message=connected_components&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=find_homography&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=matrix_mul&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=mean&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=mean_stddev&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=min_area_rect&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=min_max_loc&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=norm&color=00BFFF&style=flat-square)</a>
 
-<hr>
 
-### <span id="linux">For Linux Libraries</span>
-  
-#### :desktop_computer: Compile locally
-  
-```
-# clone code
-git clone git@github.com:PaddlePaddle/FlyCV.git
-git checkout <branch name or tag name>  
-  
-# compile
-./scripts/linux/build.sh
-```
+### :book: [img_draw - click for more details](img_draw.md)
+
+<a href="/">![](https://img.shields.io/static/v1?label=&message=LineTypes&color=brightgreen&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=circle&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=line&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=fill_poly&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=poly_lines&color=00BFFF&style=flat-square)</a>
+
+### :book: [media_io - click for more details](media_io.md)
+
+<a href="/">![](https://img.shields.io/static/v1?label=&message=imread&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=imwrite&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=imdecode&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=imencode&color=00BFFF&style=flat-square)</a>
+
+### :book: [fusion_api - click for more details](fusion_api.md)
+
+<a href="/">![](https://img.shields.io/static/v1?label=&message=nv12_to_resize_to_bgr&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=nv21_to_resize_to_bgr&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=normalize_to_submean_to_reorder&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=bgr_to_rgba_with_mask&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=split_to_memcpy&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=bgra_to_resize_to_bgr&color=00BFFF&style=flat-square)</a>
+
+### :book: [math_operator - click for more details](math_operator.md)
+
+<a href="/">![](https://img.shields.io/static/v1?label=&message=get_l2&color=00BFFF&style=flat-square)</a>
+<a href="/">![](https://img.shields.io/static/v1?label=&message=dot_vectors&color=00BFFF&style=flat-square)</a>
