@@ -14,5 +14,5 @@
 ### [Usage]()
 - <details close> 
   <summary><b><a href="">API documents</a></b></summary>
-        <ul><li><a href="https://github.com/PaddlePaddle/FlyCV/wiki/API-v1.0">v1.0-api</a></li></ul>
+        <ul><li><a href="https://github.com/PaddlePaddle/FlyCV/wiki/FlyCV-API-v1.0">v1.0-api</a></li></ul>
 </details>
