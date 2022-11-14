@@ -1,9 +1,9 @@
 ### [Homepage](https://github.com/PaddlePaddle/FlyCV/wiki)
-- **[changeLog](https://github.com/PaddlePaddle/FlyCV/wiki/ChangeLog)**
+- **[ChangeLog](https://github.com/PaddlePaddle/FlyCV/wiki/ChangeLog)**
 ### [Contribute code]()
-- **[workflow]()**
-- **[code style]()**
-- **[compile doucments]()**
-- **[code development]()**
+- **[Workflow]()**
+- **[Code style]()**
+- **[Compile doucments]()**
+- **[Code development]()**
 ### [Usage]()
 - **[API Documents]()**
