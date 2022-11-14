@@ -4,7 +4,7 @@
 - **[Workflow]()**
 - **[Code style]()**
     - [C++ code style](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp--code-style)
-- **[Compile doucments]()**
+- **[Compile guide]()**
 - **[Code development]()**
 ### [Usage]()
 - **[API Documents]()**
