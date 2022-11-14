@@ -1,2 +1,2 @@
 ### [Home](https://github.com/PaddlePaddle/FlyCV/wiki)
-- **[ChangeLog]()**
+- **[ChangeLog](https://github.com/PaddlePaddle/FlyCV/wiki/ChangeLog)**
