@@ -99,13 +99,13 @@
 
 ## <span id="core">core模块接口说明</span>
 
-### __命名空间__
-#### __`默认命名空间：fcv`__
+### 命名空间
+#### `默认命名空间：fcv`
 
 <br>
 
-### __枚举类型__
-#### __`FCVImageType - 图像类型枚举`__
+### 枚举类型
+#### <span id="FCVImageType">`FCVImageType - 图像类型枚举`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
@@ -147,7 +147,7 @@ enum class FCVImageType {
 
 <br>
 
-#### __`InterpolationType - 插值类型`__
+#### <span id="InterpolationType">`InterpolationType - 插值类型`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
@@ -163,7 +163,7 @@ enum class InterpolationType {
 
 <br>
 
-#### __`BorderTypes - 边缘填充类型`__
+#### <span id="BorderTypes">`BorderTypes - 边缘填充类型`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
@@ -180,7 +180,7 @@ enum class BorderTypes {
 
 <br>
 
-#### __`NormTypes - 范数类型`__
+#### <span id="NormTypes">`NormTypes - 范数类型`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
@@ -194,8 +194,8 @@ enum class NormTypes {
 
 <br>
 
-### __类__
-#### __`Size_`__
+### 类
+#### <span id="Size_">`Size_`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
@@ -232,7 +232,7 @@ typedef SizeI Size;
 
 <br>
 
-#### __`Point_`__
+#### <span id="Point_">`Point_`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
@@ -274,7 +274,7 @@ typedef Point_<double> Point2d;
 
 <br>
 
-#### __`Rect_`__
+#### <span id="Rect_">`Rect_`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
@@ -328,7 +328,7 @@ typedef RectI Rect;
 
 <br>
 
-#### __`RotatedRect`__
+#### <span id="RotatedRect">`RotatedRect`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
@@ -402,7 +402,7 @@ public:
 
 <br>
 
-#### __`Scalar_`__
+#### <span id="Scalar_">`Scalar_`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
@@ -442,7 +442,7 @@ typedef Scalar_<double> Scalar;
 
 <br>
 
-#### __`Mat`__
+#### <span id="Mat">`Mat`</span>
 
 **声明文件：** modules/core/mat/interface/mat.h
 
@@ -549,10 +549,10 @@ public:
 
 <br>
 
-### __函数__
-#### __`fcv_round`__
+### 函数
+#### <span id="fcv_round">`fcv_round`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic\_math.h
+**声明文件：** modules/core/basic_math/interface/basic_math.h
 
 **函数原型**
 
@@ -564,9 +564,9 @@ inline int fcv_round(doubel value);
 
 <br>
 
-#### __`fcv_floor`__
+#### <span id="fcv_floor">`fcv_floor`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic\_math.h
+**声明文件：** modules/core/basic_math/interface/basic_math.h
 
 **函数原型**
 
@@ -578,9 +578,9 @@ inline int fcv_floor(double value);
 
 <br>
 
-#### __`fcv_ceil`__
+#### <span id="fcv_ceil">`fcv_ceil`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic\_math.h
+**声明文件：** modules/core/basic_math/interface/basic_math.h
 
 **函数原型**
 
@@ -592,9 +592,9 @@ inline int fcv_ceil(double value)；
 
 <br>
 
-#### __`fcv_clamp`__
+#### <span id="fcv_clamp">`fcv_clamp`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic\_math.h
+**声明文件：** modules/core/basic_math/interface/basic_math.h
 
 **函数原型**
 
@@ -613,9 +613,9 @@ static inline constexpr T fcv_clamp(const T& val, const D& min, const D& max);
 
 <br>
 
-#### __`fcv_cast_s16`__
+#### <span id="fcv_cast_s16">`fcv_cast_s16`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic\_math.h
+**声明文件：** modules/core/basic_math/interface/basic_math.h
 
 **函数原型**
 
@@ -628,9 +628,10 @@ static inline constexpr short fcv_cast_s16(const T& val);
 
 <br>
 
-#### __`fcv_cast_u16`__
+#### <span id="fcv_cast_u16">`fcv_cast_u16`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic\_math.h
+
+**声明文件：** modules/core/basic_math/interface/basic_math.h
 
 **函数原型**
 
@@ -643,9 +644,9 @@ static inline constexpr unsigned short fcv_cast_u16(const T& val);
 
 <br>
 
-#### __`fcv_cast_s8`__
+#### <span id="fcv_cast_s8">`fcv_cast_s8`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic\_math.h
+**声明文件：** modules/core/basic_math/interface/basic_math.h
 
 **函数原型**
 
@@ -658,9 +659,9 @@ static inline constexpr signed char fcv_cast_s8(const T& val);
 
 <br>
 
-#### `fcv_cast_u8`
+#### <span id="fcv_cast_u8">`fcv_cast_u8`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic\_math.h
+**声明文件：** modules/core/basic_math/interface/basic_math.h
 
 **函数原型**
 
@@ -673,7 +674,7 @@ static inline constexpr unsigned char fcv_cast_u8(const T& val);
 
 <br>
 
-#### __`parallel_run`__
+#### <span id="parallel_run">`parallel_run`</span>
 
 **声明文件：** modules/core/parallel/interface/parallel.h
 
@@ -690,7 +691,7 @@ int parallel_run(
 
 <br>
 
-#### __`set_thread_num`__
+#### <span id="set_thread_num">`set_thread_num`</span>
 
 **声明文件：** modules/core/parallel/interface/parallel.h
 
@@ -704,7 +705,7 @@ void set_thread_num(int num);
 
 <br>
 
-#### __`get_thread_num`__
+#### <span id="get_thread_num">`get_thread_num`</span>
 
 **声明文件：** modules/core/parallel/interface/parallel.h
 
