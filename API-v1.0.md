@@ -203,14 +203,21 @@ enum class NormTypes {
 template<class T>
 class Size_ {
 public:
+    // 构造函数
     Size_();
     Size_(int width, int height);
     Size_(const Size_& sz);
 
+    // 设置宽度
     void set_width(T width);
+
+    // 设置高度
     void set_height(T height);
 
+    // 获取宽度
     T width() const;
+
+    // 获取高度
     T height() const;
 };
 
@@ -223,18 +230,6 @@ typedef SizeI Size;
 
 **说明：** Size_模板类用于存储图像的宽高信息，目前支持32位及64位的整型或浮点存储。
 
-`Size_(int width, int height)`：构造函数。
-
-`Size_(const Size_& sz)`：拷贝构造函数。
-
-`set_width(T width)`：设置宽度。
-
-`set_height(T width)`：设置高度。
-
-`width()`：获取宽度。
-
-`height()`：获取高度。
-
 <br>
 
 #### __`Point_`__
@@ -245,17 +240,27 @@ typedef SizeI Size;
 template<class T>
 class Point_ {
 public:
+    // 构造函数
     Point_();
     Point_(T x, T y);
     Point_(const Point_& p) = default;
 
+    // 默认赋值行为
     Point_& operator=(const Point_& p) = default;
+
+    // 析构函数（使用默认生成）
     ~Point_() = default;
 
+    // 设置x坐标值
     void set_x(T x);
+
+    // 设置y坐标值
     void set_y(T y);
 
+    // 获取x坐标值
     T x() const;
+
+    // 获取y坐标值
     T y() const;
 };
 
@@ -267,22 +272,6 @@ typedef Point_<double> Point2d;
 
 **说明：** Point_模板类存储坐标点数据的模板类。
 
-`Point_()`：默认构造函数。
-
-`Point_(T x, T y)`：构造函数。**x：**坐标x。**y：**坐标y。
-
-`Point_(const Point_& p) = default`：拷贝构造函数（使用默认生成）。
-
-`Point_& operator=(const Point_& p) = default`：赋值运算（使用默认生成）。
-
-`set_x(T x)`：设置x坐标的值。
-
-`set_y(T y)`：设置y坐标的值。
-
-`x()`：获取x坐标的值。
-
-`y()`：获取y坐标的值。
-
 <br>
 
 #### __`Rect_`__
@@ -293,21 +282,39 @@ typedef Point_<double> Point2d;
 template<class T>
 class Rect_ {
 public:
+    // 构造函数
     Rect_();
     Rect_(T x, T y, T width, T height);
     Rect_(const Rect_& rectangle) = default;
+
+    // 析构函数（使用默认生成）
     ~Rect_() = default;
 
+    // 默认赋值行为
     Rect_& operator=(const Rect_& rectangle) = default;
 
+    // 设置左上角顶点x坐标值。
     void set_x(T x);
+
+    // 置左上角顶点y坐标值
     void set_y(T y);
+
+    // 设置矩形宽度
     void set_width(T width);
+
+    // 设置矩形高度
     void set_height(T height);
 
+    // 获取矩形左上角顶点x的坐标值
     T x() const;
+
+    // 获取矩形左上角顶点y的坐标值
     T y() const;
+
+    // 获取矩形宽度
     T width() const;
+
+    // 获取矩形高度
     T height() const;
 };
 
@@ -319,30 +326,6 @@ typedef RectI Rect;
 
 **说明：** Rect_模板类用于存储矩形框信息，支持32位整数型、32位浮点型、64位浮点型数据，主要包含左上角点在图像中的横坐标`_x`，纵坐标`_y`，宽度值`_width`，高度值`_height`。
 
-`Rect_()`：默认构造函数。
-
-`Rect_(T x, T y, T width, T height)`：构造函数。
-
-`Rect_(const Rect_& rectangle) = default`：拷贝构造函数（使用默认生成）。
-
-`Rect_& operator=(const Rect_& rectangle) = default`：赋值运算（使用默认生成）。
-
-`set_x(T x)`：设置左上角顶点x坐标的值。
-
-`set_y(T y)`：设置左上角顶点y坐标的值。
-
-`set_width(T width)`：设置矩形的宽度。
-
-`set_height(T height)`：设置矩形的高度。
-
-`T x() const`：获取矩形左上角顶点x的坐标值。
-
-`T y() const`：获取矩形左上角顶点y的坐标值。
-
-`T width() const`：获取矩形的宽度。
-
-`T height() const`：获取矩形的高度。
-
 <br>
 
 #### __`RotatedRect`__
@@ -352,236 +335,238 @@ typedef RectI Rect;
 ```cpp
 class RotatedRect {
 public:
+    // 构造函数
     RotatedRect();
+
+    // center_x：旋转矩形的中心点x坐标值。
+    // center_y：旋转矩形的中心点y坐标值。
+    // width：旋转矩形的宽度。
+    // height：旋转矩形的高度。
+    // angle：旋转矩形的角度（角度制），与x轴平行的方向为角度为0，逆时针旋转角度为负，顺时针旋转角度为正。
     RotatedRect(const float& center_x, const float& center_y,
             const float& width, const float& height, const float& angle);
     RotatedRect(const Point2f& center, const Size2f& size, const float& angle);
-
     RotatedRect(const RotatedRect&) = default;
+
+    // 析构函数（使用默认生成）
     ~RotatedRect() = default;
 
+    // 设置旋转矩形中心点坐标
     void set_center(const Point2f& center);
+
+    // 设置旋转矩形中心点x坐标
     void set_center_x(const float& center_x);
+
+    // 设置旋转矩形中心点y坐标
     void set_center_y(const float& center_y);
+
+    // 设置旋转矩形宽高
     void set_size(const Size2f& size);
+
+    // 设置旋转矩形宽度
     void set_width(const float& width);
+
+    // 设置旋转矩形高度
     void set_height(const float& height);
+
+    // 设置旋转矩形角度
     void set_angle(const float& angle);
+
+    // 返回旋转矩形的四个顶点坐标
     void points(std::vector<Point2f>& pts);
 
+    // 获取旋转矩形中心点坐标
     Point2f center() const;
+
+    // 获取旋转矩形中心点x坐标值
     float center_x() const;
+
+    // 获取旋转矩形中心点y坐标值
     float center_y() const;
+
+    // 获取旋转矩形宽高
     Size2f size() const;
+
+    // 获取旋转矩形宽度
     float width() const;
+
+    // 获取旋转矩形高度
     float height() const;
+
+    // 获取旋转矩形角度
     float angle() const;
 };
 ```
 
 **说明：** RotatedRect类用于存储带有角度信息的矩形框数据，`只支持float类型数据`。
 
-`RotatedRect()`：默认构造函数。
-
-`RotatedRect(const float& center_x, const float& center_y,
-        const float& width, const float& height, const float& angle)`：多参构造函数。
-
-__center\_x__：旋转矩形的中心点x坐标值。
-
-__center\_y__：旋转矩形的中心点y坐标值。
-
-__width__：旋转矩形的宽度。
-
-__height__：旋转矩形的高度。
-
-__angle__：旋转矩形的角度（角度制），与x轴平行的方向为角度为0，逆时针旋转角度为负，顺时针旋转角度为正。
-
-`RotatedRect(const Point2f& center, const Size2f& size, const float& angle)`：多参构造函数。
-`RotatedRect(const RotatedRect&) = default`：拷贝构造函数（使用默认生成）。
-`~RotatedRect() = default`：析构函数（使用默认生成）。
-`void set_center(const Point2f& center)`：设置旋转矩形中心点坐标。
-`void set_center_x(const float& center_x)`：设置旋转矩形中心点x坐标。
-`void set_center_y(const float& center_y)`：设置旋转矩形中心点y坐标。
-`void set_size(const Size2f& size)`：设置旋转矩形宽高。
-`void set_width(const float& width)`：设置旋转矩形宽度。
-`void set_height(const float& height)`：设置旋转矩形高度。
-`void set_angle(const float& angle)`：设置旋转矩形角度。
-`void points(std::vector<Point2f>& pts)`：返回旋转矩形的四个顶点坐标。
-`Point2f center() const`：获取旋转矩形中心点坐标。
-`float center_x() const`：获取旋转矩形中心点x坐标值。
-`float center_y() const`：获取旋转矩形中心点y坐标值。
-`Size2f size() const`：获取旋转矩形宽高。
-`float width() const`：获取旋转矩形宽度。
-`float height() const`：获取旋转矩形高度。
-`float angle() const`：获取旋转矩形角度。
-
 <br>
 
 #### __`Scalar_`__
-__声明文件：__modules/core/base/interface/basic_types.h
+
+** 声明文件：** modules/core/base/interface/basic_types.h
+
 ```cpp
 template<class T>
 class Scalar_ {
 public:
-    //! default constructor
+    // 构造函数
     Scalar_();
     Scalar_(T v0, T v1, T v2 = 0, T v3 = 0);
     Scalar_(T v0);
-
     Scalar_(const Scalar_& s);
 
+    // 重载赋值运算符
     Scalar_& operator= (const Scalar_& s);
 
+    // 重载[]运算符，支持下标取值/赋值
     T& operator[] (int index);
+
+    // 重载[]运算符，支持下标取值（针对常量）
     const T& operator[] (int index) const;
 
+    // 设置索引位置的值。
     int set_val(int index, T val);
+
+    // 返回标量数据的指针。
     const T* val() const;
 
-    //! returns a scalar with all elements set to v0
+    // 用给定的值初始化标量数组
     static Scalar_<T> all(T v0);
 };
 
 typedef Scalar_<double> Scalar;
 ```
 
-__说明：__存储标量数据的模板类。存储数据上限为4，通常对应图像数据的不同channel参与计算。
-
-`Scalar_()`：默认构造函数。
-`Scalar_(T v0, T v1, T v2 = 0, T v3 = 0)`：多参构造函数
-`Scalar_(T v0)`：单参构造函数。
-`Scalar_(const Scalar_& s)`：拷贝构造函数。
-`Scalar_& operator= (const Scalar_& s)`：重载赋值运算符。
-`T& operator[] (int index)`：重载[]运算符，支持下标取值。
-`const T& operator[] (int index) const`：重载[]运算符，支持下标取值（针对常量）。
-`int set_val(int index, T val)`：设置索引位置的值。
-`const T* val() const`：返回标量数据的指针。
-`static Scalar_<T> all(T v0)`：用给定的值初始化标量数组。
+**说明：** 存储标量数据的模板类。存储数据上限为4，通常对应图像数据的不同channel参与计算。
 
 <br>
 
 #### __`Mat`__
 
-__声明文件：__modules/core/mat/interface/mat.h
+**声明文件：** modules/core/mat/interface/mat.h
+
 ```cpp
 class Mat {
 public:
+    // 构造函数
     Mat();
+
+    // width：图像宽度；height：图像高度；type：图像类型；data：图像数据指针；stride：对齐宽度（字节数）
     Mat(int width, int height, FCVImageType type, void* data, int stride = 0);
+
+    // phy_addrs：物理地址指针数组；vir_addrs：虚拟地址指针数组
     Mat(int width, int height, FCVImageType type, std::vector<uint64_t*>& phy_addrs,
             std::vector<uint64_t*>& vir_addrs, int stride = 0);
     Mat(int width, int height, FCVImageType type, int stride = 0,
             PlatformType platform = PlatformType::CPU);
     Mat(Size size, FCVImageType type, int stride = 0, PlatformType platform = PlatformType::CPU);
+
+    // 析构函数
     ~Mat();
 
+    // 返回图像宽度
     int width() const;
+
+    // 返回图像高度
     int height() const;
+
+    // 返回图像宽高
     Size2i size() const;
+
+    // 返回图像通道数
     int channels() const;
+
+    // 返回单行所占字节数
     int stride() const;
+
+    // 返回图像类型
     FCVImageType type() const;
+
+    // 返回存储数据类型所占的字节数
     int type_byte_size() const;
+
+    // 返回所有数据总字节数
     uint64_t total_byte_size() const;
+
+    // 判断图像是否为空
     bool empty() const;
 
+    // 获取图像数据指针
     void* data() const;
+
+    // 返回物理地址（针对部分特定硬件）
     uint64_t* phy_data() const;
+
+    // 返回虚拟地址（针对部分特定硬件）
     uint64_t* vir_data() const;
 
+    // 深度拷贝图像数据
     Mat clone() const;
 
+    // 返回指定坐标像素值的引用，x：横坐标；y：纵坐标；c：通道
     template<typename T>
     T& at(int x, int y, int c = 0);
 
+    // 返回指定坐标像素的常量引用
     template<typename T>
     const T& at(int x, int y, int c = 0) const;
 
+    // 返回指定坐标的指针
     template<typename T>
     T* ptr(int x, int y, int c = 0);
 
+    // 返回指定坐标的常量指针
     template<typename T>
     const T* ptr(int x, int y, int c = 0) const;
 
+    /* 缩放、平移，转化为指定数据类型
+     * dst：目的矩阵
+     * dst_type：指定目的矩阵的类型。
+     * scale：缩放系数
+     * shift：平移值
+     */
     void convert_to(Mat& dst, FCVImageType dst_type, double alpha = 1.0, double beta = 0.0) const;
+
+    // 数据深拷贝到指定目标
     void copy_to(Mat& dst) const;
+
+    // 数据根据遮罩拷贝到指定目标
     void copy_to(Mat& dst, Mat& mask) const;
+
+    // 根据给定的矩形框将数据拷贝到指定目标
     void copy_to(Mat& dst, Rect& rect) const;
+
+    // 点乘
     double dot(Mat& m) const;
+
+    // 求逆
     bool invert(Mat& dst) const;
 };
 ```
 
-__说明：__图像数据类。采用引用计数，内部分配的数据空间无需手动释放；外部传入的数据需要进行外部自行释放。
+**说明：** 图像数据类。采用引用计数，内部分配的数据空间无需手动释放；外部传入的数据需要进行外部自行释放。
 
-<br>
-
-`Mat()`：默认构造函数。
-`Mat(int width, int height, FCVImageType type, void* data, int stride = 0)`：多参构造函数。
-__width__：图像宽度。
-__height__：图像高度。
-__type__：图像类型。
-__data__：图像数据指针。
-__stride__：对齐宽度（字节数）。
-
-`Mat(int width, int height, FCVImageType type, std::vector<uint64_t*>& phy_addrs),<br>std::vector<uint64_t*>& vir_addrs, int stride = 0)`：多参构造函数。
-__phy\_addrs__：物理地址指针数组。
-__vir\_addrs__：虚拟地址指针数组。
-
-`Mat(int width, int height, FCVImageType type, int stride = 0, PlatformType platform = PlatformType::CPU);`：多参构造函数。
-__platform__：使用的计算核心。
-
-`Mat(Size size, FCVImageType Type, int stride = 0, PlatformType platform = PlatformType::CPU)`：多参构造函数。
-__size__：图像宽高。
-
-`~Mat()`：析构函数。
-`int width() const`：返回图像宽度。
-`int height() const`：返回图像高度。
-`Size2i size() const`：返回图像宽高。
-`int channels() const`：返回图像通道数。
-`FCVImageType type() const`：返回图像类型。
-`bool empty() const`：返回图像是否为空。
-`void* data() const`：返回图像数据地址。
-`uint64_t* phy_data() const`：返回图像物理数据地址。
-`uint64_t* vir_data() const`：返回图像虚拟数据地址。
-`Mat clone() const`：深度克隆图像数据。
-`T& at(int x, int y, int c = 0)`：返回指定坐标像素值的引用。
-__x__：横坐标。
-__y__：纵坐标。
-__c__：通道。
-
-`const T& at(int x, int y, int c = 0) const`：返回指定坐标像素的常量引用。
-`T* ptr(int x, int y, int c = 0)`：返回指定坐标的指针。
-`const T* ptr(int x, int y, int c = 0) const`：返回指定坐标的数据常量指针。
-`void convert_to(Mat& dst, FCVImageType dst_type, double scale = 1.0, double shift = 0.0) const`：缩放、平移，并转化为指定数据类型。
-__dst__：目的矩阵。
-__dst\_type__：指定目的矩阵的类型。
-__scale__：缩放系数。
-__shift__：平移值。
-
-`void copy_to(Mat& dst) const`：数据拷贝到指定目标。
-`void copy_to(Mat& dst, Mat& mask) const`：数据依据遮罩拷贝到指定目标。
-`void copy_to(Mat& dst, Rect& rect) const`：根据给定的矩形框将数据拷贝到指定目标。
-`double dot(Mat& m) const`：矩阵点乘。
-`bool invert(Mat& dst) const`：矩阵求逆。
-
-<br>
 <br>
 
 ### __函数__
 #### __`fcv_round`__
-__声明文件：__modules/core/basic_math/interface/basic\_math.h
-__函数原型__
+
+**声明文件：** modules/core/basic_math/interface/basic\_math.h
+
+**函数原型**
+
 ```cpp
 inline int fcv_round(doubel value);
 ```
 
-__说明：__浮点类型数据四舍五入转为整型。
+**说明：** 浮点类型数据四舍五入转为整型。
 
 <br>
 
 #### __`fcv_floor`__
-__声明文件：__modules/core/basic_math/interface/basic\_math.h
+
+**声明文件：** modules/core/basic_math/interface/basic\_math.h
 
 **函数原型**
 
@@ -589,12 +574,13 @@ __声明文件：__modules/core/basic_math/interface/basic\_math.h
 inline int fcv_floor(double value);
 ```
 
-说明：双精度浮点型数据类型向下取整（例如：-0.3转为-1，10.4转为10）
+**说明：** 双精度浮点型数据类型向下取整（例如：-0.3转为-1，10.4转为10）
 
 <br>
 
 #### __`fcv_ceil`__
-__声明文件：__modules/core/basic_math/interface/basic\_math.h
+
+**声明文件：** modules/core/basic_math/interface/basic\_math.h
 
 **函数原型**
 
@@ -607,7 +593,8 @@ inline int fcv_ceil(double value)；
 <br>
 
 #### __`fcv_clamp`__
-__声明文件：__modules/core/basic_math/interface/basic\_math.h
+
+**声明文件：** modules/core/basic_math/interface/basic\_math.h
 
 **函数原型**
 
@@ -616,7 +603,7 @@ template<class T, class D>
 static inline constexpr T fcv_clamp(const T& val, const D& min, const D& max);
 ```
 
-说明：将随机值固定在限定区间，低于下限则返回下限，超出上限则返回上限。
+**说明：** 将随机值固定在限定区间，低于下限则返回下限，超出上限则返回上限。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -627,7 +614,8 @@ static inline constexpr T fcv_clamp(const T& val, const D& min, const D& max);
 <br>
 
 #### __`fcv_cast_s16`__
-__声明文件：__modules/core/basic_math/interface/basic\_math.h
+
+**声明文件：** modules/core/basic_math/interface/basic\_math.h
 
 **函数原型**
 
@@ -636,12 +624,13 @@ template<class T>
 static inline constexpr short fcv_cast_s16(const T& val);
 ```
 
-说明：将给定的值限制在signed short可表示的范围之内。
+**说明：** 将给定的值限制在signed short可表示的范围之内。
 
 <br>
 
 #### __`fcv_cast_u16`__
-__声明文件：__modules/core/basic_math/interface/basic\_math.h
+
+**声明文件：** modules/core/basic_math/interface/basic\_math.h
 
 **函数原型**
 
@@ -650,12 +639,13 @@ template<class T>
 static inline constexpr unsigned short fcv_cast_u16(const T& val);
 ```
 
-说明：将给定的值限制在unsigned short可表示的范围之内。
+**说明：** 将给定的值限制在unsigned short可表示的范围之内。
 
 <br>
 
 #### __`fcv_cast_s8`__
-__声明文件：__modules/core/basic_math/interface/basic\_math.h
+
+**声明文件：** modules/core/basic_math/interface/basic\_math.h
 
 **函数原型**
 
@@ -664,12 +654,13 @@ template<class T>
 static inline constexpr signed char fcv_cast_s8(const T& val);
 ```
 
-说明：将给定的值限制在signed char可表示的范围之内。
+**说明：** 将给定的值限制在signed char可表示的范围之内。
 
 <br>
 
 #### __`fcv_cast_u8`__
-__声明文件：__modules/core/basic_math/interface/basic\_math.h
+
+**声明文件：** modules/core/basic_math/interface/basic\_math.h
 
 **函数原型**
 
@@ -678,12 +669,13 @@ template<class T>
 static inline constexpr unsigned char fcv_cast_u8(const T& val);
 ```
 
-说明：将给定的值限制在unsigned char可表示的范围之内。
+**说明：** 将给定的值限制在unsigned char可表示的范围之内。
 
 <br>
 
 #### __`parallel_run`__
-__声明文件：__modules/core/parallel/interface/parallel.h
+
+**声明文件：** modules/core/parallel/interface/parallel.h
 
 **函数原型**
 
@@ -694,12 +686,13 @@ int parallel_run(
         int nstripes = -1);
 ```
 
-说明：多线程并行运行接口函数。
+**说明：** 多线程并行运行接口函数。
 
 <br>
 
 #### __`set_thread_num`__
-__声明文件：__modules/core/parallel/interface/parallel.h
+
+**声明文件：** modules/core/parallel/interface/parallel.h
 
 **函数原型**
 
@@ -707,12 +700,13 @@ __声明文件：__modules/core/parallel/interface/parallel.h
 void set_thread_num(int num);
 ```
 
-说明：设置线程池线程数。
+**说明：** 设置线程池线程数。
 
 <br>
 
 #### __`get_thread_num`__
-__声明文件：__modules/core/parallel/interface/parallel.h
+
+**声明文件：** modules/core/parallel/interface/parallel.h
 
 **函数原型**
 
@@ -720,7 +714,7 @@ __声明文件：__modules/core/parallel/interface/parallel.h
 int get_thread_num();
 ```
 
-说明：获取线程池线程数。
+**说明：** 获取线程池线程数。
 
 <br>
 
@@ -728,6 +722,7 @@ int get_thread_num();
 
 ### __枚举类型__
 #### __`ColorConvertType - 颜色空间转换枚举`__
+
 ```cpp
 enum class ColorConvertType {
     CVT_INVALID = 0,
@@ -787,7 +782,8 @@ enum class ColorConvertType {
 };
 
 ```
-**说明：**ColorConvertType类型名中的PA指代`Package排列`，PL为`Planar排列`，左侧指源格式，右侧指目标格式。
+
+**说明：** ColorConvertType类型名中的PA指代`Package排列`，PL为`Planar排列`，左侧指源格式，右侧指目标格式。
 
 |类型|源格式|目标格式|
 |:--|:-- |:--|
@@ -838,6 +834,7 @@ enum class ColorConvertType {
 <br>
 
 #### __`FlipType - 翻转类型枚举`__
+
 ```cpp
 enum class FlipType {
     X = 0,  // 沿X轴翻转
@@ -847,18 +844,17 @@ enum class FlipType {
 ```
 
 <br>
-<br>
 
 ### __函数__
 #### __`cvt_color`__
 
-**声明位置：**modules/img\_transform/color\_convert/interface/color\_convert.h
+**声明位置：** modules/img\_transform/color\_convert/interface/color\_convert.h
 
 ```cpp
 int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
 ```
 
-**说明：**该接口主要用于输入图像数据连续的情况下，进行颜色空间转换，支持单通道、三通道，支持u8、f32数据。
+**说明：** 该接口主要用于输入图像数据连续的情况下，进行颜色空间转换，支持单通道、三通道，支持u8、f32数据。
 
 返回值为0表示转换成功，不为0则表示转换失败。
 
@@ -868,13 +864,13 @@ int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
 | dst         | Mat              | 输出图像的Mat对象                                     |
 | type        | FCVImageType     | 输出图像的图像数据类型，需指定                        |
 
-**声明位置：**modules/img\_transform/color\_convert/interface/color\_convert.h
+**声明位置：** modules/img\_transform/color\_convert/interface/color\_convert.h
 
 ```cpp
 int cvt_color(const Mat& src_y, Mat& src_u, Mat& src_v, Mat& dst, ColorConvertType cvt_type);
 ```
 
-**说明：**该接口主要用于对通道分离的YUV图像进行颜色空间转换，目前仅支持转成RGB。
+**说明：** 该接口主要用于对通道分离的YUV图像进行颜色空间转换，目前仅支持转成RGB。
 
 返回值为0表示转换成功，不为0则表示转换失败。
 
@@ -1032,7 +1028,8 @@ int transpose(Mat& src, Mat& dst);
 <br>
 
 #### __`subtract`__
-__声明文件：__modules/img\_transform/subtract/interface/subtract.h
+
+**声明文件：** modules/img\_transform/subtract/interface/subtract.h
 
 **函数原型**
 
@@ -1120,13 +1117,13 @@ int warp_affine(
 
 #### __`get_perspective_transform`__
 
-__声明文件：__modules/img\_transform/warp\_perspective/interface/warp\_perspective.h
+**声明文件：**modules/img\_transform/warp\_perspective/interface/warp\_perspective.h
 
 ```cpp
 Mat get_perspective_transform(const Point2f src[], const Point2f dst[]);
 ```
 
-__说明：__计算透视变换变换矩阵。
+**说明：** 计算透视变换变换矩阵。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1137,7 +1134,7 @@ __说明：__计算透视变换变换矩阵。
 
 #### __`warp_perspective`__
 
-__声明文件：__modules/img\_transform/warp\_perspective/interface/warp\_perspective.h
+**声明文件：** modules/img\_transform/warp\_perspective/interface/warp\_perspective.h
 
 ```cpp
 int warp_perspective(
@@ -1145,11 +1142,11 @@ int warp_perspective(
         Mat& dst,
         Mat& m,
         InterpolationType flag = InterpolationType::INTER_LINEAR,
-        FcvBorderTypes border_method = FcvBorderTypes::BORDER_CONSTANT,
+        BorderTypes border_method = BorderTypes::BORDER_CONSTANT,
         const Scalar border_value = {0});
 ```
 
-__说明：__透视变换。
+**说明：**透视变换。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1164,7 +1161,7 @@ __说明：__透视变换。
 
 #### __`add_weighted`__
 
-__声明文件：__modules/img\_transform/add\_weighted/interface/add_weigghted.h
+**声明文件：** modules/img\_transform/add\_weighted/interface/add_weigghted.h
 
 ```cpp
 int add_weighted(
@@ -1176,7 +1173,7 @@ int add_weighted(
         Mat& dst);
 ```
 
-__说明：__图像融合方法。
+**说明：** 图像融合方法。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1191,7 +1188,7 @@ __说明：__图像融合方法。
 
 #### __`extract_channel`__
 
-__声明文件：__modules/img\_transform/extract_channel/interface/extract_channel.h
+**声明文件：** modules/img\_transform/extract_channel/interface/extract_channel.h
 
 ```cpp
 void extract_channel(
@@ -1200,7 +1197,7 @@ void extract_channel(
         int index);
 ```
 
-__说明：__原图中提取某一个指定的单通道。
+**说明：** 原图中提取某一个指定的单通道。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1215,7 +1212,7 @@ __说明：__原图中提取某一个指定的单通道。
 
 #### __`connected_components`__
 
-__声明文件：__modules/img\_calculation/connected\_componets/interface/connected\_components.h
+**声明文件：** modules/img\_calculation/connected\_componets/interface/connected\_components.h
 
 ```cpp
 int connected_components(
@@ -1225,7 +1222,7 @@ int connected_components(
         FCVImageType type = FCVImageType::GRAY_S32);
 ```
 
-__说明：__连通域计算。
+**说明：** 连通域计算。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1238,7 +1235,7 @@ __说明：__连通域计算。
 
 #### __`find_homography`__
 
-__声明文件：__modules/img\_calculation/find\_homography/interface/find\_homography.h
+**声明文件：** modules/img\_calculation/find\_homography/interface/find\_homography.h
 
 ```cpp
 Mat find_homography(
@@ -1247,7 +1244,7 @@ Mat find_homography(
         int method = 0);
 ```
 
-__说明：__二维点对最优单映射变换矩阵计算。
+**说明：** 二维点对最优单映射变换矩阵计算。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1259,7 +1256,7 @@ __说明：__二维点对最优单映射变换矩阵计算。
 
 #### __`matrix_mul`__
 
-__声明文件：__modules/img\_calculation/matrix\_mul/interface/matrix\_mul.h
+**声明文件：** modules/img\_calculation/matrix\_mul/interface/matrix\_mul.h
 
 ```cpp
 Mat matrix_mul(
@@ -1267,7 +1264,7 @@ Mat matrix_mul(
         const Mat& src1);
 ```
 
-__说明：__矩阵乘。
+**说明：** 矩阵乘。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1342,13 +1339,13 @@ void mean_stddev(const Mat& src, Mat& mean, Mat& stddev);
 
 #### __`min_area_rect`__
 
-__声明文件：__modules/img\_calculation/min\_area\_rect/interface/min\_area\_rect.h
+**声明文件：** modules/img\_calculation/min\_area\_rect/interface/min\_area\_rect.h
 
 ```cpp
 RotatedRect min_area_rect(std::vector<Point>& pts);
 ```
 
-__说明：__计算最小外接矩形。
+**说明：** 计算最小外接矩形。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1358,7 +1355,7 @@ __说明：__计算最小外接矩形。
 
 #### __`min_max_loc`__
 
-__声明文件：__modules/img\_calculation/min\_max\_loc/interface/min\_max\_loc.h
+**声明文件：** modules/img\_calculation/min\_max\_loc/interface/min\_max\_loc.h
 
 ```cpp
 int min_max_loc(
@@ -1370,7 +1367,7 @@ int min_max_loc(
         const Mat& mask = Mat());
 ```
 
-__说明：__计算最大、最小值。
+**说明：** 计算最大、最小值。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1385,13 +1382,13 @@ __说明：__计算最大、最小值。
 
 #### __`norm`__
 
-__声明文件：__modules/img\_calculation/norm/interface/norm.h
+**声明文件：** modules/img\_calculation/norm/interface/norm.h
 
 ```cpp
 double norm(Mat& src, NormTypes norm_type = NormTypes::NORM_L2);
 ```
 
-__说明：__范数计算。
+**说明：** 范数计算。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1554,7 +1551,7 @@ int bgra_to_resize_to_bgr(
 ### __函数__
 #### __`imread`__
 
-__声明文件：__modules/imgcodecs/interface/imgcodecs.h
+**声明文件：** modules/imgcodecs/interface/imgcodecs.h
 
 ```cpp
 Mat imread(const std::string& file_name, int flags = 0);
@@ -1571,7 +1568,7 @@ Mat imread(const std::string& file_name, int flags = 0);
 
 #### __`imwrite`__
 
-__声明文件：__modules/imgcodecs/interface/imgcodecs.h
+**声明文件：** modules/imgcodecs/interface/imgcodecs.h
 
 ```cpp
 bool imwrite(const std::string& file_name, Mat& img, int quality = 95);
@@ -1589,7 +1586,7 @@ bool imwrite(const std::string& file_name, Mat& img, int quality = 95);
 
 #### __`imdecode`__
 
-__声明文件：__modules/imgcodecs/interface/imgcodecs.h
+**声明文件：** modules/imgcodecs/interface/imgcodecs.h
 
 ```cpp
 Mat imdecode(const uint8_t* buf, const size_t size, int flags = 0);
@@ -1607,7 +1604,7 @@ Mat imdecode(const uint8_t* buf, const size_t size, int flags = 0);
 
 #### __`imencode`__
 
-__声明文件：__modules/imgcodecs/interface/imgcodecs.h
+** 声明文件：** modules/imgcodecs/interface/imgcodecs.h
 
 ```cpp
 bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf, int quality = 95);
@@ -1632,15 +1629,15 @@ bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf,
 
 #### __`get_l2`__
 
-__声明文件：__modules/math\_operator/vector\_operator/interface/vector\_operator.h
+**声明文件：**modules/math\_operator/vector\_operator/interface/vector\_operator.h
 
-__函数原型__
+**函数原型**
 
 ```cpp
 float get_l2(int dimension, float* vector);
 ```
 
-__说明：__计算给定数组的平方和。
+**说明：**计算给定数组的平方和。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1651,15 +1648,15 @@ __说明：__计算给定数组的平方和。
 
 #### __`dot_vectors`__
 
-__声明文件：__modules/math\_operator/vector\_operator/interface/vector\_operator.h
+**声明文件：**modules/math\_operator/vector\_operator/interface/vector\_operator.h
 
-__函数原型__
+**函数原型**
 
 ```cpp
 void dot_vectors(int dimension, float* v0, float* v1, float* dot);
 ```
 
-__说明：__向量点乘。
+**说明：**向量点乘。
 
 |参数|类型|说明|
 |:--|:--|:--|
