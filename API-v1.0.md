@@ -1,7 +1,7 @@
 ## Contents
 
-<a href="#core">
-<details open><summary><h3>:book: core</h3></summary>
+
+<details open><summary><h3><a href="#core">:book: core</a></h3></summary>
 
 - <a href="#FCVImageType"> FCVImageType </a>
 - <a href="#InterpolationType"> InterpolationType </a>
@@ -25,7 +25,6 @@
 - <a href="#set_thread_num"> set_thread_num </a>
 - <a href="#get_thread_num"> get_thread_num </a>
 </details>
-</a>
 
 <a href="#img_transform">
 <details open><summary><h3>:book: img_transform</h3></summary>
@@ -106,9 +105,11 @@
 
 ### 枚举类型
 
-#### <span id="FCVImageType">`FCVImageType - 图像类型枚举`</span>
+#### <span id="FCVImageType">`FCVImageType`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
+
+**说明：** 图像类型枚举
 
 ```cpp
 enum class FCVImageType {
@@ -148,9 +149,11 @@ enum class FCVImageType {
 
 <br>
 
-#### <span id="InterpolationType">`InterpolationType - 插值类型`</span>
+#### <span id="InterpolationType">`InterpolationType`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
+
+**说明：** 插值类型枚举
 
 ```cpp
 enum class InterpolationType {
@@ -164,9 +167,11 @@ enum class InterpolationType {
 
 <br>
 
-#### <span id="BorderTypes">`BorderTypes - 边缘填充类型`</span>
+#### <span id="BorderTypes">`BorderTypes`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
+
+**说明：** 边缘填充类型
 
 ```cpp
 enum class BorderTypes {
@@ -181,9 +186,11 @@ enum class BorderTypes {
 
 <br>
 
-#### <span id="NormTypes">`NormTypes - 范数类型`</span>
+#### <span id="NormTypes">`NormTypes`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
+
+**说明：** 范数类型
 
 ```cpp
 enum class NormTypes {
@@ -722,8 +729,11 @@ int get_thread_num();
 
 ## img_transform模块API说明
 
-### __枚举类型__
-#### __`ColorConvertType - 颜色空间转换枚举`__
+### 枚举类型
+
+#### <span id="ColorConvertType">`ColorConvertType`</span>
+
+**说明：** 颜色空间转换枚举
 
 ```cpp
 enum class ColorConvertType {
@@ -835,7 +845,9 @@ enum class ColorConvertType {
 
 <br>
 
-#### __`FlipType - 翻转类型枚举`__
+#### <span id="FlipType">`FlipType`</span>
+
+**说明：** 翻转类型枚举
 
 ```cpp
 enum class FlipType {
@@ -847,10 +859,11 @@ enum class FlipType {
 
 <br>
 
-### __函数__
-#### __`cvt_color`__
+### 函数
 
-**声明位置：** modules/img\_transform/color\_convert/interface/color\_convert.h
+#### <span id="cvt_color">`cvt_color`</span>
+
+**声明位置：** modules/img_transform/color_convert/interface/color_convert.h
 
 ```cpp
 int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
@@ -866,7 +879,7 @@ int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
 | dst         | Mat              | 输出图像的Mat对象                                     |
 | type        | FCVImageType     | 输出图像的图像数据类型，需指定                        |
 
-**声明位置：** modules/img\_transform/color\_convert/interface/color\_convert.h
+**声明位置：** modules/img_transform/color_convert/interface/color_convert.h
 
 ```cpp
 int cvt_color(const Mat& src_y, Mat& src_u, Mat& src_v, Mat& dst, ColorConvertType cvt_type);
@@ -886,9 +899,9 @@ int cvt_color(const Mat& src_y, Mat& src_u, Mat& src_v, Mat& dst, ColorConvertTy
 
 <br>
 
-#### __`copy_make_border`__
+#### <span id="copy_make_border">`copy_make_border`</span>
 
-**声明位置：** modules/img\_transform/copy\_make\_border/interface/copy\_make\_border.h
+**声明位置：** modules/img_transform/copy_make_border/interface/copy_make_border.h
 
 ```cpp
 int copy_make_border(
@@ -919,9 +932,9 @@ int copy_make_border(
 
 <br>
 
-#### __`crop`__
+#### <span id="crop">`crop`</span>
 
-**声明文件：** modules/img\_transform/crop/interface/crop.h
+**声明文件：** modules/img_transform/crop/interface/crop.h
 
 ```cpp
 int crop(Mat& src, Mat& dst, Rect& drect);
@@ -939,8 +952,9 @@ int crop(Mat& src, Mat& dst, Rect& drect);
 
 <br>
 
-#### __`flip`__
-**声明文件：** modules/img\_transform/flip/interface/flip.h
+#### <span id="flip">`flip`</span>
+
+**声明文件：** modules/img_transform/flip/interface/flip.h
 
 ```cpp
 int flip(const Mat& src, Mat& dst, FlipType type);
@@ -956,8 +970,9 @@ int flip(const Mat& src, Mat& dst, FlipType type);
 
 <br>
 
-#### __`remap`__
-**声明文件：** modules/img\_transform/remap/interface/remap.h
+#### <span id="remap">`remap`</span>
+
+**声明文件：** modules/img_transform/remap/interface/remap.h
 
 ```cpp
 int remap(
@@ -984,8 +999,9 @@ int remap(
 
 <br>
 
-#### __`resize`__
-**声明文件：** modules/img\_transform/resize/interface/resize.h
+#### <span id="resize">`resize`</span>
+
+**声明文件：** modules/img_transform/resize/interface/resize.h
 
 ```cpp
 int resize(
@@ -1010,9 +1026,9 @@ int resize(
 
 <br>
 
-#### __`transpose`__
+#### <span id="transpose">`transpose`</span>
 
-**声明文件：** modules/img\_transform/rotation/interface/rotation.h
+**声明文件：** modules/img_transform/rotation/interface/rotation.h
 
 ```cpp
 int transpose(Mat& src, Mat& dst);
@@ -1029,9 +1045,9 @@ int transpose(Mat& src, Mat& dst);
 
 <br>
 
-#### __`subtract`__
+#### <span id="subtract">`subtract`</span>
 
-**声明文件：** modules/img\_transform/subtract/interface/subtract.h
+**声明文件：** modules/img_transform/subtract/interface/subtract.h
 
 **函数原型**
 
@@ -1049,9 +1065,9 @@ int subtract(const Mat& src, Scalar scalar, Mat& dst);
 
 <br>
 
-#### __`get_affine_transform`__
+#### <span id="get_affine_transform">`get_affine_transform`</span>
 
-**声明文件：** modules/img\_transform/warp\_affine/interface/warp\_affine.h
+**声明文件：** modules/img_transform/warp_affine/interface/warp_affine.h
 
 ```cpp
 Mat get_affine_transform(const Point2f src[], const Point2f dst[]);
@@ -1068,9 +1084,9 @@ Mat get_affine_transform(const Point2f src[], const Point2f dst[]);
 
 <br>
 
-#### __`get_rotation_matrix_2D`__
+#### <span id="get_rotation_matrix_2D">`get_rotation_matrix_2D`</span>
 
-**声明文件：** modules/img\_transform/warp\_affine/interface/warp\_affine.h
+**声明文件：** modules/img_transform/warp_affine/interface/warp_affine.h
 
 ```cpp
 Mat get_rotation_matrix_2D(Point2f center, double angle, double scale);
@@ -1088,9 +1104,9 @@ Mat get_rotation_matrix_2D(Point2f center, double angle, double scale);
 
 <br>
 
-#### __`warp_affine`__
+#### <span id="warp_affine">`warp_affine`</span>
 
-**声明文件：** modules/img\_transform/warp\_affine/interface/warp\_affine.h
+**声明文件：** modules/img_transform/warp_affine/interface/warp_affine.h
 
 ```cpp
 int warp_affine(
@@ -1117,9 +1133,9 @@ int warp_affine(
 
 <br>
 
-#### __`get_perspective_transform`__
+#### <span id="get_perspective_transform">`get_perspective_transform`</span>
 
-**声明文件：** modules/img\_transform/warp\_perspective/interface/warp\_perspective.h
+**声明文件：** modules/img_transform/warp_perspective/interface/warp_perspective.h
 
 ```cpp
 Mat get_perspective_transform(const Point2f src[], const Point2f dst[]);
@@ -1134,9 +1150,9 @@ Mat get_perspective_transform(const Point2f src[], const Point2f dst[]);
 
 <br>
 
-#### __`warp_perspective`__
+#### <span id="warp_perspective">`warp_perspective`</span>
 
-**声明文件：** modules/img\_transform/warp\_perspective/interface/warp\_perspective.h
+**声明文件：** modules/img_transform/warp_perspective/interface/warp_perspective.h
 
 ```cpp
 int warp_perspective(
@@ -1161,9 +1177,9 @@ int warp_perspective(
 
 <br>
 
-#### __`add_weighted`__
+#### <span id="add_weighted">`add_weighted`</span>
 
-**声明文件：** modules/img\_transform/add\_weighted/interface/add_weigghted.h
+**声明文件：** modules/img_transform/add_weighted/interface/add_weigghted.h
 
 ```cpp
 int add_weighted(
@@ -1188,9 +1204,9 @@ int add_weighted(
 
 <br>
 
-#### __`extract_channel`__
+#### <span id="extract_channel">`extract_channel`</span>
 
-**声明文件：** modules/img\_transform/extract_channel/interface/extract_channel.h
+**声明文件：** modules/img_transform/extract_channel/interface/extract_channel.h
 
 ```cpp
 void extract_channel(
@@ -1209,12 +1225,12 @@ void extract_channel(
 
 <br>
 
-## img\_calcualtion模块接口说明
+## img_calcualtion模块接口说明
 ### __函数__
 
-#### __`connected_components`__
+#### <span id="connected_components">`connected_components`</span>
 
-**声明文件：** modules/img\_calculation/connected\_componets/interface/connected\_components.h
+**声明文件：** modules/img_calculation/connected_componets/interface/connected_components.h
 
 ```cpp
 int connected_components(
@@ -1235,9 +1251,9 @@ int connected_components(
 
 <br>
 
-#### __`find_homography`__
+#### <span id="find_homography">`find_homography`</span>
 
-**声明文件：** modules/img\_calculation/find\_homography/interface/find\_homography.h
+**声明文件：** modules/img_calculation/find_homography/interface/find_homography.h
 
 ```cpp
 Mat find_homography(
@@ -1256,9 +1272,9 @@ Mat find_homography(
 
 <br>
 
-#### __`matrix_mul`__
+#### <span id="matrix_mul">`matrix_mul`</span>
 
-**声明文件：** modules/img\_calculation/matrix\_mul/interface/matrix\_mul.h
+**声明文件：** modules/img_calculation/matrix_mul/interface/matrix_mul.h
 
 ```cpp
 Mat matrix_mul(
@@ -1275,11 +1291,11 @@ Mat matrix_mul(
 
 <br>
 
-#### __`mean`__
+#### <span id="mean">`mean`</span>
 
 ##### 直接均值计算
 
-**声明位置：** modules/img\_calculation/mean/interface/mean.h
+**声明位置：** modules/img_calculation/mean/interface/mean.h
 
 ```cpp
 Scalar mean(const Mat& src);
@@ -1293,7 +1309,7 @@ Scalar mean(const Mat& src);
 
 ##### 部分均值计算
 
-**声明位置：** modules/img\_calculation/mean/interface/mean.h
+**声明位置：** modules/img_calculation/mean/interface/mean.h
 
 ```cpp
 Scalar mean(const Mat& src, const Mat& mask);
@@ -1308,7 +1324,7 @@ Scalar mean(const Mat& src, const Mat& mask);
 
 ##### 指定区域均值计算
 
-**声明位置：** modules/img\_calculation/mean/interface/mean.h
+**声明位置：** modules/img_calculation/mean/interface/mean.h
 
 ```cpp
 Scalar mean(const Mat& src, const Rect& rect);
@@ -1321,9 +1337,9 @@ Scalar mean(const Mat& src, const Rect& rect);
 | src  | const Mat&  | 源图像Mat对象引用                |
 | rect | const Rect& | 计算区域，仅支持输入图像的子矩阵 |
 
-##### 计算矩阵均值和标准差
+#### <span id="mean_stddev">`mean_stddev`</span>
 
-**声明位置：** modules/img\_calculation/mean/interface/mean.h
+**声明位置：** modules/img_calculation/mean/interface/mean.h
 
 ```cpp
 void mean_stddev(const Mat& src, Mat& mean, Mat& stddev);
@@ -1339,9 +1355,9 @@ void mean_stddev(const Mat& src, Mat& mean, Mat& stddev);
 
 <br>
 
-#### __`min_area_rect`__
+#### <span id="min_area_rect">`min_area_rect`</span>
 
-**声明文件：** modules/img\_calculation/min\_area\_rect/interface/min\_area\_rect.h
+**声明文件：** modules/img_calculation/min_area_rect/interface/min_area_rect.h
 
 ```cpp
 RotatedRect min_area_rect(std::vector<Point>& pts);
@@ -1355,9 +1371,9 @@ RotatedRect min_area_rect(std::vector<Point>& pts);
 
 <br>
 
-#### __`min_max_loc`__
+#### <span id="min_max_loc">`min_max_loc`</span>
 
-**声明文件：** modules/img\_calculation/min\_max\_loc/interface/min\_max\_loc.h
+**声明文件：** modules/img_calculation/min_max_loc/interface/min_max_loc.h
 
 ```cpp
 int min_max_loc(
@@ -1382,9 +1398,9 @@ int min_max_loc(
 
 <br>
 
-#### __`norm`__
+#### <span id="norm">`norm`</span>
 
-**声明文件：** modules/img\_calculation/norm/interface/norm.h
+**声明文件：** modules/img_calculation/norm/interface/norm.h
 
 ```cpp
 double norm(Mat& src, NormTypes norm_type = NormTypes::NORM_L2);
@@ -1399,11 +1415,13 @@ double norm(Mat& src, NormTypes norm_type = NormTypes::NORM_L2);
 
 <br>
 
-## fusion\_api模块接口说明
-### __函数__
-#### __`nv12_to_resize_to_bgr`__
+## fusion_api模块接口说明
 
-**声明文件：**modules/fusion\_api/y420sp\_to\_resize\_to\_bgr/interface/y420sp\_to\_resize\_to\_bgr.h
+### 函数
+
+#### <span id="nv12_to_resize_to_bgr">`nv12_to_resize_to_bgr`</span>
+
+**声明文件：** modules/fusion_api/y420sp_to_resize_to_bgr/interface/y420sp_to_resize_to_bgr.h
 
 ```cpp
 int nv12_to_resize_to_bgr(
@@ -1426,9 +1444,9 @@ int nv12_to_resize_to_bgr(
 
 <br>
 
-#### __`nv21_to_resize_to_bgr`__
+#### <span id="nv21_to_resize_to_bgr">`nv21_to_resize_to_bgr`</span>
 
-**声明文件：** modules/fusion\_api/y420sp\_to\_resize\_to\_bgr/interface/y420sp\_to\_resize\_to\_bgr.h
+**声明文件：** modules/fusion_api/y420sp_to_resize_to_bgr/interface/y420sp_to_resize_to_bgr.h
 
 ```cpp 
 int nv21_to_resize_to_bgr(
@@ -1451,9 +1469,9 @@ int nv21_to_resize_to_bgr(
 
 <br>
 
-#### __`normalize_to_submean_to_reorder`__
+#### <span id="normalize_to_submean_to_reorder">`normalize_to_submean_to_reorder`</span>
 
-**声明文件：** modules/fusion\_api/normalize\_to\_submean\_to\_reorder/interface/normalize\_to\_submean\_to\_reorder.h
+**声明文件：** modules/fusion_api/normalize_to_submean_to_reorder/interface/normalize_to_submean_to_reorder.h
 
 ```cpp
 int normalize_to_submean_to_reorder(
@@ -1490,9 +1508,9 @@ int normalize_to_submean_to_reorder(
 
 <br>
 
-#### __`bgr_to_rgba_with_mask`__
+#### <span id="bgr_to_rgba_with_mask">`bgr_to_rgba_with_mask`</span>
 
-**声明文件：** modules/fusion\_api/bgr\_to\_rgba\_with\_mask/interface/bgr\_to\_rgba\_with\_mask.h
+**声明文件：** modules/fusion_api/bgr_to_rgba_with_mask/interface/bgr_to_rgba_with_mask.h
 
 ```cpp
 int bgr_to_rgba_with_mask(Mat& src, Mat& mask, Mat& dst);
@@ -1510,9 +1528,9 @@ int bgr_to_rgba_with_mask(Mat& src, Mat& mask, Mat& dst);
 
 <br>
 
-#### __`split_to_memcpy`__
+#### <span id="split_to_memcpy">`split_to_memcpy`</span>
 
-**声明文件：** modules/fusion\_api/split\_to\_memcpy/interface/split\_to\_memcpy.h
+**声明文件：** modules/fusion_api/split_to_memcpy/interface/split_to_memcpy.h
 
 ```cpp
 int split_to_memcpy(const Mat& src, float* dst);
@@ -1529,9 +1547,9 @@ int split_to_memcpy(const Mat& src, float* dst);
 
 <br>
 
-#### __`bgra_to_resize_to_bgr`__
+#### <span id="bgra_to_resize_to_bgr">`bgra_to_resize_to_bgr`</span>
 
-**声明文件：** modules/fusion\_api/bgra\_to\_resize\_to\_bgr/interface/bgra\_to\_resize\_to\_bgr.h
+**声明文件：** modules/fusion_api/bgra_to_resize_to_bgr/interface/bgra_to_resize_to_bgr.h
 
 ```cpp
 int bgra_to_resize_to_bgr(
@@ -1555,8 +1573,10 @@ int bgra_to_resize_to_bgr(
 <br>
 
 ## imgcodes模块API说明
-### __函数__
-#### __`imread`__
+
+### 函数
+
+#### <span id="imread">`imread`</span>
 
 **声明文件：** modules/imgcodecs/interface/imgcodecs.h
 
@@ -1573,7 +1593,9 @@ Mat imread(const std::string& file_name, int flags = 0);
 | file_name | const std::string& | 待读取文件路径   |
 | flags     | int                | 保留字段，可忽略 |
 
-#### __`imwrite`__
+<br>
+
+#### <span id="imwrite">`imwrite`</span>
 
 **声明文件：** modules/imgcodecs/interface/imgcodecs.h
 
@@ -1591,7 +1613,9 @@ bool imwrite(const std::string& file_name, Mat& img, int quality = 95);
 | img       | Mat&               | 输出图像Mat对象             |
 | quality   | int                | 图像压缩质量，值范围[0~100] |
 
-#### __`imdecode`__
+<br>
+
+#### <span id="imdecode">`imdecode`</span>
 
 **声明文件：** modules/imgcodecs/interface/imgcodecs.h
 
@@ -1609,7 +1633,9 @@ Mat imdecode(const uint8_t* buf, const size_t size, int flags = 0);
 | size  | const size_t   | 原始数据长度     |
 | flags | int            | 保留字段，可忽略 |
 
-#### __`imencode`__
+<br>
+
+#### <span id="imencode">`imencode`</span>
 
 ** 声明文件：** modules/imgcodecs/interface/imgcodecs.h
 
@@ -1634,9 +1660,9 @@ bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf,
 
 ### 函数
 
-#### __`get_l2`__
+#### <span id="get_l2">`get_l2`</span>
 
-**声明文件：** modules/math\_operator/vector\_operator/interface/vector\_operator.h
+**声明文件：** modules/math_operator/vector_operator/interface/vector_operator.h
 
 **函数原型**
 
@@ -1653,9 +1679,9 @@ float get_l2(int dimension, float* vector);
 
 <br>
 
-#### __`dot_vectors`__
+#### <span id="dot_vectors">`dot_vectors`</span>
 
-**声明文件：** modules/math\_operator/vector\_operator/interface/vector\_operator.h
+**声明文件：** modules/math_operator/vector_operator/interface/vector_operator.h
 
 **函数原型**
 
