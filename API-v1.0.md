@@ -404,7 +404,7 @@ public:
 
 #### __`Scalar_`__
 
-** 声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/base/interface/basic_types.h
 
 ```cpp
 template<class T>
@@ -658,7 +658,7 @@ static inline constexpr signed char fcv_cast_s8(const T& val);
 
 <br>
 
-#### __`fcv_cast_u8`__
+#### `fcv_cast_u8`
 
 **声明文件：** modules/core/basic_math/interface/basic\_math.h
 
@@ -718,7 +718,7 @@ int get_thread_num();
 
 <br>
 
-## img\_transform模块API说明
+## img_transform模块API说明
 
 ### __枚举类型__
 #### __`ColorConvertType - 颜色空间转换枚举`__
@@ -886,7 +886,7 @@ int cvt_color(const Mat& src_y, Mat& src_u, Mat& src_v, Mat& dst, ColorConvertTy
 
 #### __`copy_make_border`__
 
-**声明位置：**modules/img\_transform/copy\_make\_border/interface/copy\_make\_border.h
+**声明位置：** modules/img\_transform/copy\_make\_border/interface/copy\_make\_border.h
 
 ```cpp
 int copy_make_border(
@@ -900,7 +900,7 @@ int copy_make_border(
         const Scalar& value = Scalar());
 ```
 
-**说明：**边界填充方法。
+**说明：** 边界填充方法。
 
 返回值为0表示成功，不为0则失败。
 
@@ -919,13 +919,13 @@ int copy_make_border(
 
 #### __`crop`__
 
-**声明文件：**modules/img\_transform/crop/interface/crop.h
+**声明文件：** modules/img\_transform/crop/interface/crop.h
 
 ```cpp
 int crop(Mat& src, Mat& dst, Rect& drect);
 ```
 
-**说明：**根据源图像内的指定子矩形框进行扣图（目前仅支持PACKAGE排列的RGB颜色空间数据，支持多通道1-4）
+**说明：** 根据源图像内的指定子矩形框进行扣图（目前仅支持PACKAGE排列的RGB颜色空间数据，支持多通道1-4）
 
 返回值为0表示裁剪成功，不为0表示裁剪失败。
 
@@ -938,13 +938,13 @@ int crop(Mat& src, Mat& dst, Rect& drect);
 <br>
 
 #### __`flip`__
-**声明文件：**modules/img\_transform/flip/interface/flip.h
+**声明文件：** modules/img\_transform/flip/interface/flip.h
 
 ```cpp
 int flip(const Mat& src, Mat& dst, FlipType type);
 ```
 
-**说明：**图像翻转方法。
+**说明：** 图像翻转方法。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -955,7 +955,7 @@ int flip(const Mat& src, Mat& dst, FlipType type);
 <br>
 
 #### __`remap`__
-**声明文件：**modules/img\_transform/remap/interface/remap.h
+**声明文件：** modules/img\_transform/remap/interface/remap.h
 
 ```cpp
 int remap(
@@ -968,7 +968,7 @@ int remap(
         const Scalar border_value = {0});
 ```
 
-**说明：**重映射计算。
+**说明：** 重映射计算。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -983,7 +983,7 @@ int remap(
 <br>
 
 #### __`resize`__
-**声明文件：**modules/img\_transform/resize/interface/resize.h
+**声明文件：** modules/img\_transform/resize/interface/resize.h
 
 ```cpp
 int resize(
@@ -995,7 +995,7 @@ int resize(
         InterpolationType interpolation = InterpolationType::INTER_LINEAR);
 ```
 
-**说明：**图像缩放方法。
+**说明：** 图像缩放方法。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1010,13 +1010,13 @@ int resize(
 
 #### __`transpose`__
 
-**声明文件：**modules/img\_transform/rotation/interface/rotation.h
+**声明文件：** modules/img\_transform/rotation/interface/rotation.h
 
 ```cpp
 int transpose(Mat& src, Mat& dst);
 ```
 
-**说明：**对源矩阵进行矩阵转置后输出结果至目标矩阵
+**说明：** 对源矩阵进行矩阵转置后输出结果至目标矩阵
 
 返回值为0表示转置成功，不为0表示转置失败。
 
@@ -1049,13 +1049,13 @@ int subtract(const Mat& src, Scalar scalar, Mat& dst);
 
 #### __`get_affine_transform`__
 
-**声明文件：**modules/img\_transform/warp\_affine/interface/warp\_affine.h
+**声明文件：** modules/img\_transform/warp\_affine/interface/warp\_affine.h
 
 ```cpp
 Mat get_affine_transform(const Point2f src[], const Point2f dst[]);
 ```
 
-**说明：**该接口主要根据输入的映射源点坐标集与目标坐标集，计算仿射变换的系数矩阵并返回。
+**说明：** 该接口主要根据输入的映射源点坐标集与目标坐标集，计算仿射变换的系数矩阵并返回。
 
 返回值Mat不为空表示计算成功，为空表示计算失败。
 
@@ -1068,13 +1068,13 @@ Mat get_affine_transform(const Point2f src[], const Point2f dst[]);
 
 #### __`get_rotation_matrix_2D`__
 
-**声明文件：**modules/img\_transform/warp\_affine/interface/warp\_affine.h
+**声明文件：** modules/img\_transform/warp\_affine/interface/warp\_affine.h
 
 ```cpp
 Mat get_rotation_matrix_2D(Point2f center, double angle, double scale);
 ```
 
-**说明：**该接口主要根据输入的中心点、旋转角度、缩放比例等参数计算仿射变换的系数矩阵并返回。
+**说明：** 该接口主要根据输入的中心点、旋转角度、缩放比例等参数计算仿射变换的系数矩阵并返回。
 
 返回值Mat不为空表示计算成功，为空表示计算失败。
 
@@ -1088,7 +1088,7 @@ Mat get_rotation_matrix_2D(Point2f center, double angle, double scale);
 
 #### __`warp_affine`__
 
-**声明文件：**modules/img\_transform/warp\_affine/interface/warp\_affine.h
+**声明文件：** modules/img\_transform/warp\_affine/interface/warp\_affine.h
 
 ```cpp
 int warp_affine(
@@ -1100,7 +1100,7 @@ int warp_affine(
         const Scalar borderValue = {0});
 ```
 
-**说明：**执行从源图像到目标图像的仿射变换操作。
+**说明：** 执行从源图像到目标图像的仿射变换操作。
 
 返回值为0表示变换成功，不为0表示变换失败。
 
@@ -1117,7 +1117,7 @@ int warp_affine(
 
 #### __`get_perspective_transform`__
 
-**声明文件：**modules/img\_transform/warp\_perspective/interface/warp\_perspective.h
+**声明文件：** modules/img\_transform/warp\_perspective/interface/warp\_perspective.h
 
 ```cpp
 Mat get_perspective_transform(const Point2f src[], const Point2f dst[]);
@@ -1146,7 +1146,7 @@ int warp_perspective(
         const Scalar border_value = {0});
 ```
 
-**说明：**透视变换。
+**说明：** 透视变换。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1277,7 +1277,7 @@ Mat matrix_mul(
 
 ##### 直接均值计算
 
-**声明位置：**modules/img\_calculation/mean/interface/mean.h
+**声明位置：** modules/img\_calculation/mean/interface/mean.h
 
 ```cpp
 Scalar mean(const Mat& src);
@@ -1291,13 +1291,13 @@ Scalar mean(const Mat& src);
 
 ##### 部分均值计算
 
-**声明位置：**modules/img\_calculation/mean/interface/mean.h
+**声明位置：** modules/img\_calculation/mean/interface/mean.h
 
 ```cpp
 Scalar mean(const Mat& src, const Mat& mask);
 ```
 
-**说明：**对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），**根据Mask的值决定对应像素是否参与计算，例如mask元素值为0，则返回值为全0**
+**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），**根据Mask的值决定对应像素是否参与计算，例如mask元素值为0，则返回值为全0**
 
 | 参数 | 类型       | 说明                                                         |
 | ---- | ---------- | ------------------------------------------------------------ |
@@ -1306,13 +1306,13 @@ Scalar mean(const Mat& src, const Mat& mask);
 
 ##### 指定区域均值计算
 
-**声明位置：**modules/img\_calculation/mean/interface/mean.h
+**声明位置：** modules/img\_calculation/mean/interface/mean.h
 
 ```cpp
 Scalar mean(const Mat& src, const Rect& rect);
 ```
 
-**说明：**对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），**仅计算指定矩形区域的像素**
+**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），**仅计算指定矩形区域的像素**
 
 | 参数 | 类型        | 说明                             |
 | ---- | ----------- | -------------------------------- |
@@ -1321,13 +1321,13 @@ Scalar mean(const Mat& src, const Rect& rect);
 
 ##### 计算矩阵均值和标准差
 
-**声明位置：**modules/img\_calculation/mean/interface/mean.h
+**声明位置：** modules/img\_calculation/mean/interface/mean.h
 
 ```cpp
 void mean_stddev(const Mat& src, Mat& mean, Mat& stddev);
 ```
 
-**说明：**对输入Mat的各个通道，分别求均值和标准差，计算结果以矩阵形式存储（支持格式为1~4通道RGB颜色空间图像数据）
+**说明：** 对输入Mat的各个通道，分别求均值和标准差，计算结果以矩阵形式存储（支持格式为1~4通道RGB颜色空间图像数据）
 
 |  参数  | 类型        | 说明                             |
 | ------ | ----------- | -------------------------------- |
@@ -1411,7 +1411,7 @@ int nv12_to_resize_to_bgr(
         InterpolationType interpolation = InterpolationType::INTER_LINEAR);
 ```
 
-**说明：**对输入NV12格式源图像，缩放至目标图像大小，并同时转换为PACKAGE\_BGR\_U8格式。
+**说明：** 对输入NV12格式源图像，缩放至目标图像大小，并同时转换为PACKAGE\_BGR\_U8格式。
 
 返回值为0表示运行成功，不为0表示运行失败
 
@@ -1426,17 +1426,17 @@ int nv12_to_resize_to_bgr(
 
 #### __`nv21_to_resize_to_bgr`__
 
-**声明文件：**modules/fusion\_api/y420sp\_to\_resize\_to\_bgr/interface/y420sp\_to\_resize\_to\_bgr.h
+**声明文件：** modules/fusion\_api/y420sp\_to\_resize\_to\_bgr/interface/y420sp\_to\_resize\_to\_bgr.h
 
-```cpp
-FCV_API int nv21_to_resize_to_bgr(
+```cpp 
+int nv21_to_resize_to_bgr(
         Mat& src,
         Mat& dst,
         Size size = Size(0, 0),
         InterpolationType interpolation = InterpolationType::INTER_LINEAR);
 ```
 
-说明：对输入NV21格式源图像，缩放至目标图像大小，并同时转换为PACKAGE\_BGR\_U8格式
+**说明：** 对输入NV21格式源图像，缩放至目标图像大小，并同时转换为PACKAGE\_BGR\_U8格式
 
 返回值为0表示运行成功，不为0表示运行失败
 
@@ -1451,7 +1451,7 @@ FCV_API int nv21_to_resize_to_bgr(
 
 #### __`normalize_to_submean_to_reorder`__
 
-**声明文件：**modules/fusion\_api/normalize\_to\_submean\_to\_reorder/interface/normalize\_to\_submean\_to\_reorder.h
+**声明文件：** modules/fusion\_api/normalize\_to\_submean\_to\_reorder/interface/normalize\_to\_submean\_to\_reorder.h
 
 ```cpp
 int normalize_to_submean_to_reorder(
@@ -1464,10 +1464,15 @@ int normalize_to_submean_to_reorder(
 ```
 
 说明：对输入PACKAGE\_BGR\_U8格式源图像，按次序进行如下操作：
+
 ①根据输入参数设定三个通道的减法系数mean\_params与除法系数std\_params；
+
 ②遍历所有像素，每个u8通道值转换为浮点数，然后先减去对应通道的减法系数，再除以对应通道的除法系数；
+
 ③将计算结果由PACKAGE分布转换为PLANAR分布；
+
 ④根据输入的channel\_reorder\_index参数对各个通道planar顺序进行重新排序。
+
 ⑤输出package或者planar格式数据
 
 返回值为0表示运行成功，不为0表示运行失败
@@ -1485,13 +1490,13 @@ int normalize_to_submean_to_reorder(
 
 #### __`bgr_to_rgba_with_mask`__
 
-**声明文件：**modules/fusion\_api/bgr\_to\_rgba\_with\_mask/interface/bgr\_to\_rgba\_with\_mask.h
+**声明文件：** modules/fusion\_api/bgr\_to\_rgba\_with\_mask/interface/bgr\_to\_rgba\_with\_mask.h
 
 ```cpp
 int bgr_to_rgba_with_mask(Mat& src, Mat& mask, Mat& dst);
 ```
 
-**说明：**输入bgr三通道package格式u8图像，与单通道u8图像（Alpha通道），输出rgba四通道package格式u8图像。
+**说明：** 输入bgr三通道package格式u8图像，与单通道u8图像（Alpha通道），输出rgba四通道package格式u8图像。
 
 返回值为0表示运行成功，不为0表示运行失败
 
@@ -1505,13 +1510,13 @@ int bgr_to_rgba_with_mask(Mat& src, Mat& mask, Mat& dst);
 
 #### __`split_to_memcpy`__
 
-**声明文件：**modules/fusion\_api/split\_to\_memcpy/interface/split\_to\_memcpy.h
+**声明文件：** modules/fusion\_api/split\_to\_memcpy/interface/split\_to\_memcpy.h
 
 ```cpp
 int split_to_memcpy(const Mat& src, float* dst);
 ```
 
-**说明：**输入bgr三通道package格式float图像，转换为planar形式，并拷贝至指定目标地址
+**说明：** 输入bgr三通道package格式float图像，转换为planar形式，并拷贝至指定目标地址
 
 返回值为0表示运行成功，不为0表示运行失败。
 
@@ -1524,7 +1529,7 @@ int split_to_memcpy(const Mat& src, float* dst);
 
 #### __`bgra_to_resize_to_bgr`__
 
-**声明文件：**modules/fusion\_api/bgra\_to\_resize\_to\_bgr/interface/bgra\_to\_resize\_to\_bgr.h
+**声明文件：** modules/fusion\_api/bgra\_to\_resize\_to\_bgr/interface/bgra\_to\_resize\_to\_bgr.h
 
 ```cpp
 int bgra_to_resize_to_bgr(
@@ -1534,7 +1539,7 @@ int bgra_to_resize_to_bgr(
     InterpolationType interpolation = InterpolationType::INTER_LINEAR);
 ```
 
-**说明：**输入bgra四通道package格式图像，转换为bgr三通道package格式，并进行缩放。
+**说明：** 输入bgra四通道package格式图像，转换为bgr三通道package格式，并进行缩放。
 
 返回值为0表示运行成功，不为0表示运行失败。
 
@@ -1557,7 +1562,7 @@ int bgra_to_resize_to_bgr(
 Mat imread(const std::string& file_name, int flags = 0);
 ```
 
-**说明：**读取指定路径的图像文件，**文件格式及后缀仅支持jpg或jpeg**，返回Mat对象（**仅支持PKG_BGR_U8或GRAY_U8**）
+**说明：** 读取指定路径的图像文件，**文件格式及后缀仅支持jpg或jpeg**，返回Mat对象（**仅支持PKG_BGR_U8或GRAY_U8**）
 
 返回对象非空表示运行成功，为空则表示运行失败
 
@@ -1574,7 +1579,7 @@ Mat imread(const std::string& file_name, int flags = 0);
 bool imwrite(const std::string& file_name, Mat& img, int quality = 95);
 ```
 
-**说明：**将指定Mat对象写为图像文件，**文件格式及后缀仅支持jpg或jpeg**，输入Mat对象**仅支持PKG_BGR_U8或GRAY_U8**
+**说明：** 将指定Mat对象写为图像文件，**文件格式及后缀仅支持jpg或jpeg**，输入Mat对象**仅支持PKG_BGR_U8或GRAY_U8**
 
 返回true表示运行成功，false则表示运行失败
 
@@ -1592,7 +1597,7 @@ bool imwrite(const std::string& file_name, Mat& img, int quality = 95);
 Mat imdecode(const uint8_t* buf, const size_t size, int flags = 0);
 ```
 
-**说明：**对输入标准JPEG或PNG数据，进行解码，返回Mat对象（**仅支持PKG_BGR_U8或GRAY_U8**）
+**说明：** 对输入标准JPEG或PNG数据，进行解码，返回Mat对象（**仅支持PKG_BGR_U8或GRAY_U8**）
 
 返回对象非空表示运行成功，为空则表示运行失败
 
@@ -1610,7 +1615,7 @@ Mat imdecode(const uint8_t* buf, const size_t size, int flags = 0);
 bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf, int quality = 95);
 ```
 
-**说明：**将指定Mat对象编码为标准JPEG或PNG格式数据，通过ext后缀进行格式指定，输入Mat对象**仅支持PKG_BGR_U8或GRAY_U8**
+**说明：** 将指定Mat对象编码为标准JPEG或PNG格式数据，通过ext后缀进行格式指定，输入Mat对象**仅支持PKG_BGR_U8或GRAY_U8**
 
 返回true表示运行成功，false则表示运行失败
 
@@ -1629,7 +1634,7 @@ bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf,
 
 #### __`get_l2`__
 
-**声明文件：**modules/math\_operator/vector\_operator/interface/vector\_operator.h
+**声明文件：** modules/math\_operator/vector\_operator/interface/vector\_operator.h
 
 **函数原型**
 
@@ -1637,7 +1642,7 @@ bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf,
 float get_l2(int dimension, float* vector);
 ```
 
-**说明：**计算给定数组的平方和。
+**说明：** 计算给定数组的平方和。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1648,7 +1653,7 @@ float get_l2(int dimension, float* vector);
 
 #### __`dot_vectors`__
 
-**声明文件：**modules/math\_operator/vector\_operator/interface/vector\_operator.h
+**声明文件：** modules/math\_operator/vector\_operator/interface/vector\_operator.h
 
 **函数原型**
 
@@ -1656,7 +1661,7 @@ float get_l2(int dimension, float* vector);
 void dot_vectors(int dimension, float* v0, float* v1, float* dot);
 ```
 
-**说明：**向量点乘。
+**说明：** 向量点乘。
 
 |参数|类型|说明|
 |:--|:--|:--|
