@@ -1,7 +1,7 @@
 ## Contents
 
 <a href="#core">
-<details close><summary><h4>core</h4></summary>
+<details close><summary><h3>core</h3></summary>
 
 - <a href="#FCVImageType">FCVImageType</a>
 - <a href="#InterpolationType">InterpolationType</a>
@@ -18,7 +18,7 @@
 </a>
 
 <a href="#img_transform">
-<details close><summary><h4>img_transform</h4></summary>
+<details close><summary><h3>img_transform</h3></summary>
 
 - <a href="#FCVImageType">FCVImageType</a>
 - <a href="#FCVImageType">FCVImageType</a>
@@ -26,7 +26,7 @@
 </a>
 
 <a href="#img_calculation">
-<details close><summary><h4>img_calculation</h4></summary>
+<details close><summary><h3>img_calculation</h3></summary>
 
 - <a href="#FCVImageType">FCVImageType</a>
 - <a href="#FCVImageType">FCVImageType</a>
@@ -34,7 +34,7 @@
 </a>
 
 <a href="#fusion_api">
-<details close><summary><h4>fusion_api</h4></summary>
+<details close><summary><h3>fusion_api</h3></summary>
 
 - <a href="#FCVImageType">FCVImageType</a>
 - <a href="#FCVImageType">FCVImageType</a>
@@ -42,7 +42,7 @@
 </a>
 
 <a href="#media_io">
-<details close><summary><h4>media_io</h4></summary>
+<details close><summary><h3>media_io</h3></summary>
 
 - <a href="#FCVImageType">FCVImageType</a>
 - <a href="#FCVImageType">FCVImageType</a>
@@ -50,7 +50,7 @@
 </a>
 
 <a href="#math_operator">
-<details close><summary><h4>math_operator</h4></summary>
+<details close><summary><h3>math_operator</h3></summary>
 
 - <a href="#FCVImageType">FCVImageType</a>
 - <a href="#FCVImageType">FCVImageType</a>
