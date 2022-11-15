@@ -1312,49 +1312,52 @@ Mat matrix_mul(
 
 #### <span id="mean">`mean`</span>
 
-##### 直接均值计算
+**直接均值计算**
 
-**声明位置：** modules/img_calculation/mean/interface/mean.h
+**声明文件：** modules/img_calculation/mean/interface/mean.h
 
 ```cpp
 Scalar mean(const Mat& src);
 ```
 
-**说明：**对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据）
+**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据）
 
 | 参数 | 类型       | 说明              |
 | ---- | ---------- | ----------------- |
 | src  | const Mat& | 源图像Mat对象引用 |
 
-##### 部分均值计算
+**部分均值计算**
 
-**声明位置：** modules/img_calculation/mean/interface/mean.h
+**声明文件：** modules/img_calculation/mean/interface/mean.h
 
 ```cpp
 Scalar mean(const Mat& src, const Mat& mask);
 ```
 
-**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），**根据Mask的值决定对应像素是否参与计算，例如mask元素值为0，则返回值为全0**
+**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），
+根据Mask的值决定对应像素是否参与计算，例如mask元素值为0，则返回值为全0
 
 | 参数 | 类型       | 说明                                                         |
 | ---- | ---------- | ------------------------------------------------------------ |
 | src  | const Mat& | 源图像Mat对象引用                                            |
 | mask | const Mat& | 计算系数，支持单通道或者多通道（<=输入图像通道数），数据类型为无符号8位整数 |
 
-##### 指定区域均值计算
+**指定区域均值计算**
 
-**声明位置：** modules/img_calculation/mean/interface/mean.h
+**声明文件：** modules/img_calculation/mean/interface/mean.h
 
 ```cpp
 Scalar mean(const Mat& src, const Rect& rect);
 ```
 
-**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），**仅计算指定矩形区域的像素**
+**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），仅计算指定矩形区域的像素。
 
 | 参数 | 类型        | 说明                             |
 | ---- | ----------- | -------------------------------- |
 | src  | const Mat&  | 源图像Mat对象引用                |
 | rect | const Rect& | 计算区域，仅支持输入图像的子矩阵 |
+
+<br>
 
 #### <span id="mean_stddev">`mean_stddev`</span>
 
