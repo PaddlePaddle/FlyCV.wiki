@@ -1,7 +1,7 @@
 ## Contents
 
 
-<details open><summary><h3><a href="#core">:book: core</a></h3></summary>
+<a href="#core"><details open><summary><h3>:book: core</h3></summary>
 
 - <a href="#FCVImageType"> FCVImageType </a>
 - <a href="#InterpolationType"> InterpolationType </a>
@@ -25,6 +25,7 @@
 - <a href="#set_thread_num"> set_thread_num </a>
 - <a href="#get_thread_num"> get_thread_num </a>
 </details>
+</a>
 
 
 <details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
