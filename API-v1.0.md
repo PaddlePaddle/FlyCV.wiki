@@ -3,9 +3,9 @@
 <a href="#core">
 <details open><summary><h3>:book: core</h3></summary>
 
-- <a href="#FCVImageType">FCVImageType</a>
-- <a href="#InterpolationType">InterpolationType</a>
-- <a href="#BorderTypes">BorderTypes</a>
+- <a href="#FCVImageType"> FCVImageType </a>
+- <a href="#InterpolationType"> InterpolationType </a>
+- <a href="#BorderTypes"> BorderTypes </a>
 - <a href="#NormTypes"> NormTypes </a>
 - <a href="#Size_"> Size_ </a>
 - <a href="#Point_"> Point_ </a>
