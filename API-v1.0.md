@@ -747,7 +747,7 @@ int get_thread_num();
 
 ## <span id="img_transform">img_transform</span>
 
-### <span name="img-transform-enumeration">枚举类型<>
+### <span name="img-transform-enumeration">枚举类型</span>
 
 #### <span id="ColorConvertType">`ColorConvertType`</span>
 
