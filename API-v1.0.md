@@ -9,11 +9,21 @@
 - <a href="#NormTypes"> NormTypes </a>
 - <a href="#Size_"> Size_ </a>
 - <a href="#Point_"> Point_ </a>
-- <a href="#Point_"> Point_ </a>
-- <a href="#Point_"> Point_ </a>
-- <a href="#Point_"> Point_ </a>
-- <a href="#Point_"> Point_ </a>
-- <a href="#Point_"> Point_ </a>
+- <a href="#Rect_"> Rect_ </a>
+- <a href="#RotatedRect"> RotatedRect </a>
+- <a href="#Scalar_"> Scalar_ </a>
+- <a href="#Mat"> Mat </a>
+- <a href="#fcv_round"> fcv_round </a>
+- <a href="#fcv_floor"> fcv_floor </a>
+- <a href="#fcv_ceil"> fcv_ceil </a>
+- <a href="#fcv_clamp"> fcv_clamp </a>
+- <a href="#fcv_cast_s16"> fcv_cast_s16 </a>
+- <a href="#fcv_cast_u16"> fcv_cast_u16 </a>
+- <a href="#fcv_cast_s8"> fcv_cast_s8 </a>
+- <a href="#fcv_cast_u8"> fcv_cast_u8 </a>
+- <a href="#parallel_run"> parallel_run </a>
+- <a href="#set_thread_num"> set_thread_num </a>
+- <a href="#get_thread_num"> get_thread_num </a>
 </details>
 </a>
 
