@@ -106,7 +106,8 @@
 
 ### __枚举类型__
 #### __`FCVImageType - 图像类型枚举`__
-__声明文件：__modules/core/base/interface/basic_types.h
+
+**声明文件：** modules/core/base/interface/basic_types.h
 
 ```cpp
 enum class FCVImageType {
@@ -147,7 +148,9 @@ enum class FCVImageType {
 <br>
 
 #### __`InterpolationType - 插值类型`__
-__声明文件：__modules/core/base/interface/basic_types.h
+
+**声明文件：** modules/core/base/interface/basic_types.h
+
 ```cpp
 enum class InterpolationType {
     INTER_NEAREST = 0,          // 最近邻插值
@@ -161,7 +164,9 @@ enum class InterpolationType {
 <br>
 
 #### __`BorderTypes - 边缘填充类型`__
-__声明文件：__modules/core/base/interface/basic_types.h
+
+**声明文件：** modules/core/base/interface/basic_types.h
+
 ```cpp
 enum class BorderTypes {
     BORDER_CONSTANT    = 0, //!< `iiiiii|abcdefgh|iiiiiii`  with some specified `i`
@@ -176,7 +181,9 @@ enum class BorderTypes {
 <br>
 
 #### __`NormTypes - 范数类型`__
-__声明文件：__modules/core/base/interface/basic_types.h
+
+**声明文件：** modules/core/base/interface/basic_types.h
+
 ```cpp
 enum class NormTypes {
     NORM_INF       = 0,    // the max value of absolute value of src, for example: max =(|-1|, |2|) = 2
@@ -186,11 +193,12 @@ enum class NormTypes {
 ```
 
 <br>
-<br>
 
 ### __类__
 #### __`Size_`__
-__声明文件：__modules/core/base/interface/basic_types.h
+
+**声明文件：** modules/core/base/interface/basic_types.h
+
 ```cpp
 template<class T>
 class Size_ {
@@ -212,19 +220,27 @@ typedef Size_<float> SizeF;
 typedef Size_<double> SizeD;
 typedef SizeI Size;
 ```
-__说明：__Size_模板类用于存储图像的宽高信息，目前支持32位及64位的整型或浮点存储。
+
+**说明：** Size_模板类用于存储图像的宽高信息，目前支持32位及64位的整型或浮点存储。
 
 `Size_(int width, int height)`：构造函数。
+
 `Size_(const Size_& sz)`：拷贝构造函数。
+
 `set_width(T width)`：设置宽度。
+
 `set_height(T width)`：设置高度。
+
 `width()`：获取宽度。
+
 `height()`：获取高度。
 
 <br>
 
 #### __`Point_`__
-__声明文件：__modules/core/base/interface/basic_types.h
+
+**声明文件：** modules/core/base/interface/basic_types.h
+
 ```cpp
 template<class T>
 class Point_ {
@@ -249,24 +265,30 @@ typedef Point_<float> Point2f;
 typedef Point_<double> Point2d;
 ```
 
-__说明：__Point_模板类存储坐标点数据的模板类。
+**说明：** Point_模板类存储坐标点数据的模板类。
 
 `Point_()`：默认构造函数。
-`Point_(T x, T y)`：构造函数。
-__x__：坐标x。
-__y__：坐标y。
+
+`Point_(T x, T y)`：构造函数。**x：**坐标x。**y：**坐标y。
 
 `Point_(const Point_& p) = default`：拷贝构造函数（使用默认生成）。
+
 `Point_& operator=(const Point_& p) = default`：赋值运算（使用默认生成）。
+
 `set_x(T x)`：设置x坐标的值。
+
 `set_y(T y)`：设置y坐标的值。
+
 `x()`：获取x坐标的值。
+
 `y()`：获取y坐标的值。
 
 <br>
 
 #### __`Rect_`__
-__声明文件：__modules/core/base/interface/basic_types.h
+
+**声明文件：** modules/core/base/interface/basic_types.h
+
 ```cpp
 template<class T>
 class Rect_ {
@@ -295,25 +317,38 @@ typedef Rect_<double> RectD;
 typedef RectI Rect;
 ```
 
-__说明：__Rect_模板类用于存储矩形框信息，支持32位整数型、32位浮点型、64位浮点型数据，主要包含左上角点在图像中的横坐标`_x`，纵坐标`_y`，宽度值`_width`，高度值`_height`。
+**说明：** Rect_模板类用于存储矩形框信息，支持32位整数型、32位浮点型、64位浮点型数据，主要包含左上角点在图像中的横坐标`_x`，纵坐标`_y`，宽度值`_width`，高度值`_height`。
 
 `Rect_()`：默认构造函数。
+
 `Rect_(T x, T y, T width, T height)`：构造函数。
+
 `Rect_(const Rect_& rectangle) = default`：拷贝构造函数（使用默认生成）。
+
 `Rect_& operator=(const Rect_& rectangle) = default`：赋值运算（使用默认生成）。
+
 `set_x(T x)`：设置左上角顶点x坐标的值。
+
 `set_y(T y)`：设置左上角顶点y坐标的值。
+
 `set_width(T width)`：设置矩形的宽度。
+
 `set_height(T height)`：设置矩形的高度。
+
 `T x() const`：获取矩形左上角顶点x的坐标值。
+
 `T y() const`：获取矩形左上角顶点y的坐标值。
+
 `T width() const`：获取矩形的宽度。
+
 `T height() const`：获取矩形的高度。
 
 <br>
 
 #### __`RotatedRect`__
-__声明文件：__modules/core/base/interface/basic_types.h
+
+**声明文件：** modules/core/base/interface/basic_types.h
+
 ```cpp
 class RotatedRect {
 public:
@@ -344,15 +379,21 @@ public:
 };
 ```
 
-__说明：__RotatedRect类用于存储带有角度信息的矩形框数据，`只支持float类型数据`。
+**说明：** RotatedRect类用于存储带有角度信息的矩形框数据，`只支持float类型数据`。
 
 `RotatedRect()`：默认构造函数。
+
 `RotatedRect(const float& center_x, const float& center_y,
         const float& width, const float& height, const float& angle)`：多参构造函数。
+
 __center\_x__：旋转矩形的中心点x坐标值。
+
 __center\_y__：旋转矩形的中心点y坐标值。
+
 __width__：旋转矩形的宽度。
+
 __height__：旋转矩形的高度。
+
 __angle__：旋转矩形的角度（角度制），与x轴平行的方向为角度为0，逆时针旋转角度为负，顺时针旋转角度为正。
 
 `RotatedRect(const Point2f& center, const Size2f& size, const float& angle)`：多参构造函数。
