@@ -69,6 +69,18 @@
 > - <a href="#norm"> norm </a>
 </details>
 
+<details open><summary><h3><a href="#img_draw">:book: img_draw</a></h3></summary>
+
+- <a href="#img-draw-enumeration">Enumeration</a>
+> - <a href="#LineTypes"> LineTypes </a>
+
+- <a href="#img-draw-functions">Enumeration</a>
+> - <a href="#circle"> circle </a>
+> - <a href="#line"> line </a>
+> - <a href="#fill_poly"> fill_poly </a>
+> - <a href="#poly_lines"> poly_lines </a>
+</details>
+
 <details open><summary><h3><a href="#fusion_api">:book: fusion_api</a></h3></summary>
 
 - <a href="#fusion-api-functions">Functions</a>
