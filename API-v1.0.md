@@ -1793,7 +1793,7 @@ Mat imdecode(const uint8_t* buf, const size_t size, int flags = 0);
 
 #### <span id="imencode">`imencode`</span>
 
-** 声明文件：** modules/imgcodecs/interface/imgcodecs.h
+**声明文件：** modules/imgcodecs/interface/imgcodecs.h
 
 ```cpp
 bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf, int quality = 95);
