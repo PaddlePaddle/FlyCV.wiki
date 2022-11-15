@@ -919,7 +919,7 @@ int cvt_color(const Mat& src_y, Mat& src_u, Mat& src_v, Mat& dst, ColorConvertTy
 
 #### <span id="copy_make_border">`copy_make_border`</span>
 
-**声明位置：** modules/img_transform/copy_make_border/interface/copy_make_border.h
+**声明文件：** modules/img_transform/copy_make_border/interface/copy_make_border.h
 
 ```cpp
 int copy_make_border(
@@ -1361,7 +1361,7 @@ Scalar mean(const Mat& src, const Rect& rect);
 
 #### <span id="mean_stddev">`mean_stddev`</span>
 
-**声明位置：** modules/img_calculation/mean/interface/mean.h
+**声明文件：** modules/img_calculation/mean/interface/mean.h
 
 ```cpp
 void mean_stddev(const Mat& src, Mat& mean, Mat& stddev);
