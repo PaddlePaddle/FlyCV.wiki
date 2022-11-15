@@ -13,7 +13,9 @@
 ### 1.1 头文件
 
 #### 1.1.1 头文件引用顺序
-强制 ①：必须按以下顺序引用头文件，并进行分节：.cpp 对应头文件  →  C（标准）库 → C++（标准）→ 其它库 → 项目内其他头文件
+强制 ①：必须按以下顺序引用头文件，并进行分节：
+
+    cpp对应头文件  →  C（标准）库 → C++（标准）库 → 其它库 → 项目内其他头文件
 
 解释 ①：增强可读性, 同时避免隐藏依赖。
 
@@ -53,7 +55,7 @@ fooserver.cpp包含的头文件顺序如下：
 示例：
 
 ```
-// Copyright (c) 2021 FlyCV Authors. All Rights Reserved.
+// Copyright (c) 2022 FlyCV Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
 // you may not use this file except in compliance with the License.
@@ -75,15 +77,16 @@ fooserver.cpp包含的头文件顺序如下：
 ### 1.2 排版
 #### 1.2.1 文件组织
 
-强制 ①：头文件按以下顺序组织：文件声明 → 头文件保护符 → 头文件引用 → 自定义类型、函数声明
+强制 ①：头文件按以下顺序组织：license声明 → 头文件保护符 → 头文件引用 → 自定义类型、函数声明
 
-强制 ②：cpp 文件按以下顺序组织：文件声明 → 头文件引用 → 代码部分
+强制 ②：cpp 文件按以下顺序组织：license声明 → 头文件引用 → 代码部分
 
 示例：
 
 头文件：foo.h
 
 ```
+// license声明
 // Copyright (c) 2022 FlyCV Authors. All Rights Reserved.
 //
 // Licensed under the Apache License, Version 2.0 (the "License");
@@ -98,38 +101,14 @@ fooserver.cpp包含的头文件顺序如下：
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// 头文件保护符
 #pragma once  // 放在代码起始位置
 
+// 头文件引用
 #include <iostream>
 
+// 自定义类型/函数声明
 class Foo { ... };
-```
-
-cpp文件：foo.cpp
-
-```
-// Copyright (c) 2022 FlyCV Authors. All Rights Reserved.
-//
-// Licensed under the Apache License, Version 2.0 (the "License");
-// you may not use this file except in compliance with the License.
-// You may obtain a copy of the License at
-//
-//     http://www.apache.org/licenses/LICENSE-2.0
-//
-// Unless required by applicable law or agreed to in writing, software
-// distributed under the License is distributed on an "AS IS" BASIS,
-// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-// See the License for the specific language governing permissions and
-// limitations under the License.
-
-
-#include "foo.h"
-
-#include <string>
-#include <vector>
-
-Foo::Foo() {}
-...
 ```
 
 <br>
@@ -137,7 +116,7 @@ Foo::Foo() {}
 #### 1.2.2 分行与空行
 强制 ①：一条单独的语句必须独立成行。
 
-强制 ②：避免连续的空行。
+强制 ②：避免连续（≥2）的空行。
 
 强制 ③：使用适当的空行来分组代码的逻辑。
 
@@ -149,7 +128,6 @@ Foo::Foo() {}
 示例：
 ```
 // 左大括号不独立，右大括号独立成行
-namespace flycv {
 class Foo {
 public:
     // 例外：函数体为空
@@ -162,7 +140,6 @@ public:
 	}
     }
 };
-}
 ```
 
 <br>
@@ -176,9 +153,9 @@ public:
 
 强制 ④：类成员访问修饰符（ public/protected/private）缩进，和类声明对齐。
 
-强制 ⑤：构造函数初始化列表缩进，同一行能放下则放同一行；否则换行且按8空格缩进，冒号: 放在第一行。
+强制 ⑤：构造函数初始化列表缩进，初始化参数较多（≥3）时换行且按8空格缩进，冒号: 放在第一行。
 
-强制 ⑥：函数声明缩进，短函数声明独占一行；长函数声明（＞3参数）每个参数独占一行，且相对于函数声明起始位置8个空格缩进。
+强制 ⑥：函数声明缩进，短函数声明独占一行；长函数声明（≥3参数）每个参数独占一行，且相对于函数声明起始位置8个空格缩进。
 
 强制 ⑦：函数调用缩进，过长函数调用每行不要超过 120 列，换行后 8 空格缩进。
 
@@ -189,14 +166,11 @@ public:
 示例：
 
 ```
-namespace flycv { // ② 命名空间之后不缩进
-namespace abc {	// ② 命名空间之后不缩进
+namespace flycv {	// ② 命名空间之后不缩进
 class Foo {	
 public:         // ④ 类成员访问修饰符和类声明对齐
 #ifdef	XXX     // ③ 预处理指令不缩进
     typedef A B;
-#else		// ③ 预处理指令不缩进
-    typedef C D; 
 #endif	        // ③ 预处理指令不缩进
 
     Foo(int val);
@@ -220,7 +194,7 @@ private:
 	    const unsigned char* src_data);
 };
 
-Foo::Foo(int val) : // ⑤ 构造函数初始化列表一行放不下，冒号：放在第一行，每个参数独占一行，8空格缩进
+Foo::Foo(int val) : // ⑤ 初始化参数较多时换行，冒号放在第一行，每个参数独占一行，8空格缩进
         _val_a(val),							
 	_val_b(val + 1),
 	_val_c(val + 2) {
@@ -256,7 +230,6 @@ int Foo::skip() {
     };
 }
 
-}
 }
 ```
 
