@@ -1,7 +1,7 @@
 ## Contents
 
 <a href="#core">
-<details close><summary><h3>:book: core</h3></summary>
+<details open><summary><h3>:book: core</h3></summary>
 
 - <a href="#FCVImageType">FCVImageType</a>
 - <a href="#InterpolationType">InterpolationType</a>
@@ -28,7 +28,7 @@
 </a>
 
 <a href="#img_transform">
-<details close><summary><h3>:book: img_transform</h3></summary>
+<details open><summary><h3>:book: img_transform</h3></summary>
 
 - <a href="#ColorConvertType"> ColorConvertType </a>
 - <a href="#FlipType"> FlipType </a>
@@ -51,7 +51,7 @@
 </a>
 
 <a href="#img_calculation">
-<details close><summary><h3>:book: img_calculation</h3></summary>
+<details open><summary><h3>:book: img_calculation</h3></summary>
 
 - <a href="#connected_components"> connected_components </a>
 - <a href="#find_homography"> find_homography </a>
@@ -65,7 +65,7 @@
 </a>
 
 <a href="#fusion_api">
-<details close><summary><h3>:book: fusion_api</h3></summary>
+<details open><summary><h3>:book: fusion_api</h3></summary>
 
 - <a href="#nv12_to_resize_to_bgr"> nv12_to_resize_to_bgr </a>
 - <a href="#nv21_to_resize_to_bgr"> nv21_to_resize_to_bgr </a>
@@ -77,7 +77,7 @@
 </a>
 
 <a href="#media_io">
-<details close><summary><h3>:book: media_io</h3></summary>
+<details open><summary><h3>:book: media_io</h3></summary>
 
 - <a href="#imread"> imread </a>
 - <a href="#imwrite"> imwrite </a>
@@ -87,7 +87,7 @@
 </a>
 
 <a href="#math_operator">
-<details close><summary><h3>:book: math_operator</h3></summary>
+<details open><summary><h3>:book: math_operator</h3></summary>
 
 - <a href="#get_l2"> get_l2 </a>
 - <a href="#dot_vectors"> dot_vectors </a>
