@@ -2,29 +2,31 @@
 
 <details open><summary><h3><a href="#core">:book: core</a></h3></summary>
 
-- <a href="#FCVImageType"> FCVImageType </a>
-- <a href="#InterpolationType"> InterpolationType </a>
-- <a href="#BorderTypes"> BorderTypes </a>
-- <a href="#NormTypes"> NormTypes </a>
-- <a href="#Size_"> Size_ </a>
-- <a href="#Point_"> Point_ </a>
-- <a href="#Rect_"> Rect_ </a>
-- <a href="#RotatedRect"> RotatedRect </a>
-- <a href="#Scalar_"> Scalar_ </a>
-- <a href="#Mat"> Mat </a>
-- <a href="#fcv_round"> fcv_round </a>
-- <a href="#fcv_floor"> fcv_floor </a>
-- <a href="#fcv_ceil"> fcv_ceil </a>
-- <a href="#fcv_clamp"> fcv_clamp </a>
-- <a href="#fcv_cast_s16"> fcv_cast_s16 </a>
-- <a href="#fcv_cast_u16"> fcv_cast_u16 </a>
-- <a href="#fcv_cast_s8"> fcv_cast_s8 </a>
-- <a href="#fcv_cast_u8"> fcv_cast_u8 </a>
-- <a href="#parallel_run"> parallel_run </a>
-- <a href="#set_thread_num"> set_thread_num </a>
-- <a href="#get_thread_num"> get_thread_num </a>
-</details>
+- <a href="#core-enumeration">Enumeration </a>
+> - <a href="#FCVImageType"> FCVImageType </a>
+> - <a href="#InterpolationType"> InterpolationType </a>
+> - <a href="#BorderTypes"> BorderTypes </a>
+> - <a href="#NormTypes"> NormTypes </a>
 
+- <a href="#core-class"> Class </a>
+> - <a href="#Size_"> Size_ </a>
+> - <a href="#Point_"> Point_ </a>
+> - <a href="#Rect_"> Rect_ </a>
+> - <a href="#RotatedRect"> RotatedRect </a>
+> - <a href="#Scalar_"> Scalar_ </a>
+> - <a href="#Mat"> Mat </a>
+> - <a href="#fcv_round"> fcv_round </a>
+> - <a href="#fcv_floor"> fcv_floor </a>
+> - <a href="#fcv_ceil"> fcv_ceil </a>
+> - <a href="#fcv_clamp"> fcv_clamp </a>
+> - <a href="#fcv_cast_s16"> fcv_cast_s16 </a>
+> - <a href="#fcv_cast_u16"> fcv_cast_u16 </a>
+> - <a href="#fcv_cast_s8"> fcv_cast_s8 </a>
+> - <a href="#fcv_cast_u8"> fcv_cast_u8 </a>
+> - <a href="#parallel_run"> parallel_run </a>
+> - <a href="#set_thread_num"> set_thread_num </a>
+> - <a href="#get_thread_num"> get_thread_num </a>
+</details>
 
 
 <details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
@@ -97,7 +99,7 @@
 
 <br>
 
-### 枚举类型
+### <span name="core-enumeration">枚举类型</span>
 
 #### <span id="FCVImageType">`FCVImageType`</span>
 
