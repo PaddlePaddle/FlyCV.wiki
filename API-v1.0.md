@@ -614,7 +614,7 @@ inline int fcv_floor(double value);
 inline int fcv_ceil(double value)；
 ```
 
-说明：双精度浮点型数据类型向上取整（例如：-0.3转为0，10.4转为11）
+**说明：** 双精度浮点型数据类型向上取整（例如：-0.3转为0，10.4转为11）
 
 <br>
 
