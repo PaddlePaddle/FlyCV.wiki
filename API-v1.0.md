@@ -1,7 +1,7 @@
 ## Contents
 
 <a href="#core">
-<details close><summary><h3>core</h3></summary>
+<details close><summary><h3>:book: core</h3></summary>
 
 - <a href="#FCVImageType">FCVImageType</a>
 - <a href="#InterpolationType">InterpolationType</a>
@@ -28,7 +28,7 @@
 </a>
 
 <a href="#img_transform">
-<details close><summary><h3>img_transform</h3></summary>
+<details close><summary><h3>:book: img_transform</h3></summary>
 
 - <a href="#ColorConvertType"> ColorConvertType </a>
 - <a href="#FlipType"> FlipType </a>
@@ -51,34 +51,46 @@
 </a>
 
 <a href="#img_calculation">
-<details close><summary><h3>img_calculation</h3></summary>
+<details close><summary><h3>:book: img_calculation</h3></summary>
 
-- <a href="#FCVImageType">FCVImageType</a>
-- <a href="#FCVImageType">FCVImageType</a>
+- <a href="#connected_components"> connected_components </a>
+- <a href="#find_homography"> find_homography </a>
+- <a href="#matrix_mul"> matrix_mul </a>
+- <a href="#mean"> mean </a>
+- <a href="#mean_stddev"> mean_stddev </a>
+- <a href="#min_area_rect"> min_area_rect </a>
+- <a href="#min_max_loc"> min_max_loc </a>
+- <a href="#norm"> norm </a>
 </details>
 </a>
 
 <a href="#fusion_api">
-<details close><summary><h3>fusion_api</h3></summary>
+<details close><summary><h3>:book: fusion_api</h3></summary>
 
-- <a href="#FCVImageType">FCVImageType</a>
-- <a href="#FCVImageType">FCVImageType</a>
+- <a href="#nv12_to_resize_to_bgr"> nv12_to_resize_to_bgr </a>
+- <a href="#nv21_to_resize_to_bgr"> nv21_to_resize_to_bgr </a>
+- <a href="#normalize_to_submean_to_reorder"> normalize_to_submean_to_reorder </a>
+- <a href="#bgr_to_rgba_with_mask"> bgr_to_rgba_with_mask </a>
+- <a href="#split_to_memcpy"> split_to_memcpy </a>
+- <a href="#bgra_to_resize_to_bgr"> bgra_to_resize_to_bgr </a>
 </details>
 </a>
 
 <a href="#media_io">
-<details close><summary><h3>media_io</h3></summary>
+<details close><summary><h3>:book: media_io</h3></summary>
 
-- <a href="#FCVImageType">FCVImageType</a>
-- <a href="#FCVImageType">FCVImageType</a>
+- <a href="#imread"> imread </a>
+- <a href="#imwrite"> imwrite </a>
+- <a href="#imdecode"> imdecode </a>
+- <a href="#imencode"> imencode </a>
 </details>
 </a>
 
 <a href="#math_operator">
-<details close><summary><h3>math_operator</h3></summary>
+<details close><summary><h3>:book: math_operator</h3></summary>
 
-- <a href="#FCVImageType">FCVImageType</a>
-- <a href="#FCVImageType">FCVImageType</a>
+- <a href="#get_l2"> get_l2 </a>
+- <a href="#dot_vectors"> dot_vectors </a>
 </details>
 </a>
 
