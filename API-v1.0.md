@@ -74,7 +74,7 @@
 - <a href="#img-draw-enumeration">Enumeration</a>
 > - <a href="#LineTypes"> LineTypes </a>
 
-- <a href="#img-draw-functions">Enumeration</a>
+- <a href="#img-draw-functions">Functions</a>
 > - <a href="#circle"> circle </a>
 > - <a href="#line"> line </a>
 > - <a href="#fill_poly"> fill_poly </a>
