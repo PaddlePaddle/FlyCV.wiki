@@ -30,8 +30,23 @@
 <a href="#img_transform">
 <details close><summary><h3>img_transform</h3></summary>
 
-- <a href="#FCVImageType">FCVImageType</a>
-- <a href="#FCVImageType">FCVImageType</a>
+- <a href="#ColorConvertType"> ColorConvertType </a>
+- <a href="#FlipType"> FlipType </a>
+- <a href="#cvt_color"> cvt_color </a>
+- <a href="#copy_make_border"> copy_make_border </a>
+- <a href="#crop"> crop </a>
+- <a href="#flip"> flip </a>
+- <a href="#remap"> remap </a>
+- <a href="#resize"> resize </a>
+- <a href="#transpose"> transpose </a>
+- <a href="#subtract"> subtract </a>
+- <a href="#get_affine_transform"> get_affine_transform </a>
+- <a href="#get_rotation_matrix_2D"> get_rotation_matrix_2D </a>
+- <a href="#warp_affine"> warp_affine </a>
+- <a href="#get_perspective_transform"> get_perspective_transform </a>
+- <a href="#warp_perspective"> warp_perspective </a>
+- <a href="#add_weighted"> add_weighted </a>
+- <a href="#extract_channel"> extract_channel </a>
 </details>
 </a>
 
