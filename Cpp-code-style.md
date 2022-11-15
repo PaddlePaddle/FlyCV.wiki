@@ -102,7 +102,7 @@ fooserver.cpp包含的头文件顺序如下：
 // limitations under the License.
 
 // 头文件保护符
-#pragma once  // 放在代码起始位置
+#pragma once
 
 // 头文件引用
 #include <iostream>
@@ -317,7 +317,7 @@ for (int x:my_arrya)	// 错误
 示例：
 
 ```
-// 如果函数实现中不会对入参进行修改，使用const方便上层const数据传入，使用引用效率更高。
+// 如果函数实现中不会对入参进行修改，使用const方便上层const数据传入。
 int predict(const std::vector<int>& input, std::vector<int>& output);
 ```
 
@@ -325,6 +325,7 @@ int predict(const std::vector<int>& input, std::vector<int>& output);
 
 ### 1.3 命名规范
 #### 1.3.1 一般命名规范
+
 强制 ①：全局可见的，却又无法通过命名空间约束的标识符命名，必须以库名作为前缀，以避免冲突。
 
 强制 ②：命名应当尽可能有描述性，不使用非通用缩写，不使用有歧义的缩写。
@@ -332,7 +333,7 @@ int predict(const std::vector<int>& input, std::vector<int>& output);
 示例：
 
 ```
-// 给变量起有描述性的名字， 不要过于在意它的长度，因为让你的代码更容易读懂是最高优先级的
+// 给变量起有描述性的名字， 不要过于在意它的长度，容易阅读更为重要
 // 下面是好的例子
 int num_errors;                  // Good.
 int num_completed_connections;   // Good.
@@ -354,6 +355,7 @@ int wgc_connections;      // wgc 是啥??
 <br>
 
 #### 1.3.2 文件命名
+
 强制 ①：C/C++头文件统一都使用.h后缀，纯 C 源码使用.c后缀，C++源码使用 .cpp 后缀。
 
 强制 ②：文件名全部用小写字母, 中间用下划线_分隔。比如: my_awesome_file.cpp。
@@ -380,15 +382,12 @@ int wgc_connections;      // wgc 是啥??
 #### 1.3.6 静态变量命名
 强制 ①：全局静态变量使用 s_ 作为前缀。
 
-强制 ②：类静态成员使用 _s_ 前缀的下划线分隔的全小写命名法命名。
-
-解释 ①：s_ 中的 s 代表 static , 这样命名可以让读代码的人很快知道这个变量是什么类型的。
-
-解释 ②：使用 _ 前缀表示类变量是规范，使用 _s_ 前缀以区分静态数据成员与非静态数据成员。
+解释 ①：s_ 中的 s 代表 static , 这样命名可以让阅读者很快知道这个变量所属类型。
 
 <br>
 
 #### 1.3.7 类/结构体数据成员命名
+
 强制 ①：类私有数据成员使用下划线作前缀表示，命名用小写单词中间下划线分割，如 MyClass::_my_attr。
 
 强制 ②：结构体数据成员不使用下划线前缀，命名用小写单词中间下划线分割，如 MyStruct::my_attr。
@@ -406,32 +405,10 @@ int wgc_connections;      // wgc 是啥??
 #### 1.3.9 函数命名
 强制 ①：函数命名使用下划线分隔的全小写命名法。
 
-强制 ②：类私有变量的 accessor 命名:
-
-```
-getter: my_member_variable()
-setter: set_my_member_variable()
-mutable: mutable_my_member_variable()
-```
-
-示例：
-
-```
-class Person {
-public:
-    ...
-    const IdCard& id_card() const { return _id_card; }               // getter
-    IdCard* mutable_id_card() { return &_id_card; }
-    void set_id_card(const IdCard& id_card) { _id_card = id_card; }  // setter
- 
-private:
-    IdCard _id_card;
-    int _age;
-    int get_age() const { return _age; }
-};
-```
+<br>
 
 #### 1.3.10 用户自定义类型名命名
+
 强制 ①：自定义类类型使用首字母大写的驼峰命名法命名。
 
 强制 ②：枚举类型成员，使用全大写命名法，单词间用下划线分隔。
@@ -453,6 +430,7 @@ struct Point {
 ```
 
 #### 1.4 注释
+
 强制 ①：变量、函数声明处必须有注释。
 
 强制 ②：单行注释用 //，多行注释用 /* ... */。
@@ -496,8 +474,11 @@ struct Point {
 <br>
 
 ## 2.语法规范
+
 ### 2.1 面向对象编程
+
 #### 2.1.1 构造函数职责
+
 强制 ①：必须使用构造函数初始化列表显式初始化直接基类与所有的基本类型数据成员。
 
 强制 ②：禁止在构造函数中进行可能出错的复杂操作（比如申请资源），复杂操作用额外的 init() 函数实现。
@@ -512,8 +493,7 @@ struct Point {
 class Person {
 public:
     // 单参数构造函数尽量加上explicit
-    explicit Person(const std::string& name)
-			: _name(name) {}  // 尽可能使用初始化列表初始化数据成员
+    explicit Person(const std::string& name): _name(name) {}  // 尽可能使用初始化列表初始化数据成员
 private:
     std::string _name;
 };
@@ -522,27 +502,12 @@ private:
 #### 2.1.2 默认构造函数
 强制 ①：有默认值语意的类，必须显式定义默认构造函数。
 
-例外：对于没有成员变量的类，例如虚基类或仿函数类，不需要显式定义默认构造函数。
-
-强制 ②：没有默认值语意的类，必须显式定义其它构造函数或 private 声明默认构造函数，并不给出实现。
-
 解释 ①：编译器自动生成的默认构造函数与程序员期望可能会有不同，比如成员变量初始值可能不符合预期，因此最好显示定义并进行列表初始化。
-
-```
-class String {
-public:
-    String() : _str(_s_empty_c_str) {} // 默认构造函数
-	...
-private:
-    char* _str;
-    static char _s_empty_c_str[1];  // = ""
-};
-```
 
 <br>
 
 #### 2.1.3 拷贝构造函数和移动构造函数
-强制 ①：如果类型可拷贝，一定要同时定义拷贝构造函数和赋值运算符； 如果类型可移动， 一定要同时定义移动构造函数和移动赋值函数。
+强制 ①：如果类型可拷贝，一定要同时定义拷贝构造函数和重载赋值运算符； 如果类型可移动， 一定要同时定义移动构造函数和移动赋值函数。
 
 强制 ②：如果需要使用默认的拷贝和移动操作， 请使用 = default 定义。
 
@@ -563,6 +528,7 @@ public:
 <br>
 
 #### 2.1.4 显式构造函数
+
 强制 ①：只有一个参数的构造函数，除非是拷贝构造函数，或者希望提供隐式转换功能，否则必须声明为显式构造函数。
 
 解释 ①：单参数构造函数如果不用explicit关键字修饰，则可能被编译器用来做隐式类型转换，隐式转换除了会带来效率低下问题，同时可能造成难以排出的bug。
@@ -616,17 +582,18 @@ public:
     ~File() {
     	_fs.close();
     }
+
 private:
     fstream _fs;	// fstream对象不存在赋值函数
-
- 	File(const File&);
-	File& operator=(const File&);
+    File(const File&);
+    File& operator=(const File&);
 };
 ```
 
 <br>
 
 #### 2.1.6 赋值运算符
+
 强制 ①：有复制赋值意义的类必须显式定义复制赋值运算符，并小心指定其行为（浅复制赋值、深复制赋值等）
 
 解释 ①：
@@ -655,6 +622,7 @@ private:
 <br>
 
 #### 2.1.7 析构函数
+
 强制 ①：若类定义了虚函数，必须定义虚析构函数。
 
 强制 ②：若类设计为可被继承的，应该定义公开的虚析构函数。
@@ -668,6 +636,7 @@ private:
 <br>
 
 #### 2.1.8 继承
+
 强制 ①：使用公有继承，禁用保护继承和私有继承。
 
 强制 ②：派生类不允许覆盖基类中的非虚函数。
@@ -676,15 +645,15 @@ private:
 
 ```
 class Parent {
-	int run() {
-		printf("parent");
-	}
+    int run() {
+	printf("parent");
+    }
 };
 
 class Child : public Parent {
-	int run() {
-		printf("child");
-	}
+    int run() {
+	printf("child");
+    }
 };
 
 Parent* ptr = new Child();
@@ -694,6 +663,7 @@ ptr->run();		// 输出 ”parent“，不能绑定实际对象类型的run方法
 <br>
 
 #### 2.1.9 成员访问控制
+
 强制 ①：所有非静态数据成员一律定义为private，通过setter/getter访问。
 
 强制 ②：类可以定义 public 静态数据成员，但必须是 const 的。否则，应该通过静态 getter/setter 访问，并通过文档指定其是否线程安全。
@@ -705,6 +675,7 @@ ptr->run();		// 输出 ”parent“，不能绑定实际对象类型的run方法
 <br>
 
 #### 2.1.10 成员声明顺序
+
 强制①：按照 public、protected、private 的顺序声明成员。
 
 解释①：一致的顺序便于阅读，一般来说排在最前面的是用户最关心的部分。
@@ -712,6 +683,7 @@ ptr->run();		// 输出 ”parent“，不能绑定实际对象类型的run方法
 <br>
 
 #### 2.1.11 函数返回值规范
+
 强制 ①：如果使用 int 作为返回值, 必须遵循”负值表示失败, 非负值表示成功。
 
 强制 ②：若调用了可能返回错误码/空指针的函数，必须检查其返回值。
@@ -719,6 +691,7 @@ ptr->run();		// 输出 ”parent“，不能绑定实际对象类型的run方法
 <br>
 
 #### 2.1.12 强类型枚举 
+
 强制 ①：使用强类型枚举替代原来标准C++的枚举。
 
 解释 ①：标准C++枚举类型实质上就是整型, 存在类型不安全隐患, 同时还存在名字空间冲突的问题，为此C++11引入了强类型枚举。
@@ -750,6 +723,7 @@ enum class Thing {
 ```
 
 #### 2.1.13 显示虚函数重载 
+
 强制 ①：被重载的虚函数通过override显示声明。
 
 解释 ①：显示声明虚函数重载可以增强代码可读性, 同时还容易在编译期发现隐蔽的错误.
@@ -784,6 +758,7 @@ struct Derived2 : Base2 {
 <br>
 
 #### 2.1.14 const成员函数
+
 强制 ①：对于不会修改类成员数据的函数，必须加上const修饰使之声明为const成员函数。
 
 解释 ①：C++中const对象只能调用const成员函数，为了const对象也能访问一些类成员数据这样做是非常有必要的。
@@ -791,14 +766,15 @@ struct Derived2 : Base2 {
 <br>
 
 ### 2.2 其他C++特性
-#### 2.2.1 命名空间
-强制 ①：被所有代码都应该定义在 namespace 中，main() 函数除外。
 
-强制 ②：头文件中禁止在函数、方法和类作用域外的地方使用 using namespace 或者 using class。
+#### 2.2.1 命名空间
+
+强制 ①：头文件中禁止在函数、方法和类作用域外的地方使用 using namespace 或者 using class。
 
 <br>
 
 #### 2.2.2 内联函数
+
 强制 ①：禁止内联虚函数。
 
 强制 ②：不应该内联过大、过于复杂的函数（10行以外不允许内联）。
@@ -808,6 +784,7 @@ struct Derived2 : Base2 {
 <br>
 
 #### 2.2.3 函数/方法重载
+
 强制 ①：只有在参数类型不同，而表示意义相同时才使用函数重载。
 
 强制 ②：特别地，避免整形数值与指针类型之间的重载。
@@ -817,6 +794,7 @@ struct Derived2 : Base2 {
 <br>
 
 #### 2.2.4 类型转换
+
 强制 ①：必须使用 C++ 风格类型转换（ static_cast、dynamic_cast、const_cast、reinterpret_cast ），但应该尽量避免类型转换。
 
 解释 ①： 
@@ -826,18 +804,13 @@ struct Derived2 : Base2 {
 示例：
 
 ```
-// 使用 static_cast 把无类型指针（void *）转换为有类型指针
-void foo(const void* network_buf) {
-    constMyBuf * buf = static_cast<constMyBuf*>(network_buf); //无类型数据转换为有类型，是相当危险的，所以要明确指明。
-}
-
 使用 const_cast 来调用旧风格的程序库
 // 正确的声明应该是void old_copy(void *dest, const void *src, size_t n);
 // 但由于在另外一个库里，无法改写
 void old_copy(void* dest, void* src, size_t n);
 
 // 重新封装一个函数
-void new_copy(void* dest, constvoid* src, size_t n) {
+void new_copy(void* dest, const void* src, size_t n) {
     old_copy(dest, const_cast<void*>(src), n);   // 把有const保护的强制转换为没有const保护的，是相当危险的，所以要明确指明。
 }
 ```
@@ -845,6 +818,7 @@ void new_copy(void* dest, constvoid* src, size_t n) {
 <br>
 
 #### 2.2.5 自增++/自减––运算符
+
 强制 ①：在不考虑返回值的前提下, 数值类型、指针、迭代器，统一使用前置自增 (自减)。
 
 解释 ①：后置的++/--产生了额外的复制成本。如果迭代器使用了动态内存，还会造成额外动态内存分配。
@@ -852,7 +826,9 @@ void new_copy(void* dest, constvoid* src, size_t n) {
 <br>
 
 ## 2.3 C/C++ 共有特性
+
 #### 2.3.1 条件表达式
+
 强制 ①：避免在条件表达式中赋值。
 
 强制 ②：避免对浮点数进行相等或不等比较。
@@ -880,14 +856,11 @@ if (fabs(my_value) < EPSILON) {
 <br>
 
 #### 2.3.3 静态/全局变量/函数
+
 强制 ①：尽可能避免使用全局变量，如有必要应使用单例模式代替。
 
-强制 ②：禁止使用 class 类型的静态或全局变量。
+强制 ②：内部使用的全局函数，必须声明为静态函数，不能在目标文件中出现外部可见的符号。
 
-强制 ③：内部使用的全局函数，必须声明为静态函数，不能在目标文件中出现外部可见的符号。
+强制 ③：内部使用的全局变量，必须声明为静态变量，不能在目标文件中出现外部可见的符号。
 
-强制 ④：内部使用的全局变量，必须声明为静态变量，不能在目标文件中出现外部可见的符号。
-
-解释 ②：静态变量的构造函数, 析构函数以及初始化操作的调用顺序在 C++ 标准中未明确定义, 甚至每次编译构建都有可能会发生变化，从而导致难以发现的 bug。 比如结束程序时，某个静态变量已经被析构了，但代码还在跑，此时其它线程很可能还在试图访问该变量，直接导致崩溃。
-
-解释 ③④：内部使用的静态变量和函数，声明为static可以避免错误链接。
+解释 ②③：内部使用的静态变量和函数，声明为static可以避免错误链接。
