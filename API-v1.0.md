@@ -881,7 +881,7 @@ enum class FlipType {
 
 #### <span id="cvt_color">`cvt_color`</span>
 
-**声明位置：** modules/img_transform/color_convert/interface/color_convert.h
+**声明文件：** modules/img_transform/color_convert/interface/color_convert.h
 
 ```cpp
 int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
@@ -897,7 +897,7 @@ int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
 | dst         | Mat              | 输出图像的Mat对象                                     |
 | type        | FCVImageType     | 输出图像的图像数据类型，需指定                        |
 
-**声明位置：** modules/img_transform/color_convert/interface/color_convert.h
+<br>
 
 ```cpp
 int cvt_color(const Mat& src_y, Mat& src_u, Mat& src_v, Mat& dst, ColorConvertType cvt_type);
@@ -1326,9 +1326,9 @@ Scalar mean(const Mat& src);
 | ---- | ---------- | ----------------- |
 | src  | const Mat& | 源图像Mat对象引用 |
 
-**部分均值计算**
+<br>
 
-**声明文件：** modules/img_calculation/mean/interface/mean.h
+**部分均值计算**
 
 ```cpp
 Scalar mean(const Mat& src, const Mat& mask);
@@ -1342,9 +1342,9 @@ Scalar mean(const Mat& src, const Mat& mask);
 | src  | const Mat& | 源图像Mat对象引用                                            |
 | mask | const Mat& | 计算系数，支持单通道或者多通道（<=输入图像通道数），数据类型为无符号8位整数 |
 
-**指定区域均值计算**
+<br>
 
-**声明文件：** modules/img_calculation/mean/interface/mean.h
+**指定区域均值计算**
 
 ```cpp
 Scalar mean(const Mat& src, const Rect& rect);
