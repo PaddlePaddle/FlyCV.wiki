@@ -1219,7 +1219,7 @@ void extract_channel(
 
 <br>
 
-## <span id="img_calcualtion">img_calcualtion</span>
+## <span id="img_calculation">img_calculation</span>
 
 ### 函数
 
