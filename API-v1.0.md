@@ -1410,7 +1410,7 @@ double norm(Mat& src, NormTypes norm_type = NormTypes::NORM_L2);
 
 <br>
 
-## <span id="fusion_api">fusion_api模块接口说明</span>
+## <span id="fusion_api">fusion_api</span>
 
 ### 函数
 
@@ -1567,7 +1567,7 @@ int bgra_to_resize_to_bgr(
 
 <br>
 
-## <span id="imgcodes">imgcodes</span>
+## <span id="media_io">media_io</span>
 
 ### 函数
 
