@@ -1233,7 +1233,7 @@ void extract_channel(
 
 ## <span id="img_calculation">img_calculation</span>
 
-### 函数
+### <span name="img-calculation-functions">函数</span>
 
 #### <span id="connected_components">`connected_components`</span>
 
@@ -1424,7 +1424,7 @@ double norm(Mat& src, NormTypes norm_type = NormTypes::NORM_L2);
 
 ## <span id="fusion_api">fusion_api</span>
 
-### 函数
+### <span name="fusion-api-functions">函数</span>
 
 #### <span id="nv12_to_resize_to_bgr">`nv12_to_resize_to_bgr`</span>
 
@@ -1581,7 +1581,7 @@ int bgra_to_resize_to_bgr(
 
 ## <span id="media_io">media_io</span>
 
-### 函数
+### <span name="media-io-functions">函数</span>
 
 #### <span id="imread">`imread`</span>
 
@@ -1665,7 +1665,7 @@ bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf,
 
 ## <span id="math_operator">math_operator</span>
 
-### 函数
+### <span name="math-operator-functions">函数</span>
 
 #### <span id="get_l2">`get_l2`</span>
 
