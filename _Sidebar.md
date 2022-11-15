@@ -3,7 +3,7 @@
 #### [Development]()
 - [Code style]()
     - [C++ code style](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp--code-style)
-- [Compile guide](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-guide)
+- [Compile manual](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-manual)
 
 #### [Usage]()
 - [API documents](https://github.com/PaddlePaddle/FlyCV/wiki/API-Documents)
