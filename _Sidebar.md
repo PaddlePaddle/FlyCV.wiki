@@ -1,11 +1,9 @@
 #### [Homepage](https://github.com/PaddlePaddle/FlyCV/wiki)
 - [ChangeLog](https://github.com/PaddlePaddle/FlyCV/wiki/ChangeLog)
 #### [Development]()
-- [Workflow]()
 - [Code style]()
     - [C++ code style](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp--code-style)
 - [Compile guide](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-guide)
-- [Code development]()
 
 #### [Usage]()
-- [API documents](https://github.com/PaddlePaddle/FlyCV/wiki/API-Documention)
+- [API documents](https://github.com/PaddlePaddle/FlyCV/wiki/API-Documents)
