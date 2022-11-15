@@ -1,7 +1,6 @@
 ## Contents
 
-
-<a href="#core"><details open><summary><h3>:book: core</h3></summary>
+<details open><summary><h3><a href="#core">:book: core</a></h3></summary>
 
 - <a href="#FCVImageType"> FCVImageType </a>
 - <a href="#InterpolationType"> InterpolationType </a>
@@ -25,7 +24,7 @@
 - <a href="#set_thread_num"> set_thread_num </a>
 - <a href="#get_thread_num"> get_thread_num </a>
 </details>
-</a>
+
 
 
 <details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
@@ -88,11 +87,10 @@
 - <a href="#dot_vectors"> dot_vectors </a>
 </details>
 
-
 <hr>
 <br>
 
-## <span id="core">core模块接口说明</span>
+## <span id="core">core</span>
 
 ### 命名空间
 #### `默认命名空间：fcv`
@@ -723,7 +721,7 @@ int get_thread_num();
 
 <br>
 
-## <span id="img_transform">img_transform模块</span>
+## <span id="img_transform">img_transform</span>
 
 ### 枚举类型
 
@@ -1221,7 +1219,7 @@ void extract_channel(
 
 <br>
 
-## <span id="img_calcualtion">img_calcualtion模块接口说明</span>
+## <span id="img_calcualtion">img_calcualtion</span>
 
 ### 函数
 
@@ -1569,7 +1567,7 @@ int bgra_to_resize_to_bgr(
 
 <br>
 
-## <span id="imgcodes">imgcodes模块API说明</span>
+## <span id="imgcodes">imgcodes</span>
 
 ### 函数
 
@@ -1653,7 +1651,7 @@ bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf,
 
 <br>
 
-## <span id="math_operator">math_operator模块接口说明</span>
+## <span id="math_operator">math_operator</span>
 
 ### 函数
 
