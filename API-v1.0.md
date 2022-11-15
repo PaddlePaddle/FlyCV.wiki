@@ -1779,7 +1779,7 @@ bool imwrite(const std::string& file_name, Mat& img, int quality = 95);
 Mat imdecode(const uint8_t* buf, const size_t size, int flags = 0);
 ```
 
-**说明：** 对输入标准JPEG或PNG数据，进行解码，返回Mat对象（**仅支持PKG_BGR_U8或GRAY_U8**）
+**说明：** 对输入标准JPEG或PNG数据，进行解码，返回Mat对象（仅支持PKG_BGR_U8或GRAY_U8）
 
 返回对象非空表示运行成功，为空则表示运行失败
 
