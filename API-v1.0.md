@@ -105,6 +105,7 @@
 <br>
 
 ### 枚举类型
+
 #### <span id="FCVImageType">`FCVImageType - 图像类型枚举`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
