@@ -26,8 +26,8 @@
 - <a href="#get_thread_num"> get_thread_num </a>
 </details>
 
-<a href="#img_transform">
-<details open><summary><h3>:book: img_transform</h3></summary>
+
+<details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
 
 - <a href="#ColorConvertType"> ColorConvertType </a>
 - <a href="#FlipType"> FlipType </a>
@@ -47,10 +47,9 @@
 - <a href="#add_weighted"> add_weighted </a>
 - <a href="#extract_channel"> extract_channel </a>
 </details>
-</a>
 
-<a href="#img_calculation">
-<details open><summary><h3>:book: img_calculation</h3></summary>
+
+<details open><summary><h3><a href="#img_calculation">:book: img_calculation</a></h3></summary>
 
 - <a href="#connected_components"> connected_components </a>
 - <a href="#find_homography"> find_homography </a>
@@ -61,10 +60,8 @@
 - <a href="#min_max_loc"> min_max_loc </a>
 - <a href="#norm"> norm </a>
 </details>
-</a>
 
-<a href="#fusion_api">
-<details open><summary><h3>:book: fusion_api</h3></summary>
+<details open><summary><h3><a href="#fusion_api">:book: fusion_api</a></h3></summary>
 
 - <a href="#nv12_to_resize_to_bgr"> nv12_to_resize_to_bgr </a>
 - <a href="#nv21_to_resize_to_bgr"> nv21_to_resize_to_bgr </a>
@@ -73,25 +70,23 @@
 - <a href="#split_to_memcpy"> split_to_memcpy </a>
 - <a href="#bgra_to_resize_to_bgr"> bgra_to_resize_to_bgr </a>
 </details>
-</a>
 
-<a href="#media_io">
-<details open><summary><h3>:book: media_io</h3></summary>
+
+<details open><summary><h3><a href="#media_io">:book: media_io</a></h3></summary>
 
 - <a href="#imread"> imread </a>
 - <a href="#imwrite"> imwrite </a>
 - <a href="#imdecode"> imdecode </a>
 - <a href="#imencode"> imencode </a>
 </details>
-</a>
 
-<a href="#math_operator">
-<details open><summary><h3>:book: math_operator</h3></summary>
+
+<details open><summary><h3><a href="#math_operator">:book: math_operator</a></h3></summary>
 
 - <a href="#get_l2"> get_l2 </a>
 - <a href="#dot_vectors"> dot_vectors </a>
 </details>
-</a>
+
 
 <hr>
 <br>
@@ -727,7 +722,7 @@ int get_thread_num();
 
 <br>
 
-## img_transform模块API说明
+## <span id="img_transform">img_transform模块</span>
 
 ### 枚举类型
 
@@ -1172,8 +1167,8 @@ int warp_perspective(
 |dst|Mat&|目标图|
 |m|Mat&|透视变换矩阵|
 |flag|InterpolationType|插值变换，仅支持双线性插值|
-|border\_method|FcvBorderTypes|边界填充方式，仅支持常量填充|
-|border\_value|const Scalar|填充的值|
+|border_method|BorderTypes|边界填充方式，仅支持常量填充|
+|border_value|const Scalar|填充的值|
 
 <br>
 
@@ -1225,8 +1220,9 @@ void extract_channel(
 
 <br>
 
-## img_calcualtion模块接口说明
-### __函数__
+## <span id="img_calcualtion">img_calcualtion模块接口说明</span>
+
+### 函数
 
 #### <span id="connected_components">`connected_components`</span>
 
@@ -1415,7 +1411,7 @@ double norm(Mat& src, NormTypes norm_type = NormTypes::NORM_L2);
 
 <br>
 
-## fusion_api模块接口说明
+## <span id="fusion_api">fusion_api模块接口说明</span>
 
 ### 函数
 
@@ -1572,7 +1568,7 @@ int bgra_to_resize_to_bgr(
 
 <br>
 
-## imgcodes模块API说明
+## <span id="imgcodes">imgcodes模块API说明</span>
 
 ### 函数
 
@@ -1656,7 +1652,7 @@ bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf,
 
 <br>
 
-## math\_operator模块接口说明
+## <span id="math_operator">math_operator模块接口说明</span>
 
 ### 函数
 
