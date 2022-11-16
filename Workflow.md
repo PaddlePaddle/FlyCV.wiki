@@ -41,8 +41,11 @@ For easy synchronization of the original repository, use the following command t
 cd FlyCV && git remote add upstream https://github.com/PaddlePaddle/FlyCV.git
 ```
 
-Before you start making any changes to your local files, it's a good practice to first synchronize your local repository with the project repository. Use `git pull upstream develop` to pull any changes from the develop branch of the upstream into your local repository.
+Before coding, it's a good practice to first synchronize your local repository with the project repository. Use `git pull upstream develop` to pull any changes from the develop branch of the upstream into your local repository.
 
 <br>
 
 ### :footprints: Step 6: Create pull request
+
+Push your changes to your fork repository by using `git push origin <branch name>`. If you want to sync to the upstream repository, all you need to do is create a pull request.
+
