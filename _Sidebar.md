@@ -1,7 +1,7 @@
 #### [Homepage](https://github.com/PaddlePaddle/FlyCV/wiki)
 - [ChangeLog](https://github.com/PaddlePaddle/FlyCV/wiki/ChangeLog)
 #### [Development](https://github.com/PaddlePaddle/FlyCV/wiki/Development)
-- [Code style]()
+- [Code styles]()
     - [C++ code style](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp-code-style)
 - [Compile manual](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-manual)
 
