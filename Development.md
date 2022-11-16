@@ -1,1 +1,14 @@
-You are welcome to contribute to FlyCV. Before Contributing, you have to agree with the [FlyCV Contributor License Agreement（CLA）](https://cla-assistant.io/PaddlePaddle/FlyCV?pullRequest=2).
+You are welcome to contribute to **FlyCV**, we really appreciate it. Let's develop an excellent high-performance computer vision system together.
+
+### Before you start contributing
+
+* Make sure you agree to contribute your code under [FlyCV (Apache 2.0) license](https://github.com/PaddlePaddle/FlyCV/blob/develop/LICENSE).
+* You have to agree with the [FlyCV Contributor License Agreement（CLA）](https://cla-assistant.io/PaddlePaddle/FlyCV?pullRequest=2).
+* You should fully understand our workflow and follow it.
+* Always check if a new feature already exists before developing.
+* If you're going to fix a bug, make sure it's still there in the latest version.
+
+### How to contribute
+1. Understand our [workflow]().
+2. Follow [coding standards]().
+3. Learn about [our code structure]().
