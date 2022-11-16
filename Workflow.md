@@ -22,6 +22,8 @@ Then a forked repository will appear on your profile page.
 
 Use the `git clone` command to copy the forked repository to the local.
 
+<br>
+
 ### :footprints: Step 4: Checkout a new branch
 
 For daily works like adding a new feature or fixing a bug, please open your feature branch before coding:
