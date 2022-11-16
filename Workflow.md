@@ -24,12 +24,20 @@ Use the `git clone` command to copy the forked repository to the local.
 
 <br>
 
-### :footprints: Step 4: Checkout a new branch
+### :footprints: Step 4: Checkout a new branch & contribute code
 
 For daily works like adding a new feature or fixing a bug, please open your feature branch before coding:
 
 ```
 git checkout -b my-work
+```
+
+We use the `pre-commit` to check the code style. Before your first commit, please install [pre-commit](http://pre-commit.com/) by running the following commands:
+
+```
+pip install pre-commit
+cd FlyCV
+pre-commit install
 ```
 
 <br>
