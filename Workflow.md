@@ -53,5 +53,6 @@ Return to your fork on GitHub, You can see a highlighted area that displays your
 
 <img width="80%" src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/highlight-pull-request.png" />
 
+Click the `Compare & pull request` button to create pull request, and then just waiting for the review.
 
 
