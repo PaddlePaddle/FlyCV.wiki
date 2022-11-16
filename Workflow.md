@@ -8,4 +8,4 @@ First, sign into your GitHub account. If you don't have an account yet, just [cr
 
 Go to the [FlyCV](https://github.com/PaddlePaddle/FlyCV) repository, fork it by clicking the `Fork` button in the upper right corner.
 
-<img width="45%" src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/github_fork.png" />
+<img width="50%" src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/github_fork.png" />
