@@ -1,0 +1,1 @@
+You are welcome to contribute to FlyCV. Before Contributing, you have to agree with the [FlyCV Contributor License Agreement（CLA）](https://cla-assistant.io/PaddlePaddle/FlyCV?pullRequest=2).
