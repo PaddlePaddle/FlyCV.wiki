@@ -1,10 +1,10 @@
 The detailed workflow for contributing code is described below.
 
-### Step 1: Sign into GitHub
+### :footprints: Step 1: Sign into GitHub
 
 First, sign into your GitHub account. If you don't have an account yet, just [create one](https://github.com/).
 
-### Step 2: Fork the repository
+### :footprints: Step 2: Fork the repository
 
 Go to the [FlyCV](https://github.com/PaddlePaddle/FlyCV) repository, fork it by clicking the `Fork` button in the upper right corner.
 
@@ -13,3 +13,9 @@ Go to the [FlyCV](https://github.com/PaddlePaddle/FlyCV) repository, fork it by 
 Then a forked repository will appear on your profile page.
 
 <img width="50%" src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/forked_repository.png" />
+
+### :footprints: Step 3: Clone the fork
+
+Use the `git clone` command to copy the forked repository to the local.
+
+### :footprints: Step 4: Set the upstream
