@@ -47,5 +47,9 @@ Before coding, it's a good practice to first synchronize your local repository w
 
 ### :footprints: Step 6: Create pull request
 
-Push your changes to your fork repository by using `git push origin <branch name>`. If you want to sync to the upstream repository, all you need to do is create a pull request.
+Push your changes to your fork repository by using `git push origin <branch name>`. 
+
+Return to your fork on GitHub, You can see a highlighted area that displays your recently pushed branch:
+
+
 
