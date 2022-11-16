@@ -10,6 +10,6 @@ You are welcome to contribute to **FlyCV**, we really appreciate it. Join us and
 
 ### How to contribute
 1. Understand our [workflow](https://github.com/PaddlePaddle/FlyCV/wiki/Workflow).
-2. Follow [coding standards]().
+2. Follow [coding standards](https://github.com/PaddlePaddle/FlyCV/wiki/Code-styles).
 3. Try to [compile]().
 4. In order to facilitate adding features, you need to understand our [code structure]().
