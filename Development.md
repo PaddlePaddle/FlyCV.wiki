@@ -11,4 +11,5 @@ You are welcome to contribute to **FlyCV**, we really appreciate it. Let's devel
 ### How to contribute
 1. Understand our [workflow]().
 2. Follow [coding standards]().
-3. Learn about [our code structure]().
+3. Try to [compile]().
+4. In order to facilitate adding features, you need to understand our [code structure]().
