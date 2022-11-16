@@ -27,7 +27,7 @@ Go to install docker（optional）: [Docker Installation](https://www.docker.com
 #### <span id="namespace-compile-options">Namespace Compile options</span>
 |compile options|default|description|
 |:--|:--:|:--|
-|:page_with_curl: FLYCV_NAMESPACE|flycv|you can change to any customized namespace to avoid library conflicts，|
+|:page_with_curl: FLYCV_NAMESPACE|flycv|you can change to any customized namespace to avoid library conflicts|
 
 <br>
 
