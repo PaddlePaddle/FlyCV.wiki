@@ -19,3 +19,9 @@ Then a forked repository will appear on your profile page.
 Use the `git clone` command to copy the forked repository to the local.
 
 ### :footprints: Step 4: Set the upstream
+For easy synchronization of the original repository, execute the following command to add the upstream repository.
+
+```
+cd FlyCV
+git remote add upstream https://github.com/PaddlePaddle/FlyCV.git
+```
