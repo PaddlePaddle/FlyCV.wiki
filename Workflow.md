@@ -4,6 +4,8 @@ The detailed workflow for contributing code is described below.
 
 First, sign into your GitHub account. If you don't have an account yet, just [create one](https://github.com/).
 
+<br>
+
 ### :footprints: Step 2: Fork the repository
 
 Go to the [FlyCV](https://github.com/PaddlePaddle/FlyCV) repository, fork it by clicking the `Fork` button in the upper right corner.
@@ -13,6 +15,8 @@ Go to the [FlyCV](https://github.com/PaddlePaddle/FlyCV) repository, fork it by 
 Then a forked repository will appear on your profile page.
 
 <img width="50%" src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/forked_repository.png" />
+
+<br>
 
 ### :footprints: Step 3: Clone the fork
 
@@ -26,6 +30,8 @@ For daily works like adding a new feature or fixing a bug, please open your feat
 git checkout -b my-work
 ```
 
+<br>
+
 ### :footprints: Step 5: Set the upstream repository for synchronizing
 For easy synchronization of the original repository, use the following command to add the upstream repository.
 
@@ -34,5 +40,7 @@ cd FlyCV && git remote add upstream https://github.com/PaddlePaddle/FlyCV.git
 ```
 
 Before you start making any changes to your local files, it's a good practice to first synchronize your local repository with the project repository. Use `git pull upstream develop` to pull any changes from the develop branch of the upstream into your local repository.
+
+<br>
 
 ### :footprints: Step 6: Create pull request
