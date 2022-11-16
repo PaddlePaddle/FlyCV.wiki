@@ -1,4 +1,4 @@
-You are welcome to contribute to **FlyCV**, we really appreciate it. Let's develop an excellent high-performance computer vision system together.
+You are welcome to contribute to **FlyCV**, we really appreciate it. Join us and develop an awesome high-performance computer vision system.
 
 ### Before you start contributing
 
