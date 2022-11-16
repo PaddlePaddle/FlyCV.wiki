@@ -22,6 +22,5 @@ Use the `git clone` command to copy the forked repository to the local.
 For easy synchronization of the original repository, execute the following command to add the upstream repository.
 
 ```
-cd FlyCV
-git remote add upstream https://github.com/PaddlePaddle/FlyCV.git
+cd FlyCV && git remote add upstream https://github.com/PaddlePaddle/FlyCV.git
 ```
