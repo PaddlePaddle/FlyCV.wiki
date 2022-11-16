@@ -18,7 +18,15 @@ Then a forked repository will appear on your profile page.
 
 Use the `git clone` command to copy the forked repository to the local.
 
-### :footprints: Step 4: Set the upstream repository for synchronizing
+### :footprints: Step 4: Checkout a new branch
+
+For daily works like adding a new feature or fixing a bug, please open your feature branch before coding:
+
+```
+git checkout -b my-work
+```
+
+### :footprints: Step 5: Set the upstream repository for synchronizing
 For easy synchronization of the original repository, use the following command to add the upstream repository.
 
 ```
@@ -26,3 +34,5 @@ cd FlyCV && git remote add upstream https://github.com/PaddlePaddle/FlyCV.git
 ```
 
 Before you start making any changes to your local files, it's a good practice to first synchronize your local repository with the project repository. Use `git pull upstream develop` to pull any changes from the develop branch of the upstream into your local repository.
+
+### :footprints: Step 6: Create pull request
