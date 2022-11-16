@@ -12,4 +12,4 @@ Go to the [FlyCV](https://github.com/PaddlePaddle/FlyCV) repository, fork it by 
 
 Then a forked repository will appear on your profile page.
 
-<img width="30%" src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/forked_repository.png" />
+<img width="50%" src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/forked_repository.png" />
