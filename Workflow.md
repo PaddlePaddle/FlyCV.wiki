@@ -51,5 +51,7 @@ Push your changes to your fork repository by using `git push origin <branch name
 
 Return to your fork on GitHub, You can see a highlighted area that displays your recently pushed branch:
 
+<img width="50%" src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/highlight-pull-request.png" />
+
 
 
