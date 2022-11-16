@@ -74,6 +74,8 @@ Go to install docker（optional）: [Docker Installation](https://www.docker.com
 |:page_with_curl: WITH_FCV_CIRCLE|ON|circle drawing|
 |:page_with_curl: WITH_FCV_LINE|ON|line drawing|
 
+<br>
+
 #### <span id="cpu-compile-options">CPU compile options</span>
 |compile options|default|description|
 |:--|:--:|:--|
@@ -83,6 +85,8 @@ Go to install docker（optional）: [Docker Installation](https://www.docker.com
 |:rocket: ENABLE_NEON|ON|enable neon instruction set optimization on arm architecture|
 |:rocket: ENABLE_SVE2|OFF|enable SVE2 instruction set optimization on arm architecture|
 
+<br>
+
 #### <span id="other-compile-options">Other compile options</span>
 |compile options|default|description|
 |:--|:--:|:--|
@@ -90,6 +94,7 @@ Go to install docker（optional）: [Docker Installation](https://www.docker.com
 |:bookmark: BUILD_BENCHMARK|ON|enable performance test|
 |:bookmark: BUILD_SAMPLES|ON|enable samples|
 
+<br>
 <hr>
 
 ### <span id="android">For Android Libraries<span>
