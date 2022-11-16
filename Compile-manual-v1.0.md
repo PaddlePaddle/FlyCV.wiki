@@ -5,6 +5,7 @@ Go to install docker（optional）: [Docker Installation](https://www.docker.com
 ### Contents
 
 - <a href="#compile-options">:bulb: Compile Options Support</a>
+  - <a href="namespace-compile-options">:round_pushpin: Namespace Compile options</a>
   - <a href="#function-compile-options">:round_pushpin: Function compile options</a>
   - <a href="#cpu-compile-options">:round_pushpin: CPU optimization compile options</a>
   - <a href="#other-compile-options">:round_pushpin: Other compile options</a>
@@ -22,6 +23,14 @@ Go to install docker（optional）: [Docker Installation](https://www.docker.com
 <br>
 
 ### <span id="compile-options">Compile Options Support</span>
+
+#### <span id="namespace-compile-options">Namespace Compile options</span>
+|compile options|default|description|
+|:--|:--:|:--|
+|:page_with_curl: FLYCV_NAMESPACE|flycv|you can change to any customized namespace to avoid library conflicts，|
+
+<br>
+
 #### <span id="function-compile-options">Function compile options</span>
 |compile options|default|description|
 |:--|:--:|:--|
