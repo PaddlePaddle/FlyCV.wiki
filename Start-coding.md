@@ -64,10 +64,12 @@ After executing the above command, use `git status` to see that there are two fi
 
 <img width=60% src="https://user-images.githubusercontent.com/10016040/202398833-94d702fc-58f8-42b6-be32-be9e94441737.png" />
 
+<br/>
+
 1. `cmake/FalconCVBuildList.cmake` : Automatically add compile option switches in the file.
 
 ```
-option(WITH_FCV_BLUR "Build falconcv blur" ON)
+option(WITH_FCV_BLUR "Build module blur" ON)
 ```
 
 2. `include/falconcv.h.in` : The header file automatically added to the user-oriented file.
