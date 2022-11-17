@@ -62,7 +62,7 @@ python3 tools/add_module/add_module.py modules/img_transform/blur
 
 After executing the above command, use `git status` to see that there are two file changes and one file addition.
 
-<img width=80% src="https://user-images.githubusercontent.com/10016040/202398833-94d702fc-58f8-42b6-be32-be9e94441737.png" />
+<img width=70% src="https://user-images.githubusercontent.com/10016040/202398833-94d702fc-58f8-42b6-be32-be9e94441737.png" />
 
 
 执行完上述命令后，使用 git status 查看存在两处文件改动和一处文件新增。
