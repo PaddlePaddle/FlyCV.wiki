@@ -32,7 +32,58 @@ tools                            // tools for developing
 
 ```
 
-### How to add a new feature
+### How to add a new function
+
+You can use the script to add a new function. The script location is `tools/add_module`. 
+
+To use the script, You need to follow the steps below. 
+
+**1. Install python dependencies**
+
+```
+sudo pip3 install Jinja2
+```
+
+**2. Add a new module**
+
+```
+python3 tools/add_module.py modules/<parent_module>/<child_module>
+```
+
+parent_module：corresponds to the folder in the modules directory
+
+child_module：corresponds to the folder in the specific function directory
+
+**For example:**
+
+```
+python3 tools/add_module/add_module.py modules/img_transform/blur
+```
+
+After executing the above command, use `git status` to see that there are two file changes and one file addition.
+
+执行完上述命令后，使用 git status 查看存在两处文件改动和一处文件新增。
+
+① cmake/FalconCVBuildList.cmake文件中自动添加编译选项开关：
+option(WITH_FCV_BLUR "Build falconcv blur" ON)
+② include/falconcv.h.in 头文件中自动添加头文件包含：
+#cmakedefine WITH_FCV_BLUR
+
+#ifdef WITH_FCV_BLUR
+#include "modules/img_transform/blur/interface/blur.h"
+#endif
+③ modules/img_transform/blur目录下自动生成include/interface/src目录和部分文件。
+modules/img_transform/blur
+    ├── include
+    │   └── blur_common.h
+    ├── interface
+    │   └── blur.h
+    └── src
+        ├── blur.cpp
+        └── blur_common.cpp
+include：内部头文件存放目录
+interface：对外头文件存放目录
+src：算子源码实现目录
 
 ### Unit Test
 
