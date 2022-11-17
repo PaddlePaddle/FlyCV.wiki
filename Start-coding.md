@@ -63,7 +63,7 @@ child_module：corresponds to the folder in the specific function directory
 
 Let's feel it through an example.
 
-**For example:**
+**example:**
 
 ```
 python3 tools/add_module/add_module.py modules/img_transform/blur
