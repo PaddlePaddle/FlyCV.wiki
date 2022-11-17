@@ -1,4 +1,4 @@
-### Source Code Directory Structure
+### Source Directory Structure
 
 First of all, we need to understand the directory organization of the source code
 
@@ -32,6 +32,8 @@ tools                            // tools for developing
 
 ```
 
+<br>
+
 ### How to add a new function
 
 You can use the script to add a new function. The script location is `tools/add_module`. 
@@ -54,6 +56,13 @@ parent_module：corresponds to the folder in the modules directory
 
 child_module：corresponds to the folder in the specific function directory
 
+**The above is all you have to do, and then you can fully focus on writing functional code.**
+
+
+<br>
+
+Let's feel it through an example.
+
 **For example:**
 
 ```
@@ -66,7 +75,7 @@ After executing the above command, use `git status` to see that there are two fi
 
 <br/>
 
-1. `cmake/FalconCVBuildList.cmake` : Automatically add compile option switches in the file.
+1. `cmake/FalconCVBuildList.cmake` : Automatically add compile option in the file.
 
 ```
 option(WITH_FCV_BLUR "Build module blur" ON)
@@ -74,14 +83,15 @@ option(WITH_FCV_BLUR "Build module blur" ON)
 
 2. `include/falconcv.h.in` : The header file automatically added to the user-oriented file.
 
-```#cmakedefine WITH_FCV_BLUR
+```
+#cmakedefine WITH_FCV_BLUR
 
 #ifdef WITH_FCV_BLUR
 #include "modules/img_transform/blur/interface/blur.h"
 #endif
 ```
 
-③ modules/img_transform/blur目录下自动生成include/interface/src目录和部分文件。
+3. View the generated module directory structure.
 
 ```
 modules/img_transform/blur
@@ -94,9 +104,13 @@ modules/img_transform/blur
         └── blur_common.cpp
 ```
 
-include：内部头文件存放目录
-interface：对外头文件存放目录
-src：算子源码实现目录
+**interface：** user-oriented header files directory
+
+**include：** internal header files directory
+
+**src：** implementation directory
+
+<br>
 
 ### Unit Test
 
