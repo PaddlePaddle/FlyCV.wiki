@@ -4,7 +4,7 @@ We support most major operating systems, Here we take android and armlinux as ex
 
 **step 1:** Download release binary files from [released packages]().
 
-**step 2:** Adding code.
+**step 2:** Code as below.
 
 create a main.cpp and copy the following code.
 
