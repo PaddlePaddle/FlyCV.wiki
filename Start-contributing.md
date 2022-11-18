@@ -1,4 +1,12 @@
-Before you start coding, you need to understand our [workflow](https://github.com/PaddlePaddle/FlyCV/wiki/Workflow) and [coding standards](https://github.com/PaddlePaddle/FlyCV/wiki/Code-styles).
+### Before you start contributing
+
+* Make sure you agree to contribute your code under [FlyCV (Apache 2.0) license](https://github.com/PaddlePaddle/FlyCV/blob/develop/LICENSE).
+* You have to agree with the [FlyCV Contributor License Agreement（CLA）](https://cla-assistant.io/PaddlePaddle/FlyCV?pullRequest=2).
+* You should fully understand our understand our [workflow](https://github.com/PaddlePaddle/FlyCV/wiki/Workflow) and [coding standards](https://github.com/PaddlePaddle/FlyCV/wiki/Code-styles) and follow it.
+* Always check if a new feature already exists before developing.
+* If you're going to fix a bug, make sure it's still there in the latest version.
+
+<br>
 
 ### Source Directory Structure
 
