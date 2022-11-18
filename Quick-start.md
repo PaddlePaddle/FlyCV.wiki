@@ -4,7 +4,7 @@ We support most major operating systems, Here we take android and armlinux as ex
 
 **step 1:** Download release binary files from [released packages]().
 
-**step 2:** Code as below.
+**step 2:** Follow the instructions below to add the code.
 
 create a main.cpp and copy the following code.
 
@@ -12,10 +12,10 @@ create a main.cpp and copy the following code.
 #include "flycv.h"
 
 int main(int argc, char** argv) {
-    fcv::Mat src;
     fcv::Mat dst;
-    fcv::imread("user.jpg", src);
-    fcv::resize(src, dst, Size(320, 180));
+    fcv::Mat src = fcv::imread("user.jpg");
+    fcv::resize(src, dst, fcv::Size(320, 180));
+    fcv::imwrite("resize.jpg", dst);
 
     return 0;
 }
@@ -24,11 +24,39 @@ int main(int argc, char** argv) {
 create a CMakeLists.txt and copy the following code.
 
 ```
+cmake_minimum_required(VERSION 3.10)
+project(flycv_test)
+add_compile_options(-std=c++11)
+find_library(
+    log-lib
+    log)
+
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/flycv/include)
+link_directories(${CMAKE_CURRENT_SOURCE_DIR}/flycv/${ANDROID_ABI})
+
+add_executable(${PROJECT_NAME} main.cpp)
+target_link_libraries(${PROJECT_NAME}
+    ${log-lib}
+    libflycv_static.a
+    libpng16.a
+    libturbojpeg.a
+    libz.a)
 ```
 
 **step 3:** compile on local machine
 
 ```
+mkdir build
+cd build
+cmake -DCMAKE_SYSTEM_NAME=Android -DANDROID_NDK=${ANDROID_NDK} \
+        -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK}"/build/cmake/android.toolchain.cmake \
+        -DANDROID_ABI=$1 \
+        -DANDROID_STL=c++_static \
+        -DANDROID_PLATFORM=android-21 \
+        -DCMAKE_BUILD_TYPE=Release \
+        ..
+
+make -j4
 ```
 
 **step 4:** Run on android terminal
