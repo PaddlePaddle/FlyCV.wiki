@@ -12,7 +12,7 @@ Now let's see how to develop a function module.
 
 ### Source Directory Structure
 
-First of all, we need to understand the directory organization of the source code
+First of all, we need to understand the directory organization of the source code.
 
 ```
 benchmark                        // performance test
