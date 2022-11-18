@@ -1,4 +1,6 @@
-We support most major operating systems, Here we take android and armlinux as examples, let's start quickly with a demo:
+We support most major operating systems, here we take armlinux and android as examples.
+
+Let's start quickly with a demo:
 
 ### Run in 5 minutes（Android）
 
