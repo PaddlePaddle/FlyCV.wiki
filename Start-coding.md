@@ -36,6 +36,8 @@ tools                            // tools for developing
 
 ### How to add a new function
 
+To make it easier for everyone to develop, We provide a tool to quickly generate templates.
+
 You can use the script to add a new function. The script location is `tools/add_module`. 
 
 To use the script, You need to follow the steps below. 
@@ -114,18 +116,68 @@ include：   internal header files directory
 src：       implementation directory
 ```
 
-
-
 4. `tests/modules/img_transform/blur_test.cpp` : unit test file.
 
 5. `benchmark/modules/img_transform/blur_bench.cpp` : performance test file.
 
+**Then you can fully focus on writing functional code.**
+
 <br>
 
-**The above is all you have to do, and then you can fully focus on writing functional code.**
+### Compile
+Please refer to the [compilation documentation]().
 
 <br>
 
 ### Unit Test
 
+Like many open source libraries, we use GoogleTest as our unit test framework, learn about [GoogleTest](https://google.github.io/googletest/).
+
+The tool generates a simple unit test template, here is an example.
+
+```
+class BlurTest : public ::testing::Test {
+    void SetUp() override {
+        // (optional) prepare test data for every case
+    }
+};
+
+TEST_F(BlurTest, PositiveInput) {
+    // add your test code here
+}
+```
+
+Just modify this file to complete the test case.
+
+<br>
+
 ### Benchmark Test
+
+we use benchmark as our performance test framework, learn about [benchmark](https://github.com/google/benchmark/blob/main/docs/user_guide.md).
+
+The tool generates a simple performance test template, here is an example.
+
+```
+class BlurBench : public benchmark::Fixture {
+public:
+    void SetUp(const ::benchmark::State& state) {
+        set_thread_num(G_THREAD_NUM);
+
+        // (optional) prepare test data for every case
+    }
+};
+
+BENCHMARK_DEFINE_F(BlurBench, PlaceHolder)
+        (benchmark::State& state) {
+    // add your code here
+    // don't forget to replace the PlaceHolder with a meaningful one
+};
+
+// don't forget to replace the PlaceHolder with a meaningful one
+BENCHMARK_REGISTER_F(BlurBench, PlaceHolder)
+        ->Unit(benchmark::kMicrosecond)
+        ->Iterations(100)
+        ->DenseRange(55, 255, 200);
+```
+
+Just modify this file to complete the performance test case.
