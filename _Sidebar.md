@@ -5,7 +5,7 @@
 - [API Documents](https://github.com/PaddlePaddle/FlyCV/wiki/API-Documents)
 #### [Development](https://github.com/PaddlePaddle/FlyCV/wiki/Development)
 - [Start Contributing](https://github.com/PaddlePaddle/FlyCV/wiki/Start-Contributing)
-- [WorkFlow](https://github.com/PaddlePaddle/FlyCV/wiki/WorkFlow)
+- [Workflow](https://github.com/PaddlePaddle/FlyCV/wiki/WorkFlow)
 - [Code Styles](https://github.com/PaddlePaddle/FlyCV/wiki/Code-Styles)
     - [C++ Code Style](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp-code-style)
 - [Compile Manual](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-Manual)
