@@ -1,4 +1,6 @@
-### Source Directory Structure
+Before you start coding, you need to understand our [workflow](https://github.com/PaddlePaddle/FlyCV/wiki/Workflow) and [coding standards](https://github.com/PaddlePaddle/FlyCV/wiki/Code-styles).
+
+#### Source Directory Structure
 
 First of all, we need to understand the directory organization of the source code
 
@@ -34,7 +36,7 @@ tools                            // tools for developing
 
 <br>
 
-### How to add a new function
+#### How to add a new function
 
 To make it easier for everyone to develop, We provide a tool to quickly generate templates.
 
@@ -124,12 +126,12 @@ src：       implementation directory
 
 <br>
 
-### Compile
+#### Compile
 Please refer to the [compilation documentation](). We provide compilation methods for different platforms.
 
 <br>
 
-### Unit Test
+#### Unit Test
 
 Like many open source libraries, we use GoogleTest as our unit test framework, learn about [GoogleTest](https://google.github.io/googletest/).
 
@@ -151,7 +153,7 @@ Just modify this file to complete the test case.
 
 <br>
 
-### Benchmark Test
+#### Benchmark Test
 
 we use benchmark as our performance test framework, learn about [benchmark](https://github.com/google/benchmark/blob/main/docs/user_guide.md).
 
