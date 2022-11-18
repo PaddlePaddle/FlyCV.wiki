@@ -1,5 +1,44 @@
-We support most major operating systems, let's start quickly with a demo:
+We support most major operating systems, Here we take android and armlinux as examples, let's start quickly with a demo:
 
-### Run in five minutes（Android）
+### Run in 5 minutes（Android）
 
-### Run in five minutes（Linux）
+**step 1:** Download release binary files from [released packages]().
+
+**step 2:** Adding code.
+
+Create a main.cpp and copy the following code.
+
+```
+#include "flycv.h"
+
+int main(int argc, char** argv) {
+    fcv::Mat src;
+    fcv::Mat dst;
+    fcv::imread("user.jpg", src);
+    fcv::resize(src, dst, Size(320, 180));
+
+    return 0;
+}
+```
+
+Create a CMakeLists.txt and copy the following code.
+
+```
+```
+
+**step 3:** compile on local machine
+
+```
+```
+
+**step 4:** Run on android terminal
+
+```
+```
+
+<br> 
+
+### Run in five minutes（armlinux）
+
+```
+```
