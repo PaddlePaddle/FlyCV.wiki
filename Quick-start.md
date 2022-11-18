@@ -45,13 +45,17 @@ target_link_libraries(${PROJECT_NAME}
 
 **step 3:** compile on local machine
 
+We use android ndk to cross compile. Go to [download](https://developer.android.google.cn/ndk/downloads/
+) if you don't have one locally. 
 ```
+export ANDROID_NDK={Your ndk path}
+// such as: export ANDROID_NDK=/home/flycv/android-ndk-r16b
+
 mkdir build
 cd build
-cmake -DCMAKE_SYSTEM_NAME=Android -DANDROID_NDK=${ANDROID_NDK} \
+cmake -DANDROID_NDK=${ANDROID_NDK} \
         -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK}"/build/cmake/android.toolchain.cmake \
-        -DANDROID_ABI=$1 \
-        -DANDROID_STL=c++_static \
+        -DANDROID_ABI=arm64-v8a \
         -DANDROID_PLATFORM=android-21 \
         -DCMAKE_BUILD_TYPE=Release \
         ..
@@ -62,6 +66,17 @@ make -j4
 **step 4:** Run on android terminal
 
 ```
+adb push build/flycv_test /data/local/tmp/
+adb push user.jpg /data/local/tmp/
+adb shell
+cd /data/local/tmp/
+./flycv_test
+```
+
+You can download the result picture to local.
+
+```
+adb pull /data/local/tmp/resize.jpg
 ```
 
 <br> 
