@@ -23,7 +23,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-create a CMakeLists.txt and copy the following code.
+create a CMakeLists.txt at the same directory and copy the following code.
 
 ```
 cmake_minimum_required(VERSION 3.10)
@@ -79,7 +79,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-create a CMakeLists.txt and copy the following code.
+create a CMakeLists.txt at the same directory and copy the following code.
 
 ```
 cmake_minimum_required(VERSION 3.10)
