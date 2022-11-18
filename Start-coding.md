@@ -125,7 +125,7 @@ src：       implementation directory
 <br>
 
 ### Compile
-Please refer to the [compilation documentation]().
+Please refer to the [compilation documentation](). We provide compilation methods for different platforms.
 
 <br>
 
