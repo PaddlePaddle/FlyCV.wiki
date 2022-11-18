@@ -2,7 +2,7 @@ We support most major operating systems, here we take armlinux and android as ex
 
 Let's start quickly with a demo:
 
-### Run in five minutes（armlinux）
+### Run in 5 minutes（armlinux）
 
 **step 1:** Download release binary files from [released packages]().
 
