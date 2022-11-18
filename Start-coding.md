@@ -49,36 +49,42 @@ sudo pip3 install Jinja2
 **2. Add a new module**
 
 ```
-python3 tools/add_module.py modules/<parent_module>/<child_module>
+python3 tools/add_module.py modules/<parent_module>/<child_module> <ON|OFF>
 ```
 
-parent_module：corresponds to the folder in the modules directory
+> parent_module: Corresponds to the folder in the modules directory.
 
-child_module：corresponds to the folder in the specific function directory
+> child_module: Corresponds to the folder in the specific function directory.
 
-**The above is all you have to do, and then you can fully focus on writing functional code.**
+> ON|OFF: Specify whether to enable compilation by default for new modules.
 
-
-<br>
-
-Let's feel it through an example.
-
-**example:**
+**for example:**
 
 ```
-python3 tools/add_module/add_module.py modules/img_transform/blur
+python3 tools/add_module/add_module.py modules/img_transform/blur OFF
 ```
 
-After executing the above command, use `git status` to see that there are two file changes and one file addition.
+After executing the above command, view the changes with `git status`.
 
-<img width=60% src="https://user-images.githubusercontent.com/10016040/202398833-94d702fc-58f8-42b6-be32-be9e94441737.png" />
+```
+On branch my-work
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   cmake/FCVBuildList.cmake
+	modified:   include/flycv.h.in
 
-<br/>
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	benchmark/modules/img_transform/blur_bench.cpp
+	modules/img_transform/blur/
+	tests/modules/img_transform/blur_test.cpp
+```
 
 1. `cmake/FalconCVBuildList.cmake` : Automatically add compile option in the file.
 
 ```
-option(WITH_FCV_BLUR "Build module blur" ON)
+option(WITH_FCV_BLUR "Build module blur" OFF)
 ```
 
 2. `include/falconcv.h.in` : The header file automatically added to the user-oriented file.
@@ -102,13 +108,21 @@ modules/img_transform/blur
     └── src
         ├── blur.cpp
         └── blur_common.cpp
+
+interface： user-oriented header files directory
+include：   internal header files directory
+src：       implementation directory
 ```
 
-**interface：** user-oriented header files directory
 
-**include：** internal header files directory
 
-**src：** implementation directory
+4. `tests/modules/img_transform/blur_test.cpp` : unit test file.
+
+5. `benchmark/modules/img_transform/blur_bench.cpp` : performance test file.
+
+<br>
+
+**The above is all you have to do, and then you can fully focus on writing functional code.**
 
 <br>
 
