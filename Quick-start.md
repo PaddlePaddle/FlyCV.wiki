@@ -2,6 +2,62 @@ We support most major operating systems, here we take armlinux and android as ex
 
 Let's start quickly with a demo:
 
+### Run in five minutes（armlinux）
+
+**step 1:** Download release binary files from [released packages]().
+
+**step 2:** Follow the instructions below to add the code.
+
+create a main.cpp and copy the following code.
+
+```
+#include "flycv.h"
+
+int main(int argc, char** argv) {
+    fcv::Mat dst;
+    fcv::Mat src = fcv::imread("user.jpg");
+    fcv::resize(src, dst, fcv::Size(src.width() / 2, src.height() / 2));
+    fcv::imwrite("resize.jpg", dst);
+
+    return 0;
+}
+```
+
+create a CMakeLists.txt and copy the following code.
+
+```
+cmake_minimum_required(VERSION 3.10)
+project(flycv_test)
+
+include_directories(${CMAKE_CURRENT_SOURCE_DIR}/flycv/include)
+link_directories(${CMAKE_CURRENT_SOURCE_DIR}/flycv/${ARCH})
+
+add_executable(${PROJECT_NAME} main.cpp)
+target_link_libraries(${PROJECT_NAME}
+    libflycv_static.a
+    libturbojpeg.a)
+```
+
+**step 3:** compile on armlinux
+
+```
+mkdir build && cd build
+cmake -DCMAKE_BUILD_TYPE=Release \
+        -DARCH=aarch64 \
+        ..
+make
+```
+
+**step 4:** Run on the machine
+
+```
+./flycv_test
+```
+
+The result file "resize.jpg" will be generated.
+
+<br>
+
 ### Run in 5 minutes（Android）
 
 **step 1:** Download release binary files from [released packages]().
@@ -82,8 +138,3 @@ adb pull /data/local/tmp/resize.jpg
 ```
 
 <br> 
-
-### Run in five minutes（armlinux）
-
-```
-```
