@@ -6,7 +6,7 @@ We support most major operating systems, Here we take android and armlinux as ex
 
 **step 2:** Adding code.
 
-Create a main.cpp and copy the following code.
+create a main.cpp and copy the following code.
 
 ```
 #include "flycv.h"
@@ -21,7 +21,7 @@ int main(int argc, char** argv) {
 }
 ```
 
-Create a CMakeLists.txt and copy the following code.
+create a CMakeLists.txt and copy the following code.
 
 ```
 ```
