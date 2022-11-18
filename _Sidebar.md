@@ -3,9 +3,9 @@
 #### [Usage]()
 - [API documents](https://github.com/PaddlePaddle/FlyCV/wiki/API-Documents)
 #### [Development](https://github.com/PaddlePaddle/FlyCV/wiki/Development)
+- [Start contributing]()
 - [Workflow](https://github.com/PaddlePaddle/FlyCV/wiki/Workflow)
 - [Code styles](https://github.com/PaddlePaddle/FlyCV/wiki/Code-styles)
     - [C++ code style](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp-code-style)
 - [Compile manual](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-manual)
-- [Start coding]()
 
