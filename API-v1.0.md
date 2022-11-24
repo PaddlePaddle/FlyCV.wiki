@@ -929,7 +929,7 @@ int copy_make_border(
         int bottom,
         int left,
         int right,
-        FcvBorderTypes border_type,
+        BorderTypes border_type,
         const Scalar& value = Scalar());
 ```
 
@@ -945,7 +945,7 @@ int copy_make_border(
 |bottom|int|图像底部需要填充的长度|
 |left|int|图像左边需要填充的长度|
 |right|int|图像右边需要填充的长度|
-|border\_type|FcvBorderTypes|边界填充算法，目前只支持`BORDER_CONSTANT`|
+|border\_type|BorderTypes|边界填充算法，目前只支持`BORDER_CONSTANT`|
 |value|const Scalar&|填充的像素值，默认为全0|
 
 <br>
@@ -999,7 +999,7 @@ int remap(
         const Mat& map1,
         const Mat& map2,
         InterpolationType inter_type = InterpolationType::INTER_LINEAR,
-        FcvBorderTypes border_method = FcvBorderTypes::BORDER_CONSTANT,
+        BorderTypes border_method = BorderTypes::BORDER_CONSTANT,
         const Scalar border_value = {0});
 ```
 
@@ -1012,7 +1012,7 @@ int remap(
 |map1|const Mat&|表示(x,y)坐标点或是x坐标，类型为GRAY\_S16或者GRAY\_F32|
 |map2|const Mat&|表示y坐标|
 |inter\_type|InterpolationType|使用的插值算法，仅支持双线性插值|
-|border\_method|FcvBorderTypes|使用的边界填充算法，仅支持常量填充|
+|border\_method|BorderTypes|使用的边界填充算法，仅支持常量填充|
 |border\_value|const Scalar|边界填充值|
 
 <br>
@@ -1132,7 +1132,7 @@ int warp_affine(
         Mat& dst,
         Mat& m,
         InterpolationType flag = InterpolationType::INTER_LINEAR,
-        FcvBorderTypes border_method = FcvBorderTypes::BORDER_CONSTANT,
+        BorderTypes border_method = BorderTypes::BORDER_CONSTANT,
         const Scalar borderValue = {0});
 ```
 
@@ -1146,7 +1146,7 @@ int warp_affine(
 |dst|Mat&|输出图像Mat对象引用|
 |m|Mat&| 变换系数矩阵**（目前仅支持：宽3，高2，单通道，float或double数据类型）** |
 |flag|InterpolationType|插值方式，仅支持双线性插值|
-|border_method|FcvBorderTypes|边界填充方式，仅支持常量填充|
+|border_method|BorderTypes|边界填充方式，仅支持常量填充|
 |borderValue|const Scalar|填充的边界值|
 
 <br>
