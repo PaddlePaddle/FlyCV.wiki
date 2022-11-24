@@ -755,9 +755,7 @@ int get_thread_num();
 
 ```cpp
 enum class ColorConvertType {
-    CVT_INVALID = 0,
-
-    CVT_PA_BGR2GRAY,
+    CVT_PA_BGR2GRAY = 0,
     CVT_PA_RGB2GRAY,
 
     CVT_PA_BGR2PA_RGB,
