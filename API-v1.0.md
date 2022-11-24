@@ -5,8 +5,8 @@
 - <a href="#core-enumeration">Enumeration </a>
 > - <a href="#FCVImageType"> FCVImageType </a>
 > - <a href="#InterpolationType"> InterpolationType </a>
-> - <a href="#BorderTypes"> BorderTypes </a>
-> - <a href="#NormTypes"> NormTypes </a>
+> - <a href="#BorderType"> BorderType </a>
+> - <a href="#NormType"> NormType </a>
 
 - <a href="#core-class"> Class </a>
 > - <a href="#Size_"> Size_ </a>
@@ -184,14 +184,14 @@ enum class InterpolationType {
 
 <br>
 
-#### <span id="BorderTypes">`BorderTypes`</span>
+#### <span id="BorderType">`BorderType`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
 **说明：** 边缘填充类型
 
 ```cpp
-enum class BorderTypes {
+enum class BorderType {
     BORDER_CONSTANT    = 0, //!< `iiiiii|abcdefgh|iiiiiii`  with some specified `i`
     BORDER_REPLICATE   = 1, //!< `aaaaaa|abcdefgh|hhhhhhh`
     BORDER_REFLECT     = 2, //!< `fedcba|abcdefgh|hgfedcb`
@@ -203,14 +203,14 @@ enum class BorderTypes {
 
 <br>
 
-#### <span id="NormTypes">`NormTypes`</span>
+#### <span id="NormType">`NormType`</span>
 
 **声明文件：** modules/core/base/interface/basic_types.h
 
 **说明：** 范数类型
 
 ```cpp
-enum class NormTypes {
+enum class NormType {
     NORM_INF       = 0,    // the max value of absolute value of src, for example: max =(|-1|, |2|) = 2
     NORM_L1,               // the sum of absolute value of src, for example: sum = |-1| + |2| = 3
     NORM_L2                // the Euclidean distance of src, for example: sum = sqrt((-1)^2 + (2)^2) = 5
