@@ -895,9 +895,9 @@ int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
 | ----------- | ---------------- | ----------------------------------------------------- |
 | src         | Mat              | 输入图像的Mat对象，**务必确保其图像数据在内存中连续** |
 | dst         | Mat              | 输出图像的Mat对象                                     |
-| type        | FCVImageType     | 输出图像的图像数据类型，需指定                        |
+| cvt_type    | ColorConvertType | 颜色空间转换类型                                      |
 
-<br>
+<br> 
 
 ```cpp
 int cvt_color(const Mat& src_y, Mat& src_u, Mat& src_v, Mat& dst, ColorConvertType cvt_type);
