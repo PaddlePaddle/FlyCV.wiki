@@ -9,6 +9,6 @@
 - [Workflow](https://github.com/PaddlePaddle/FlyCV/wiki/WorkFlow)
 - [Code Styles](https://github.com/PaddlePaddle/FlyCV/wiki/Code-Styles)
     - [C++ Code Style](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp-code-style)
-- [Compile Manual](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-Manual
+- [Compile Manual](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-Manual)
 
 
