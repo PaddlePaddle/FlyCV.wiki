@@ -1,4 +1,4 @@
-For easy compilation, we provide docker images for different platforms, you can also compile it on your local machine without docker.
+For easy compilation, we provide docker images for different platforms, you can also compile on your local machine.
 
 Go to install docker（optional）: [Docker Installation](https://www.docker.com/)
 
