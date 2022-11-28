@@ -22,16 +22,16 @@ Go to install docker（optional）: [Docker Installation](https://www.docker.com
 
 <br>
 
-### <span id="compile-options">Compile Options Support</span>
+### <span name="compile-options">Compile Options Support</span>
 
-#### <span id="namespace-compile-options">Namespace Compile options</span>
+#### <span name="namespace-compile-options">Namespace Compile options</span>
 |compile options|default|description|
 |:--|:--:|:--|
 |:page_with_curl: FLYCV_NAMESPACE|flycv|you can change to any customized namespace to avoid library conflicts|
 
 <br>
 
-#### <span id="function-compile-options">Function compile options</span>
+#### <span name="function-compile-options">Function compile options</span>
 |compile options|default|description|
 |:--|:--:|:--|
 |:card_index_dividers: BUILD_FCV_CORE|ON|core functions cannot be turned off|
