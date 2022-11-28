@@ -4,11 +4,11 @@ Go to install docker（optional）: [Docker Installation](https://www.docker.com
 
 ### Contents
 
-- <a href="#compile-options">:bulb: Compile Options Support</a>
-  - <a href="#namespace-compile-options">:round_pushpin: Namespace Compile options</a>
-  - <a href="#function-compile-options">:round_pushpin: Function compile options</a>
-  - <a href="#cpu-compile-options">:round_pushpin: CPU optimization compile options</a>
-  - <a href="#other-compile-options">:round_pushpin: Other compile options</a>
+- <a href="#compile-options">Compile Options Support</a>
+  - <a href="#namespace-compile-options">Namespace Compile options</a>
+  - <a href="#function-compile-options">Function compile options</a>
+  - <a href="#cpu-compile-options">CPU optimization compile options</a>
+  - <a href="#other-compile-options">Other compile options</a>
 
 - <a href="#android">:bulb: Compile Android Libraries</a>
 
