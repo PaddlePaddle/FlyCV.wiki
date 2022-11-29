@@ -1,3 +1,8 @@
+<div align=right>
+<b>English | <a href="https://github.com/PaddlePaddle/FlyCV/wiki/%E5%B7%A5%E4%BD%9C%E6%B5%81">简体中文</a></b>
+</div>
+<hr>
+
 The detailed workflow for contributing code is described below.
 
 ### :footprints: Step 1: Sign into GitHub
