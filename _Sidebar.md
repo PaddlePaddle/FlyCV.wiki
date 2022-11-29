@@ -1,4 +1,4 @@
-#### [主页](https://github.com/PaddlePaddle/FlyCV/wiki/主页)
+#### [主页](https://github.com/PaddlePaddle/FlyCV/wiki/%E4%B8%BB%E9%A1%B5)
 - [升级日志](https://github.com/PaddlePaddle/FlyCV/wiki/%E5%8D%87%E7%BA%A7%E6%97%A5%E5%BF%97)
 #### [用法](https://github.com/PaddlePaddle/FlyCV/wiki/Usage)
 - [快速开始](https://github.com/PaddlePaddle/FlyCV/wiki/Quick-Start)
