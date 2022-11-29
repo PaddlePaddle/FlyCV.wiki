@@ -1,6 +1,7 @@
-<div align=center>
-<img src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/flycv.png" width=100%>
+<div align=right>
+<b>English | <a href="https://github.com/PaddlePaddle/FlyCV/wiki/%E8%B4%A1%E7%8C%AE%E4%BB%A3%E7%A0%81">简体中文</a></b>
 </div>
+<hr>
 
 You are welcome to contribute to **FlyCV** , we really appreciate it. Join us and develop an awesome high-performance computer vision system.
 
