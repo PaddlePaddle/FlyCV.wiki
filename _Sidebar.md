@@ -6,7 +6,7 @@
 - [预编译库](https://github.com/PaddlePaddle/FlyCV/wiki/Release-Packages)
 #### [贡献代码](https://github.com/PaddlePaddle/FlyCV/wiki/%E8%B4%A1%E7%8C%AE%E4%BB%A3%E7%A0%81)
 - [立即开发](https://github.com/PaddlePaddle/FlyCV/wiki/%E7%AB%8B%E5%8D%B3%E5%BC%80%E5%8F%91)
-- [工作流](https://github.com/PaddlePaddle/FlyCV/wiki/WorkFlow)
+- [工作流](https://github.com/PaddlePaddle/FlyCV/wiki/%E5%B7%A5%E4%BD%9C%E6%B5%81)
 - [编码风格](https://github.com/PaddlePaddle/FlyCV/wiki/Code-Styles)
     - [C++编码风格](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp-code-style)
 - [编译手册](https://github.com/PaddlePaddle/FlyCV/wiki/Compile-Manual)
