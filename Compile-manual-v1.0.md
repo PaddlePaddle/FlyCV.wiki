@@ -120,7 +120,7 @@ cd FlyCV
 docker pull flycv/x86_64:android_17c_23c
 docker attach
 source /etc/ndk/r17c.env
-./scripts/armlinux/build.sh
+./scripts/android/build.sh
 ```
 
 <hr>
