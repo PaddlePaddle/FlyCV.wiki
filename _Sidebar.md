@@ -4,7 +4,7 @@
 - [快速开始](https://github.com/PaddlePaddle/FlyCV/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
 - [API文档](https://github.com/PaddlePaddle/FlyCV/wiki/API%E6%96%87%E6%A1%A3)
 - [预编译库](https://github.com/PaddlePaddle/FlyCV/wiki/Release-Packages)
-#### [贡献代码](https://github.com/PaddlePaddle/FlyCV/wiki/Development)
+#### [贡献代码](https://github.com/PaddlePaddle/FlyCV/wiki/%E8%B4%A1%E7%8C%AE%E4%BB%A3%E7%A0%81)
 - [开始开发](https://github.com/PaddlePaddle/FlyCV/wiki/Start-Contributing)
 - [工作流](https://github.com/PaddlePaddle/FlyCV/wiki/WorkFlow)
 - [编码风格](https://github.com/PaddlePaddle/FlyCV/wiki/Code-Styles)
