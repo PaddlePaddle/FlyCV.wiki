@@ -1,3 +1,8 @@
+<div align=right>
+<b>English | <a href="https://github.com/PaddlePaddle/FlyCV/wiki/%E4%B8%BB%E9%A1%B5">简体中文</a></b>
+</div>
+<hr>
+
 <div align=center>
 <img src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/flycv.png" width=100%>
 
