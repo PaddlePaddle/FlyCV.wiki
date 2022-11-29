@@ -9,11 +9,12 @@
 
 **📋 Change Points:**
 
-> new features:
+
+:round_pushpin: new features:
 
 1. Added 7 first-level modules including core, img_transform, img_calculation, img_draw, fusion_api, media_io, and math_operator, with a total of 40+ operators.
 
-> platforms support:
+:round_pushpin: platforms support:
 
 1. Support android, armlinux, windows, macos (x86 & arm), linux, iOS compilation.
 
