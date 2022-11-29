@@ -1,6 +1,6 @@
 #### [主页](https://github.com/PaddlePaddle/FlyCV/wiki/%E4%B8%BB%E9%A1%B5)
 - [升级日志](https://github.com/PaddlePaddle/FlyCV/wiki/%E5%8D%87%E7%BA%A7%E6%97%A5%E5%BF%97)
-#### [用法](https://github.com/PaddlePaddle/FlyCV/wiki/Usage)
+#### [用法](https://github.com/PaddlePaddle/FlyCV/wiki/%E7%94%A8%E6%B3%95)
 - [快速开始](https://github.com/PaddlePaddle/FlyCV/wiki/Quick-Start)
 - [API文档](https://github.com/PaddlePaddle/FlyCV/wiki/API-Documents)
 - [预编译库](https://github.com/PaddlePaddle/FlyCV/wiki/Release-Packages)
