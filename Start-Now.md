@@ -1,3 +1,8 @@
+<div align=right>
+<b>English | <a href="https://github.com/PaddlePaddle/FlyCV/wiki/%E7%AB%8B%E5%8D%B3%E5%BC%80%E5%8F%91">简体中文</a></b>
+</div>
+<hr>
+
 ### Before you start contributing
 
 * Make sure you agree to contribute your code under [FlyCV (Apache 2.0) license](https://github.com/PaddlePaddle/FlyCV/blob/develop/LICENSE).
