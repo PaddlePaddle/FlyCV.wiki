@@ -1,4 +1,4 @@
-#### [Home](https://github.com/PaddlePaddle/FlyCV/wiki)
+#### [Home](https://github.com/PaddlePaddle/FlyCV/wiki/%E4%B8%BB%E9%A1%B5)
 - [ChangeLog](https://github.com/PaddlePaddle/FlyCV/wiki/ChangeLog)
 #### [Usage](https://github.com/PaddlePaddle/FlyCV/wiki/Usage)
 - [Quick Start](https://github.com/PaddlePaddle/FlyCV/wiki/Quick-Start)
