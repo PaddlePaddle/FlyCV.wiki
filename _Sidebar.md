@@ -8,7 +8,7 @@
 - [立即开发](https://github.com/PaddlePaddle/FlyCV/wiki/%E7%AB%8B%E5%8D%B3%E5%BC%80%E5%8F%91)
 - [工作流](https://github.com/PaddlePaddle/FlyCV/wiki/%E5%B7%A5%E4%BD%9C%E6%B5%81)
 - [编码风格](https://github.com/PaddlePaddle/FlyCV/wiki/%E7%BC%96%E7%A0%81%E9%A3%8E%E6%A0%BC)
-    - [C++编码风格](https://github.com/PaddlePaddle/FlyCV/wiki/Cpp-code-style)
+    - [C++编码风格](https://github.com/PaddlePaddle/FlyCV/wiki/CPP%E7%BC%96%E7%A0%81%E9%A3%8E%E6%A0%BC)
 - [编译手册](https://github.com/PaddlePaddle/FlyCV/wiki/%E7%BC%96%E8%AF%91%E6%89%8B%E5%86%8C)
 
 
