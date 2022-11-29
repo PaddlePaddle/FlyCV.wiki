@@ -4,10 +4,3 @@
 <h3> 欢迎来到 FlyCV Wiki! </h3>
 
 </div>
-
-<br>
-<br>
-
-## 目录
-
-* [升级日志](https://github.com/PaddlePaddle/FlyCV/wiki/升级日志) 
