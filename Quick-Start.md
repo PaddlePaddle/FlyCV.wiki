@@ -1,3 +1,8 @@
+<div align=right>
+<b>English | <a href="https://github.com/PaddlePaddle/FlyCV/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">简体中文</a></b>
+</div>
+<hr>
+
 We support most major operating systems, here we take armlinux and android as examples.
 
 Let's start quickly with a demo:
