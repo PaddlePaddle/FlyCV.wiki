@@ -1,4 +1,4 @@
-#### [首页](https://github.com/PaddlePaddle/FlyCV/wiki/%E4%B8%BB%E9%A1%B5)
+#### [首页](https://github.com/PaddlePaddle/FlyCV/wiki/%E9%A6%96%E9%A1%B5)
 - [快速开始](https://github.com/PaddlePaddle/FlyCV/wiki/%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B)
 - [API文档](https://github.com/PaddlePaddle/FlyCV/wiki/API%E6%96%87%E6%A1%A3)
 - [预编译库](https://github.com/PaddlePaddle/FlyCV/wiki/Release-Packages)
