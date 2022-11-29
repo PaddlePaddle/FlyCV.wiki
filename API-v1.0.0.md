@@ -1254,7 +1254,7 @@ int connected_components(
         const Mat& src,
         Mat& labels,
         int connectivity = 8,
-        FCVImageType type = FCVImageType::GRAY_S32);
+        FCVImageType ltype = FCVImageType::GRAY_S32);
 ```
 
 **说明：** 连通域计算。
@@ -1264,7 +1264,7 @@ int connected_components(
 |src|const Mat&|源图像，仅支持单通道|
 |labels|Mat&|标签|
 |connectivity|int|连通数|
-|type|FCVImageType|图像类型，仅支持int32|
+|ltype|FCVImageType|labels的图像类型，仅支持int32|
 
 <br>
 
