@@ -148,7 +148,7 @@ enum class FCVImageType {
     PLA_RGB_F32,            // 三通道，float存储，存储顺序：RRR...GGG...BBB...
     PKG_BGR_F32,            // 三通道，float存储，存储顺序：BGRBGR...
     PKG_RGB_F32,            // 三通道，float存储，存储顺序：RGBRGB...
-    PLA_BGRA_F32,,          // 四通道，float存储，存储顺序：BBB...GGG...RRR...AAA...
+    PLA_BGRA_F32,           // 四通道，float存储，存储顺序：BBB...GGG...RRR...AAA...
     PLA_RGBA_F32,           // 四通道，float存储，存储顺序：RRR...GGG...BBB...AAA...
     PKG_BGRA_F32,           // 四通道，float存储，存储顺序：BGRABGRA...
     PKG_RGBA_F32,           // 四通道，float存储，存储顺序：RGBARGBA...
@@ -178,7 +178,7 @@ enum class InterpolationType {
     INTER_LINEAR,               // 双线性插值
     INTER_CUBIC,                // 立方插值
     INTER_AREA,                 // 区域插值
-    WARP_INVERSE_MAP = 16       
+    WARP_INVERSE_MAP = 16       // 双线性插值（变换矩阵不求逆）
 };
 ```
 
@@ -211,9 +211,9 @@ enum class BorderType {
 
 ```cpp
 enum class NormType {
-    NORM_INF       = 0,    // the max value of absolute value of src, for example: max =(|-1|, |2|) = 2
-    NORM_L1,               // the sum of absolute value of src, for example: sum = |-1| + |2| = 3
-    NORM_L2                // the Euclidean distance of src, for example: sum = sqrt((-1)^2 + (2)^2) = 5
+    NORM_INF       = 0,    // 无穷范数，所有元素中绝对值最大的数
+    NORM_L1,               // L1范数，各个元素绝对值之和
+    NORM_L2                // L2范数，各个元素平方和的平方根
 };
 ```
 
