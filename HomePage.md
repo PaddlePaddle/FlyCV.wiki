@@ -3,16 +3,6 @@
 </div>
 <hr>
 
-<div align=center>
-<img src="https://github.com/PaddlePaddle/FlyCV/blob/develop/docs/assets/flycv.png" width=100%>
-
-<h3> Welcome to FlyCV Wiki! </h3>
-
-</div>
-
-<br>
-<br>
-
 ## Contents
 
 * [Quick Start](https://github.com/PaddlePaddle/FlyCV/wiki/Quick-Start)
