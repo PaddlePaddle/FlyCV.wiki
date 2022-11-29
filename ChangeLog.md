@@ -1,8 +1,13 @@
-**📌 版本：** V1.0.0
+<div align=right>
+<b>English | <a href="https://github.com/PaddlePaddle/FlyCV/wiki/%E5%8D%87%E7%BA%A7%E6%97%A5%E5%BF%97">简体中文</a></b>
+</div>
+<hr>
 
-**📆 发布时间：** 
+**📌 Version:** V1.0.0
 
-**📋 升级点：**
+**📆 Release Date:** 
+
+**📋 Change Points:**
 
 > 功能新增：
 
