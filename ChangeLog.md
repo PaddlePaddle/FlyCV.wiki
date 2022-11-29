@@ -4,8 +4,12 @@
 
 **📋 升级点：**
 
-> 功能新增
-* 新增core、img_transform、img_calculation、img_draw、fusion_api、media_io、math_operator总共7个一级模块，40+算子。
+> 功能新增：
 
-> 平台支持
-* 支持android、armlinux、windows、macos（x86 & arm）、linux、iOS编译。
+    1. 新增core、img_transform、img_calculation、img_draw、fusion_api、media_io、math_operator7个一级模块，总共40+算子。
+
+> 平台支持：
+
+    1. 支持android、armlinux、windows、macos（x86 & arm）、linux、iOS编译。
+
+***
