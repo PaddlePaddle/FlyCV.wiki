@@ -119,6 +119,8 @@ git checkout <branch name or tag name>
 ./scripts/linux/build.sh
 ```
 
+<hr>
+
 ### <span name="compile-options">Compile Options Support</span>
 
 #### <span name="namespace-compile-options">Namespace Compile options</span>
