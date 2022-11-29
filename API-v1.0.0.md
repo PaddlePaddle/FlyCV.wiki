@@ -1264,7 +1264,7 @@ int connected_components(
 |src|const Mat&|源图像，仅支持单通道|
 |labels|Mat&|标签|
 |connectivity|int|连通数|
-|ltype|FCVImageType|labels的图像类型，仅支持int32|
+|ltype|FCVImageType|labels的数据类型，仅支持int32|
 
 <br>
 
