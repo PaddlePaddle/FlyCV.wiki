@@ -1,5 +1,5 @@
 <div align=right>
-<b>English | <a href="https://github.com/PaddlePaddle/FlyCV/wiki/%E4%B8%BB%E9%A1%B5">简体中文</a></b>
+<b>English | <a href="https://github.com/PaddlePaddle/FlyCV/wiki/%E9%A6%96%E9%A1%B5">简体中文</a></b>
 </div>
 <hr>
 
