@@ -1423,7 +1423,7 @@ int min_max_loc(
 **声明文件：** modules/img_calculation/norm/interface/norm.h
 
 ```cpp
-double norm(Mat& src, NormTypes norm_type = NormTypes::NORM_L2);
+double norm(Mat& src, NormType norm_type = NormType::NORM_L2);
 ```
 
 **说明：** 范数计算。
@@ -1431,7 +1431,7 @@ double norm(Mat& src, NormTypes norm_type = NormTypes::NORM_L2);
 |参数|类型|说明|
 |:--|:--|:--|
 |src|Mat&|源图，支持1-4通道|
-|norm\_type|NormTypes|范数计算类型，支持L1、L2、INF|
+|norm\_type|NormType|范数计算类型，支持L1、L2、INF|
 
 <br>
 
