@@ -28,8 +28,8 @@ cmake                            // cmake files
 docs
   └── assets                     // assets for documents
 include
-  ├── falconcv.h.in              // user-oriented interface
-  ├── falconcv_namespace.h.in    // namespace record
+  ├── flycv.h.in                 // user-oriented interface
+  ├── flycv_namespace.h.in       // namespace record
   └── version.h.in               // version record
 modules                          // function implementation directory              
   ├── img_transform              // module A
