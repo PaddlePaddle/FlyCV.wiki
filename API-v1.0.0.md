@@ -885,7 +885,7 @@ enum class FlipType {
 int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
 ```
 
-**说明：** 该接口主要用于输入图像数据连续的情况下，进行颜色空间转换，支持单通道、三通道，支持u8、f32数据。
+**说明：** 该接口主要用于输入图像数据连续的情况下，进行颜色空间转换，支持单通道、三通道，支持u8数据。
 
 返回值为0表示转换成功，不为0则表示转换失败。
 
