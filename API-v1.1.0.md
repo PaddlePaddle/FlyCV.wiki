@@ -36,7 +36,6 @@
 > - <a href="#get_thread_num"> get_thread_num </a>
 </details>
 
-
 <details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
 
 - <a href="#img-transform-enumeration">Enumeration </a>
