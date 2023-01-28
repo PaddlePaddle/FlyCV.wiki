@@ -189,14 +189,14 @@ enum CBorderType {
 
 <br>
 
-#### <span id="NormType">`NormType`</span>
+#### <span id="CNormType">`CNormType`</span>
 
-**声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/cmat/interface/basic_types_c.h
 
 **说明：** 范数类型
 
 ```cpp
-enum class NormType {
+enum NormType {
     NORM_INF       = 0,    // 无穷范数，所有元素中绝对值最大的数
     NORM_L1,               // L1范数，各个元素绝对值之和
     NORM_L2                // L2范数，各个元素平方和的平方根
@@ -205,358 +205,102 @@ enum class NormType {
 
 <br>
 
-### <span name="core-class">类</span>
-#### <span id="Size_">`Size_`</span>
+### <span name="core-struct">结构体</span>
+#### <span id="CSize">`CSize`</span>
 
-**声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/cmat/interface/basic_types_c.h
 
 ```cpp
-template<class T>
-class Size_ {
-public:
-    // 构造函数
-    Size_();
-    Size_(int width, int height);
-    Size_(const Size_& sz);
-
-    // 设置宽度
-    void set_width(T width);
-
-    // 设置高度
-    void set_height(T height);
-
-    // 获取宽度
-    T width() const;
-
-    // 获取高度
-    T height() const;
-};
-
-typedef Size_<int> SizeI;
-typedef Size_<int64_t> SizeL;
-typedef Size_<float> SizeF;
-typedef Size_<double> SizeD;
-typedef SizeI Size;
+typedef struct {
+    int width;
+    int height;
+} CSize;
 ```
 
-**说明：** Size_模板类用于存储图像的宽高信息，目前支持32位及64位的整型或浮点存储。
+**说明：** 用于存储图像的宽高信息。
 
 <br>
 
-#### <span id="Point_">`Point_`</span>
+#### <span id="CPoint">`CPoint`</span>
 
-**声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/cmat/interface/basic_types_c.h
 
 ```cpp
-template<class T>
-class Point_ {
-public:
-    // 构造函数
-    Point_();
-    Point_(T x, T y);
-    Point_(const Point_& p) = default;
-
-    // 默认赋值行为
-    Point_& operator=(const Point_& p) = default;
-
-    // 析构函数（使用默认生成）
-    ~Point_() = default;
-
-    // 设置x坐标值
-    void set_x(T x);
-
-    // 设置y坐标值
-    void set_y(T y);
-
-    // 获取x坐标值
-    T x() const;
-
-    // 获取y坐标值
-    T y() const;
-};
-
-typedef Point_<int> Point;
-typedef Point Point2i;
-typedef Point_<float> Point2f;
-typedef Point_<double> Point2d;
+typedef struct {
+    int x;
+    int y;
+} CPoint;
 ```
 
-**说明：** Point_模板类存储坐标点数据的模板类。
+**说明：** 存储坐标点数据。
 
 <br>
 
-#### <span id="Rect_">`Rect_`</span>
+#### <span id="CRect">`CRect`</span>
 
-**声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/cmat/interface/basic_types_c.h
 
 ```cpp
-template<class T>
-class Rect_ {
-public:
-    // 构造函数
-    Rect_();
-    Rect_(T x, T y, T width, T height);
-    Rect_(const Rect_& rectangle) = default;
-
-    // 析构函数（使用默认生成）
-    ~Rect_() = default;
-
-    // 默认赋值行为
-    Rect_& operator=(const Rect_& rectangle) = default;
-
-    // 设置左上角顶点x坐标值。
-    void set_x(T x);
-
-    // 置左上角顶点y坐标值
-    void set_y(T y);
-
-    // 设置矩形宽度
-    void set_width(T width);
-
-    // 设置矩形高度
-    void set_height(T height);
-
-    // 获取矩形左上角顶点x的坐标值
-    T x() const;
-
-    // 获取矩形左上角顶点y的坐标值
-    T y() const;
-
-    // 获取矩形宽度
-    T width() const;
-
-    // 获取矩形高度
-    T height() const;
-};
-
-typedef Rect_<int> RectI;
-typedef Rect_<float> RectF;
-typedef Rect_<double> RectD;
-typedef RectI Rect;
+typedef struct {
+    int x;      // 矩形左上角X坐标
+    int y;      // 矩形左上角Y坐标
+    int width;  // 矩形宽度
+    int height; // 矩形高度
+} CRect;
 ```
 
-**说明：** Rect_模板类用于存储矩形框信息，支持32位整数型、32位浮点型、64位浮点型数据，主要包含左上角点在图像中的横坐标`_x`，纵坐标`_y`，宽度值`_width`，高度值`_height`。
+**说明：** 用于存储矩形框信息。
 
 <br>
 
-#### <span id="RotatedRect">`RotatedRect`</span>
+#### <span id="CRotatedRect">`CRotatedRect`</span>
 
-**声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/cmat/interface/basic_types_c.h
 
 ```cpp
-class RotatedRect {
-public:
-    // 构造函数
-    RotatedRect();
-
-    // center_x：旋转矩形的中心点x坐标值。
-    // center_y：旋转矩形的中心点y坐标值。
-    // width：旋转矩形的宽度。
-    // height：旋转矩形的高度。
-    // angle：旋转矩形的角度（角度制），与x轴平行的方向为角度为0，逆时针旋转角度为负，顺时针旋转角度为正。
-    RotatedRect(const float& center_x, const float& center_y,
-            const float& width, const float& height, const float& angle);
-    RotatedRect(const Point2f& center, const Size2f& size, const float& angle);
-    RotatedRect(const RotatedRect&) = default;
-
-    // 析构函数（使用默认生成）
-    ~RotatedRect() = default;
-
-    // 设置旋转矩形中心点坐标
-    void set_center(const Point2f& center);
-
-    // 设置旋转矩形中心点x坐标
-    void set_center_x(const float& center_x);
-
-    // 设置旋转矩形中心点y坐标
-    void set_center_y(const float& center_y);
-
-    // 设置旋转矩形宽高
-    void set_size(const Size2f& size);
-
-    // 设置旋转矩形宽度
-    void set_width(const float& width);
-
-    // 设置旋转矩形高度
-    void set_height(const float& height);
-
-    // 设置旋转矩形角度
-    void set_angle(const float& angle);
-
-    // 返回旋转矩形的四个顶点坐标
-    void points(std::vector<Point2f>& pts);
-
-    // 获取旋转矩形中心点坐标
-    Point2f center() const;
-
-    // 获取旋转矩形中心点x坐标值
-    float center_x() const;
-
-    // 获取旋转矩形中心点y坐标值
-    float center_y() const;
-
-    // 获取旋转矩形宽高
-    Size2f size() const;
-
-    // 获取旋转矩形宽度
-    float width() const;
-
-    // 获取旋转矩形高度
-    float height() const;
-
-    // 获取旋转矩形角度
-    float angle() const;
-};
+typedef struct {
+    CSize2f size;     // 旋转矩形宽高
+    CPoint2f center;  // 旋转矩形中心点坐标
+    float angle;      // 旋转矩形角度
+} CRotatedRect;
 ```
 
-**说明：** RotatedRect类用于存储带有角度信息的矩形框数据，`只支持float类型数据`。
+**说明：** 用于存储带有角度信息的矩形框数据。
 
 <br>
 
-#### <span id="Scalar_">`Scalar_`</span>
+#### <span id="CScalar">`CScalar`</span>
 
-**声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/cmat/interface/basic_types_c.h
 
 ```cpp
-template<class T>
-class Scalar_ {
-public:
-    // 构造函数
-    Scalar_();
-    Scalar_(T v0, T v1, T v2 = 0, T v3 = 0);
-    Scalar_(T v0);
-    Scalar_(const Scalar_& s);
-
-    // 重载赋值运算符
-    Scalar_& operator= (const Scalar_& s);
-
-    // 重载[]运算符，支持下标取值/赋值
-    T& operator[] (int index);
-
-    // 重载[]运算符，支持下标取值（针对常量）
-    const T& operator[] (int index) const;
-
-    // 设置索引位置的值。
-    int set_val(int index, T val);
-
-    // 返回标量数据的指针。
-    const T* val() const;
-
-    // 用给定的值初始化标量数组
-    static Scalar_<T> all(T v0);
-};
-
-typedef Scalar_<double> Scalar;
+typedef struct {
+    double val[4];
+} CScalar;
 ```
 
-**说明：** 存储标量数据的模板类。存储数据上限为4，通常对应图像数据的不同channel参与计算。
+**说明：** 存储标量数据。存储数据上限为4，通常对应图像数据的不同channel。
 
 <br>
 
-#### <span id="Mat">`Mat`</span>
+#### <span id="CMat">`CMat`</span>
 
-**声明文件：** modules/core/mat/interface/mat.h
+**声明文件：** modules/core/cmat/interface/cmat.h
 
 ```cpp
-class Mat {
-public:
-    // 构造函数
-    Mat();
-
-    // width：图像宽度；height：图像高度；type：图像类型；data：图像数据指针；stride：对齐宽度（字节数）
-    Mat(int width, int height, FCVImageType type, void* data, int stride = 0);
-
-    // phy_addrs：物理地址指针数组；vir_addrs：虚拟地址指针数组
-    Mat(int width, int height, FCVImageType type, std::vector<uint64_t*>& phy_addrs,
-            std::vector<uint64_t*>& vir_addrs, int stride = 0);
-    Mat(int width, int height, FCVImageType type, int stride = 0,
-            PlatformType platform = PlatformType::CPU);
-    Mat(Size size, FCVImageType type, int stride = 0, PlatformType platform = PlatformType::CPU);
-
-    // 析构函数
-    ~Mat();
-
-    // 返回图像宽度
-    int width() const;
-
-    // 返回图像高度
-    int height() const;
-
-    // 返回图像宽高
-    Size2i size() const;
-
-    // 返回图像通道数
-    int channels() const;
-
-    // 返回单行所占字节数
-    int stride() const;
-
-    // 返回图像类型
-    FCVImageType type() const;
-
-    // 返回存储数据类型所占的字节数
-    int type_byte_size() const;
-
-    // 返回所有数据总字节数
-    uint64_t total_byte_size() const;
-
-    // 判断图像是否为空
-    bool empty() const;
-
-    // 获取图像数据指针
-    void* data() const;
-
-    // 返回物理地址（针对部分特定硬件）
-    uint64_t* phy_data() const;
-
-    // 返回虚拟地址（针对部分特定硬件）
-    uint64_t* vir_data() const;
-
-    // 深度拷贝图像数据
-    Mat clone() const;
-
-    // 返回指定坐标像素值的引用，x：横坐标；y：纵坐标；c：通道
-    template<typename T>
-    T& at(int x, int y, int c = 0);
-
-    // 返回指定坐标像素的常量引用
-    template<typename T>
-    const T& at(int x, int y, int c = 0) const;
-
-    // 返回指定坐标的指针
-    template<typename T>
-    T* ptr(int x, int y, int c = 0);
-
-    // 返回指定坐标的常量指针
-    template<typename T>
-    const T* ptr(int x, int y, int c = 0) const;
-
-    /* 缩放、平移，转化为指定数据类型
-     * dst：目的矩阵
-     * dst_type：指定目的矩阵的类型。
-     * scale：缩放系数
-     * shift：平移值
-     */
-    void convert_to(Mat& dst, FCVImageType dst_type, double alpha = 1.0, double beta = 0.0) const;
-
-    // 数据深拷贝到指定目标
-    void copy_to(Mat& dst) const;
-
-    // 数据根据遮罩拷贝到指定目标
-    void copy_to(Mat& dst, Mat& mask) const;
-
-    // 根据给定的矩形框将数据拷贝到指定目标
-    void copy_to(Mat& dst, Rect& rect) const;
-
-    // 点乘
-    double dot(Mat& m) const;
-
-    // 求逆
-    bool invert(Mat& dst) const;
-};
+typedef struct {
+    int width;                    // 宽度
+    int height;                   // 高度
+    CFCVImageType type;           // 图像类型
+    int channels;                 // 通道数量
+    int stride;                   // 单行数据字节数
+    uint64_t total_byte_size;     // 数据总字节数
+    int type_byte_size;           // 数据类型所占字节数
+    void* data;                   // 数据指针
+} CMat;
 ```
 
-**说明：** 图像数据类。采用引用计数，内部分配的数据空间无需手动释放；外部传入的数据需要进行外部自行释放。
+**说明：** 图像数据结构体。需要手动进行创建/释放。
 
 <br>
 
