@@ -51,47 +51,47 @@
 <details open><summary><h3><a href="#img_calculation">:book: img_calculation</a></h3></summary>
 
 - <a href="#img-calculation-functions">Functions</a>
-> - <a href="#connected_components"> connected_components </a>
-> - <a href="#find_homography"> find_homography </a>
-> - <a href="#matrix_mul"> matrix_mul </a>
-> - <a href="#mean"> mean </a>
-> - <a href="#mean_stddev"> mean_stddev </a>
-> - <a href="#min_area_rect"> min_area_rect </a>
-> - <a href="#min_max_loc"> min_max_loc </a>
-> - <a href="#norm"> norm </a>
+> - <a href="#fcvConnectedComponents"> fcvConnectedComponents </a>
+> - <a href="#fcvFindHomography"> fcvFindHomography </a>
+> - <a href="#fcvMatrixMul"> fcvMatrixMul </a>
+> - <a href="#fcvMean"> fcvMean </a>
+> - <a href="#fcvMeanStddev"> fcvMeanStddev </a>
+> - <a href="#fcvMinAreaRect"> fcvMinAreaRect </a>
+> - <a href="#fcvMinMaxLoc"> fcvMinMaxLoc </a>
+> - <a href="#fcvNorm"> fcvNorm </a>
 </details>
 
 <details open><summary><h3><a href="#img_draw">:book: img_draw</a></h3></summary>
 
 - <a href="#img-draw-enumeration">Enumeration</a>
-> - <a href="#LineTypes"> LineTypes </a>
+> - <a href="#CLineType"> CLineType </a>
 
 - <a href="#img-draw-functions">Functions</a>
-> - <a href="#circle"> circle </a>
-> - <a href="#line"> line </a>
-> - <a href="#fill_poly"> fill_poly </a>
-> - <a href="#poly_lines"> poly_lines </a>
+> - <a href="#fcvCircle"> fcvCircle </a>
+> - <a href="#fcvLine"> fcvLine </a>
+> - <a href="#fcvFillPoly"> fcvFillPoly </a>
+> - <a href="#fcvPolyLines"> fcvPolyLines </a>
 </details>
 
 <details open><summary><h3><a href="#fusion_api">:book: fusion_api</a></h3></summary>
 
 - <a href="#fusion-api-functions">Functions</a>
-> - <a href="#nv12_to_resize_to_bgr"> nv12_to_resize_to_bgr </a>
-> - <a href="#nv21_to_resize_to_bgr"> nv21_to_resize_to_bgr </a>
-> - <a href="#normalize_to_submean_to_reorder"> normalize_to_submean_to_reorder </a>
-> - <a href="#bgr_to_rgba_with_mask"> bgr_to_rgba_with_mask </a>
-> - <a href="#split_to_memcpy"> split_to_memcpy </a>
-> - <a href="#bgra_to_resize_to_bgr"> bgra_to_resize_to_bgr </a>
+> - <a href="#fcvNv12ToResizeToBgr"> fcvNv12ToResizeToBgr </a>
+> - <a href="#fcvNv21ToResizeToBgr"> fcvNv21ToResizeToBgr </a>
+> - <a href="#fcvNormalizeToSubmeanToReorder"> fcvNormalizeToSubmeanToReorder </a>
+> - <a href="#fcvBgrToRgbaWithMask"> fcvBgrToRgbaWithMask </a>
+> - <a href="#fcvSplitToMemcpy"> fcvSplitToMemcpy </a>
+> - <a href="#fcvBgraToResizeToBgr"> fcvBgraToResizeToBgr </a>
 </details>
 
 
 <details open><summary><h3><a href="#media_io">:book: media_io</a></h3></summary>
 
 - <a href="#media-io-functions">Functions</a>
-> - <a href="#imread"> imread </a>
-> - <a href="#imwrite"> imwrite </a>
-> - <a href="#imdecode"> imdecode </a>
-> - <a href="#imencode"> imencode </a>
+> - <a href="#fcvImread"> fcvImread </a>
+> - <a href="#fcvImwrite"> fcvImwrite </a>
+> - <a href="#fcvImdecode"> fcvImdecode </a>
+> - <a href="#fcvImencode"> fcvImencode </a>
 </details>
 
 
