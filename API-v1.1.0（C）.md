@@ -1287,107 +1287,74 @@ CMat* fcvImread(const char* file_name, int flags);
 
 <br>
 
-#### <span id="imwrite">`imwrite`</span>
+#### <span id="fcvImwrite">`fcvImwrite`</span>
 
-**声明文件：** modules/imgcodecs/interface/imgcodecs.h
+**声明文件：** modules/imgcodecs/interface/imgcodecs_c.h
 
 ```cpp
-bool imwrite(const std::string& file_name, Mat& img, int quality = 95);
+int fcvImwrite(
+        const char* file_name,
+        CMat* img,
+        int quality);
 ```
 
-**说明：** 将指定Mat对象写为图像文件，**文件格式及后缀仅支持jpg或jpeg**，输入Mat对象**仅支持PKG_BGR_U8或GRAY_U8**
+**说明：** 将指定Mat数据写为图像文件，**文件格式及后缀仅支持jpg或jpeg**，输入Mat对象**仅支持PKG_BGR_U8或GRAY_U8**
 
 返回true表示运行成功，false则表示运行失败
 
-| 参数      | 类型               | 说明                        |
-| --------- | ------------------ | --------------------------- |
-| file_name | const std::string& | 待写入文件名                |
-| img       | Mat&               | 输出图像Mat对象             |
-| quality   | int                | 图像压缩质量，值范围[0~100] |
+|参数|类型|说明|
+|:--|:--|:--|
+|file_name|const char*|待写入文件名|
+|img|CMat*|输出图像数据|
+|quality|int|图像压缩质量，值范围[0~100]|
 
 <br>
 
-#### <span id="imdecode">`imdecode`</span>
+#### <span id="fcvImdecode">`fcvImdecode`</span>
 
-**声明文件：** modules/imgcodecs/interface/imgcodecs.h
+**声明文件：** modules/imgcodecs/interface/imgcodecs_c.h
 
 ```cpp
-Mat imdecode(const uint8_t* buf, const size_t size, int flags = 0);
+CMat* fcvImdecode(
+        unsigned char* buf,
+        uint64_t size,
+        int flags);
 ```
 
 **说明：** 对输入标准JPEG或PNG数据，进行解码，返回Mat对象（仅支持PKG_BGR_U8或GRAY_U8）
 
 返回对象非空表示运行成功，为空则表示运行失败
 
-| 参数  | 类型           | 说明             |
-| ----- | -------------- | ---------------- |
-| buf   | const uint8_t* | 原始数据地址     |
-| size  | const size_t   | 原始数据长度     |
-| flags | int            | 保留字段，可忽略 |
+|参数|类型|说明 |
+|:--|:--|:--|
+|buf|const uint8_t*|原始数据地址|
+|size|uint64_t|原始数据长度|
+|flags|int|保留字段，可忽略|
 
 <br>
 
-#### <span id="imencode">`imencode`</span>
+#### <span id="fcvImencode">`fcvImencode`</span>
 
-**声明文件：** modules/imgcodecs/interface/imgcodecs.h
+**声明文件：** modules/imgcodecs/interface/imgcodecs_c.h
 
 ```cpp
-bool imencode(const std::string& ext, const Mat& img, std::vector<uint8_t>& buf, int quality = 95);
+int fcvImencode(
+        const char* ext,
+        CMat* img,
+        unsigned char** buf,
+        uint64_t* buf_size,
+        int quality);
 ```
 
 **说明：** 将指定Mat对象编码为标准JPEG或PNG格式数据，通过ext后缀进行格式指定，输入Mat对象**仅支持PKG_BGR_U8或GRAY_U8**
 
 返回true表示运行成功，false则表示运行失败
 
-| 参数    | 类型                  | 说明                                                         |
-| ------- | --------------------- | ------------------------------------------------------------ |
-| ext     | const std::string&    | 编码格式后缀，`.jpg`或`.jpeg`表明为JPEG编码，`.png`表明为PNG编码 |
-| img     | Mat&                  | 输出图像Mat对象                                              |
-| buf     | std::vector<uint8_t>& | 结果数据                                                     |
-| quality | int                   | 图像压缩质量，值范围[0~100]（注：仅影响JPEG格式编码）        |
-
-<br>
-
-## <span id="math_operator">math_operator</span>
-
-### <span name="math-operator-functions">函数</span>
-
-#### <span id="get_l2">`get_l2`</span>
-
-**声明文件：** modules/math_operator/vector_operator/interface/vector_operator.h
-
-**函数原型**
-
-```cpp
-float get_l2(int dimension, float* vector);
-```
-
-**说明：** 计算给定数组的平方和。
-
 |参数|类型|说明|
 |:--|:--|:--|
-|dimension|int|向量长度|
-|vector|float*|数据指针|
-
-<br>
-
-#### <span id="dot_vectors">`dot_vectors`</span>
-
-**声明文件：** modules/math_operator/vector_operator/interface/vector_operator.h
-
-**函数原型**
-
-```cpp
-void dot_vectors(int dimension, float* v0, float* v1, float* dot);
-```
-
-**说明：** 向量点乘。
-
-|参数|类型|说明|
-|:--|:--|:--|
-|dimension|int|向量长度|
-|v0|float*|输入数据指针|
-|v1|float*|输入数据指针|
-|dot|float*|输出数据指针|
+|ext|const char* ext|编码格式后缀，`.jpg`或`.jpeg`表明为JPEG编码，`.png`表明为PNG编码|
+|img|CMat*|输出图像数据地址|
+|buf|uint64_t*|结果数据|
+|quality|int|图像压缩质量，值范围[0~100]（注：仅影响JPEG格式编码）|
 
 <br>
