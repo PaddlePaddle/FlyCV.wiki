@@ -494,79 +494,75 @@ int fcvCvtColor(CMat* src, CMat* dst, CColorConvertType cvt_type);
 |参数|类型|说明|
 |:--|:--|:--|
 |src|CMat*|输入数据指针|
-|dst|CMat*|输出数据指针|
+|dst|CMat*|输出数据指针（需要在调用前初始化，开辟空间，不可传空指针）|
 |cvt_type|CColorConvertType|颜色空间转换类型|
 
 <br>
 
-#### <span id="copy_make_border">`copy_make_border`</span>
+#### <span id="fcvCopyMakeBorder">`fcvCopyMakeBorder`</span>
 
-**声明文件：** modules/img_transform/copy_make_border/interface/copy_make_border.h
+**声明文件：** modules/img_transform/copy_make_border/interface/copy_make_border_c.h
 
 ```cpp
-int copy_make_border(
-        Mat& src,
-        Mat& dst,
+int fcvCopyMakeBorder(
+        CMat* src,
+        CMat* dst,
         int top,
         int bottom,
         int left,
         int right,
-        BorderTypes border_type,
-        const Scalar& value = Scalar());
+        CBorderType border_type,
+        CScalar* value);
 ```
 
-**说明：** 边界填充方法。
-
-返回值为0表示成功，不为0则失败。
+**说明：** 边界填充方法。返回值为0表示成功，不为0则失败。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|Mat&|源图像，仅支持PACKAGE格式图像，支持int8、int16、int32、f32以及f64数据|
-|dst|Mat&|目标图像|
-|top|int|图像顶部需要填充的长度|
-|bottom|int|图像底部需要填充的长度|
-|left|int|图像左边需要填充的长度|
-|right|int|图像右边需要填充的长度|
-|border\_type|BorderTypes|边界填充算法，目前只支持`BORDER_CONSTANT`|
-|value|const Scalar&|填充的像素值，默认为全0|
+|src|CMat*|源图像指针，仅支持PACKAGE格式图像，支持int8、int16、int32、f32以及f64数据|
+|dst|CMat*|目标图像指针（需要在调用前初始化，开辟空间，不可传空指针）|
+|top|int|图像顶部填充长度|
+|bottom|int|图像底部填充长度|
+|left|int|图像左边填充长度|
+|right|int|图像右边填充长度|
+|border\_type|CBorderType|边界填充算法，目前只支持`BORDER_CONSTANT`|
+|value|CScalar*|填充的像素值，默认为全0|
 
 <br>
 
-#### <span id="crop">`crop`</span>
+#### <span id="fcvCrop">`fcvCrop`</span>
 
-**声明文件：** modules/img_transform/crop/interface/crop.h
+**声明文件：** modules/img_transform/crop/interface/crop_c.h
 
 ```cpp
-int crop(Mat& src, Mat& dst, Rect& drect);
+int fcvCrop(CMat* src, CMat* dst, CRect* rect)
 ```
 
-**说明：** 根据源图像内的指定子矩形框进行扣图（目前仅支持PACKAGE排列的RGB颜色空间数据，支持多通道1-4）
+**说明：** 根据源图像内的指定子矩形框进行扣图（目前仅支持PACKAGE排列的RGB颜色空间数据，支持多通道1-4）。返回值为0表示裁剪成功，不为0表示裁剪失败。
 
-返回值为0表示裁剪成功，不为0表示裁剪失败。
-
-| 参数  | 类型  | 说明            |
-| ----- | ----- | --------------- |
-| src   | Mat&  | 源图像Mat对象 |
-| dst   | Mat&  | 输出图像Mat对象 |
-| drect | Rect& | 裁剪矩形框对象  |
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|源图像地址|
+|dst|CMat*|输出图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
+|rect|CRect*|裁剪矩形框地址|
 
 <br>
 
 #### <span id="flip">`flip`</span>
 
-**声明文件：** modules/img_transform/flip/interface/flip.h
+**声明文件：** modules/img_transform/flip/interface/flip_c.h
 
 ```cpp
-int flip(const Mat& src, Mat& dst, FlipType type);
+int fcvFlip(CMat* src, CMat* dst, CFlipType type);
 ```
 
 **说明：** 图像翻转方法。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|Mat&|源图像，支持单通道，三通道，支持u8/f32|
-|dst|Mat&|目标图像|
-|type|FlipType|翻转类型，支持X轴、Y轴、XY轴翻转|
+|src|CMat*|源图像，支持单通道，三通道，支持u8/f32|
+|dst|CMat*|目标图像（需要在调用前初始化，开辟空间，不可传空指针）|
+|type|CFlipType|翻转类型，支持X轴、Y轴、XY轴翻转|
 
 <br>
 
