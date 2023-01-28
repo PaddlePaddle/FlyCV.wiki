@@ -790,14 +790,14 @@ int fcvAddWeighted(
 
 <br>
 
-#### <span id="extract_channel">`extract_channel`</span>
+#### <span id="fcvExtractChannel">`fcvExtractChannel`</span>
 
-**声明文件：** modules/img_transform/extract_channel/interface/extract_channel.h
+**声明文件：** modules/img_transform/extract_channel/interface/extract_channel_c.h
 
 ```cpp
-void extract_channel(
-        Mat& src,
-        Mat& dst,
+int fcvExtractChannel(
+        CMat* src,
+        CMat* dst,
         int index);
 ```
 
@@ -805,8 +805,8 @@ void extract_channel(
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|Mat&|输入图像，仅支持PKG_BGR_U8格式图像|
-|dst|Mat&|输出图像|
+|src|CMat*|输入图像地址，仅支持PKG_BGR_U8格式图像|
+|dst|CMat*|输出图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
 |index|int|提取通道的索引位置|
 
 <br>
@@ -815,115 +815,84 @@ void extract_channel(
 
 ### <span name="img-calculation-functions">函数</span>
 
-#### <span id="connected_components">`connected_components`</span>
+#### <span id="fcvConnectedComponents">`fcvConnectedComponents`</span>
 
-**声明文件：** modules/img_calculation/connected_componets/interface/connected_components.h
+**声明文件：** modules/img_calculation/connected_componets/interface/connected_components_c.h
 
 ```cpp
-int connected_components(
-        const Mat& src,
-        Mat& labels,
-        int connectivity = 8,
-        FCVImageType ltype = FCVImageType::GRAY_S32);
+int fcvConnectedComponents(
+        CMat* src,
+        CMat* labels,
+        int connectivity,
+        CFCVImageType type);
 ```
 
 **说明：** 连通域计算。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|const Mat&|源图像，仅支持单通道|
-|labels|Mat&|标签|
+|src|CMat*|源图像，仅支持单通道|
+|labels|CMat*|标签|
 |connectivity|int|连通数|
-|ltype|FCVImageType|labels的数据类型，仅支持int32|
+|type|CFCVImageType|labels的数据类型，仅支持int32|
 
 <br>
 
-#### <span id="find_homography">`find_homography`</span>
+#### <span id="fcvFindHomography">`fcvFindHomography`</span>
 
-**声明文件：** modules/img_calculation/find_homography/interface/find_homography.h
+**声明文件：** modules/img_calculation/find_homography/interface/find_homography_c.h
 
 ```cpp
-Mat find_homography(
-        std::vector<Point2f> src_points,
-        std::vector<Point2f> dst_points,
-        int method = 0);
+CMat* fcvFindHomography(
+        CPoint2f* src_pts,
+        CPoint2f* dst_pts,
+        int pts_num,
+        int method);
 ```
 
 **说明：** 二维点对最优单映射变换矩阵计算。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src\_points|std::vector<Point2f>|源点|
-|dst\_points|std::vector<Point2f>|目标点|
-|method|int|计算单映矩阵的方法，默认且仅支持=0|
+|src\_points|CPoint2f*|源点数据地址|
+|dst\_points|CPoint2f*|目标数据点地址|
+|pts_num|int|点数量|
+|method|int|计算单映矩阵的方法，当前仅支持0|
 
 <br>
 
-#### <span id="matrix_mul">`matrix_mul`</span>
+#### <span id="fcvMatrixMul">`fcvMatrixMul`</span>
 
-**声明文件：** modules/img_calculation/matrix_mul/interface/matrix_mul.h
+**声明文件：** modules/img_calculation/matrix_mul/interface/matrix_mul_c.h
 
 ```cpp
-Mat matrix_mul(
-        const Mat& src0,
-        const Mat& src1);
+CMat* fcvMatrixMul(CMat* src0, CMat* src1);
 ```
 
 **说明：** 矩阵乘。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src0|const Mat&|点乘左边矩阵，支持f32c1和f64c1|
-|src1|const Mat&|点乘右边矩阵，支持f32c1和f64c1|
+|src0|CMat*|点乘左边矩阵，支持f32c1和f64c1|
+|src1|CMat*|点乘右边矩阵，支持f32c1和f64c1|
 
 <br>
 
-#### <span id="mean">`mean`</span>
+#### <span id="fcvMean">`fcvMean`</span>
 
 **直接均值计算**
 
-**声明文件：** modules/img_calculation/mean/interface/mean.h
+**声明文件：** modules/img_calculation/mean/interface/mean_c.h
 
 ```cpp
-Scalar mean(const Mat& src);
+CScalar fcvMean(CMat* src);
 ```
 
-**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据）
+**说明：** 对输入数据的各个通道，分别求均值（支持格式为1~4通道RGB颜色空间图像数据）。
 
-| 参数 | 类型       | 说明              |
-| ---- | ---------- | ----------------- |
-| src  | const Mat& | 源图像Mat对象引用 |
-
-<br>
-
-**部分均值计算**
-
-```cpp
-Scalar mean(const Mat& src, const Mat& mask);
-```
-
-**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），
-根据Mask的值决定对应像素是否参与计算，例如mask元素值为0，则返回值为全0
-
-| 参数 | 类型       | 说明                                                         |
-| ---- | ---------- | ------------------------------------------------------------ |
-| src  | const Mat& | 源图像Mat对象引用                                            |
-| mask | const Mat& | 计算系数，支持单通道或者多通道（<=输入图像通道数），数据类型为无符号8位整数 |
-
-<br>
-
-**指定区域均值计算**
-
-```cpp
-Scalar mean(const Mat& src, const Rect& rect);
-```
-
-**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），仅计算指定矩形区域的像素。
-
-| 参数 | 类型        | 说明                             |
-| ---- | ----------- | -------------------------------- |
-| src  | const Mat&  | 源图像Mat对象引用                |
-| rect | const Rect& | 计算区域，仅支持输入图像的子矩阵 |
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|源图像数据地址|
 
 <br>
 
