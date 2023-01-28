@@ -21,6 +21,10 @@
 > - <a href="#CRotatedRect"> CRotatedRect </a>
 > - <a href="#CScalar"> CScalar </a>
 > - <a href="#CMat"> CMat </a>
+
+- <a href="#core-functions">Functions</a>
+> - <a href="#fcvCreateCMat"> fcvCreateCMat </a>
+> - <a href="#fcvReleaseCMat"> fcvReleaseCMat </a>
 </details>
 
 <details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
