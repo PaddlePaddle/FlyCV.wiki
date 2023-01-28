@@ -1,39 +1,26 @@
-## API 文档
+## API 文档（C接口）
 
-1.  API 目录
+1. C API 目录
 
-2.  API 详细中文说明
+2. C API 详细中文说明
 
-## 1. API 目录
+## 1. C API 目录
 
 <details open><summary><h3><a href="#core">:book: core</a></h3></summary>
 
 - <a href="#core-enumeration">Enumeration </a>
-> - <a href="#FCVImageType"> FCVImageType </a>
-> - <a href="#InterpolationType"> InterpolationType </a>
-> - <a href="#BorderType"> BorderType </a>
-> - <a href="#NormType"> NormType </a>
+> - <a href="#CFCVImageType"> CFCVImageType </a>
+> - <a href="#CInterpolationType"> CInterpolationType </a>
+> - <a href="#CBorderType"> CBorderType </a>
+> - <a href="#CNormType"> CNormType </a>
 
 - <a href="#core-class"> Class </a>
-> - <a href="#Size_"> Size_ </a>
-> - <a href="#Point_"> Point_ </a>
-> - <a href="#Rect_"> Rect_ </a>
-> - <a href="#RotatedRect"> RotatedRect </a>
-> - <a href="#Scalar_"> Scalar_ </a>
-> - <a href="#Mat"> Mat </a>
-
-- <a href="#core-functions"> Functions </a>
-> - <a href="#fcv_round"> fcv_round </a>
-> - <a href="#fcv_floor"> fcv_floor </a>
-> - <a href="#fcv_ceil"> fcv_ceil </a>
-> - <a href="#fcv_clamp"> fcv_clamp </a>
-> - <a href="#fcv_cast_s16"> fcv_cast_s16 </a>
-> - <a href="#fcv_cast_u16"> fcv_cast_u16 </a>
-> - <a href="#fcv_cast_s8"> fcv_cast_s8 </a>
-> - <a href="#fcv_cast_u8"> fcv_cast_u8 </a>
-> - <a href="#parallel_run"> parallel_run </a>
-> - <a href="#set_thread_num"> set_thread_num </a>
-> - <a href="#get_thread_num"> get_thread_num </a>
+> - <a href="#CSize"> CSize </a>
+> - <a href="#CPoint"> CPoint </a>
+> - <a href="#CRect"> CRect </a>
+> - <a href="#CRotatedRect"> CRotatedRect </a>
+> - <a href="#CScalar"> CScalar </a>
+> - <a href="#CMat"> CMat </a>
 </details>
 
 <details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
