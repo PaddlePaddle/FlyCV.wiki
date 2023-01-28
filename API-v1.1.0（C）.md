@@ -633,100 +633,98 @@ int fcvTranspose(CMat* src, CMat* dst);
 
 <br>
 
-#### <span id="subtract">`subtract`</span>
+#### <span id="fcvSubtract">`fcvSubtract`</span>
 
-**声明文件：** modules/img_transform/subtract/interface/subtract.h
+**声明文件：** modules/img_transform/subtract/interface/subtract_c.h
 
 **函数原型**
 
 ```cpp
-int subtract(const Mat& src, Scalar scalar, Mat& dst);
+int fcvSubtract(CMat* src, CScalar* scalar, CMat* dst);
 ```
 
-说明：矩阵减法，各个通道像素值减去对应的scalar对应值
+说明：矩阵减法，各个通道像素值减去对应的scalar对应值。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|const Mat&|原图像，仅支持f32，支持多通道|
-|scalar|Scalar|各通道需要减去的值|
-|dst|Mat&|目标图像|
+|src|CMat*|原图像地址，仅支持f32，支持多通道|
+|scalar|CScalar*|各通道需要减去的值|
+|dst|CMat*|目标图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
 
 <br>
 
-#### <span id="get_affine_transform">`get_affine_transform`</span>
+#### <span id="fcvGetAffineTransform">`fcvGetAffineTransform`</span>
 
-**声明文件：** modules/img_transform/warp_affine/interface/warp_affine.h
-
-```cpp
-Mat get_affine_transform(const Point2f src[], const Point2f dst[]);
-```
-
-**说明：** 该接口主要根据输入的映射源点坐标集与目标坐标集，计算仿射变换的系数矩阵并返回。
-
-返回值Mat不为空表示计算成功，为空表示计算失败。
-
-| 参数 | 类型             | 说明               |
-| ---- | ---------------- | ------------------ |
-| src  | const Point2f [] | 源像素点对象集合   |
-| dst  | const Point2f [] | 目标像素点对象集合 |
-
-<br>
-
-#### <span id="get_rotation_matrix_2D">`get_rotation_matrix_2D`</span>
-
-**声明文件：** modules/img_transform/warp_affine/interface/warp_affine.h
+**声明文件：** modules/img_transform/warp_affine/interface/warp_affine_c.h
 
 ```cpp
-Mat get_rotation_matrix_2D(Point2f center, double angle, double scale);
+CMat* fcvGetAffineTransform(CPoint2f src[], CPoint2f dst[]);
 ```
 
-**说明：** 该接口主要根据输入的中心点、旋转角度、缩放比例等参数计算仿射变换的系数矩阵并返回。
+**说明：** 该接口主要根据输入的映射源点坐标集与目标坐标集，计算仿射变换的系数矩阵。
 
-返回值Mat不为空表示计算成功，为空表示计算失败。
-
-| 参数   | 类型    | 说明           |
-| ------ | ------- | -------------- |
-| center | Point2f | 中心点坐标对象 |
-| angle  | double  | 旋转角度值     |
-| scale  | double  | 缩放系数值     |
-
-<br>
-
-#### <span id="warp_affine">`warp_affine`</span>
-
-**声明文件：** modules/img_transform/warp_affine/interface/warp_affine.h
-
-```cpp
-int warp_affine(
-        const Mat& src,
-        Mat& dst,
-        Mat& m,
-        InterpolationType flag = InterpolationType::INTER_LINEAR,
-        BorderTypes border_method = BorderTypes::BORDER_CONSTANT,
-        const Scalar borderValue = {0});
-```
-
-**说明：** 执行从源图像到目标图像的仿射变换操作。
-
-返回值为0表示变换成功，不为0表示变换失败。
+返回值不为空表示成功，为空表示失败。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|const Mat&|源图像Mat对象常量引用，支持多通道，支持u8/f32|
-|dst|Mat&|输出图像Mat对象引用|
-|m|Mat&| 变换系数矩阵**（目前仅支持：宽3，高2，单通道，float或double数据类型）** |
-|flag|InterpolationType|插值方式，仅支持双线性插值|
-|border_method|BorderTypes|边界填充方式，仅支持常量填充|
-|borderValue|const Scalar|填充的边界值|
+|src|CPoint2f src[]|源像素点集合|
+|dst|CPoint2f dst[]|目标像素点对象集合|
 
 <br>
 
-#### <span id="get_perspective_transform">`get_perspective_transform`</span>
+#### <span id="fcvGetRotationMatrix2D">`fcvGetRotationMatrix2D`</span>
 
-**声明文件：** modules/img_transform/warp_perspective/interface/warp_perspective.h
+**声明文件：** modules/img_transform/warp_affine/interface/warp_affine_c.h
 
 ```cpp
-Mat get_perspective_transform(const Point2f src[], const Point2f dst[]);
+CMat* fcvGetRotationMatrix2D(CPoint2f center, double angle, double scale);
+```
+
+**说明：** 该接口主要根据输入的中心点、旋转角度、缩放比例等参数计算仿射变换的系数矩阵。
+
+返回值不为空表示成功，为空表示失败。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|center|CPoint2f|中心点坐标对象|
+|angle|double|旋转角度值|
+|scale|double|缩放系数值|
+
+<br>
+
+#### <span id="fcvWarpAffine">`fcvWarpAffine`</span>
+
+**声明文件：** modules/img_transform/warp_affine/interface/warp_affine_c.h
+
+```cpp
+int fcvWarpAffine(
+        CMat* src,
+        CMat* dst,
+        CMat* m,
+        CInterpolationType flag,
+        CBorderType border_method,
+        CScalar* border_value);
+```
+
+**说明：** 执行从源图像到目标图像的仿射变换操作。返回值为0表示变换成功，不为0表示变换失败。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|源图像地址，支持多通道，支持u8/f32|
+|dst|CMat*|输出图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
+|m|CMat*|变换系数矩阵**（目前仅支持：宽3，高2，单通道，float或double数据类型）** |
+|flag|CInterpolationType|插值方式，仅支持双线性插值|
+|border_method|CBorderType|边界填充方式，仅支持常量填充|
+|borderValue|CScalar*|填充的边界值|
+
+<br>
+
+#### <span id="fcvGetPerspectiveTransform">`fcvGetPerspectiveTransform`</span>
+
+**声明文件：** modules/img_transform/warp_perspective/interface/warp_perspective_c.h
+
+```cpp
+CMat* fcvGetPerspectiveTransform(CPoint2f src[], CPoint2f dst[]);
 ```
 
 **说明：** 计算透视变换变换矩阵。
@@ -738,57 +736,57 @@ Mat get_perspective_transform(const Point2f src[], const Point2f dst[]);
 
 <br>
 
-#### <span id="warp_perspective">`warp_perspective`</span>
+#### <span id="fcvWarpPerspective">`fcvWarpPerspective`</span>
 
-**声明文件：** modules/img_transform/warp_perspective/interface/warp_perspective.h
+**声明文件：** modules/img_transform/warp_perspective/interface/warp_perspective_c.h
 
 ```cpp
-int warp_perspective(
-        const Mat& src,
-        Mat& dst,
-        Mat& m,
-        InterpolationType flag = InterpolationType::INTER_LINEAR,
-        BorderTypes border_method = BorderTypes::BORDER_CONSTANT,
-        const Scalar border_value = {0});
+int fcvWarpPerspective(
+        CMat* src,
+        CMat* dst,
+        CMat* m,
+        CInterpolationType flag,
+        CBorderType border_method,
+        CScalar* border_value);
 ```
 
 **说明：** 透视变换。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|const Mat& src|源图，支持多通道，支持u8/f32|
-|dst|Mat&|目标图|
-|m|Mat&|透视变换矩阵|
-|flag|InterpolationType|插值变换，仅支持双线性插值|
-|border_method|BorderTypes|边界填充方式，仅支持常量填充|
-|border_value|const Scalar|填充的值|
+|src|CMat*|源图，支持多通道，支持u8/f32|
+|dst|CMat*|目标图|
+|m|CMat*|透视变换矩阵|
+|flag|CInterpolationType|插值变换，仅支持双线性插值|
+|border_method|CBorderType|边界填充方式，仅支持常量填充|
+|border_value|CScalar*|填充的值|
 
 <br>
 
-#### <span id="add_weighted">`add_weighted`</span>
+#### <span id="fcvAddWeighted">`fcvAddWeighted`</span>
 
-**声明文件：** modules/img_transform/add_weighted/interface/add_weigghted.h
+**声明文件：** modules/img_transform/add_weighted/interface/add_weighted_c.h
 
 ```cpp
-int add_weighted(
-        Mat& src1,
+int fcvAddWeighted(
+        CMat* src1,
         double alpha,
-        Mat& src2,
+        CMat* src2,
         double beta,
         double gamma,
-        Mat& dst);
+        CMat* dst);
 ```
 
 **说明：** 图像融合方法。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src1|Mat& src|第一张输入图像，支持三通道|
+|src1|CMat*|第一张输入图像地址，支持三通道|
 |alpha|double|第一张输入权重|
-|src2|Mat&|第二张输入图像，支持三通道|
+|src2|CMat*|第二张输入图像地址，支持三通道|
 |beta|double|第二张输入权重|
 |gamma|double|图一和图二融合后添加的值|
-|dst|Mat&|输出图像|
+|dst|CMat*|输出图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
 
 <br>
 
