@@ -310,172 +310,41 @@ typedef struct {
 
 ### <span name="core-functions">函数</span>
 
-#### <span id="fcv_round">`fcv_round`</span>
+#### <span id="fcvCreateCMat">`fcvCreateCMat`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic_math.h
-
-**函数原型**
-
-```cpp
-inline int fcv_round(doubel value);
-```
-
-**说明：** 浮点类型数据四舍五入转为整型。
-
-<br>
-
-#### <span id="fcv_floor">`fcv_floor`</span>
-
-**声明文件：** modules/core/basic_math/interface/basic_math.h
+**声明文件：** modules/core/cmat/interface/cmat.h
 
 **函数原型**
 
 ```cpp
-inline int fcv_floor(double value);
+CMat* fcvCreateCMat(int width, int height, CFCVImageType type);
 ```
 
-**说明：** 双精度浮点型数据类型向下取整（例如：-0.3转为-1，10.4转为10）
-
-<br>
-
-#### <span id="fcv_ceil">`fcv_ceil`</span>
-
-**声明文件：** modules/core/basic_math/interface/basic_math.h
-
-**函数原型**
-
-```cpp
-inline int fcv_ceil(double value)；
-```
-
-**说明：** 双精度浮点型数据类型向上取整（例如：-0.3转为0，10.4转为11）
-
-<br>
-
-#### <span id="fcv_clamp">`fcv_clamp`</span>
-
-**声明文件：** modules/core/basic_math/interface/basic_math.h
-
-**函数原型**
-
-```cpp
-template<class T, class D>
-static inline constexpr T fcv_clamp(const T& val, const D& min, const D& max);
-```
-
-**说明：** 将随机值固定在限定区间，低于下限则返回下限，超出上限则返回上限。
+**说明：** 创建CMat数据，返回指向CMat数据的指针。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|val|const T&|给定的值|
-|min|const D&|区间下限|
-|max|const D&|区间上限|
+|width|int|图像宽度|
+|height|int|图像高度|
+|type|CFCVImageType|图像数据类型|
 
 <br>
 
-#### <span id="fcv_cast_s16">`fcv_cast_s16`</span>
+#### <span id="fcvReleaseCMat">`fcvReleaseCMat`</span>
 
-**声明文件：** modules/core/basic_math/interface/basic_math.h
+**声明文件：** modules/core/cmat/interface/cmat.h
 
 **函数原型**
 
 ```cpp
-template<class T>
-static inline constexpr short fcv_cast_s16(const T& val);
+int fcvReleaseCMat(CMat* mat);
 ```
 
-**说明：** 将给定的值限制在signed short可表示的范围之内。
+**说明：** 释放CMat数据。
 
-<br>
-
-#### <span id="fcv_cast_u16">`fcv_cast_u16`</span>
-
-
-**声明文件：** modules/core/basic_math/interface/basic_math.h
-
-**函数原型**
-
-```cpp
-template<class T>
-static inline constexpr unsigned short fcv_cast_u16(const T& val);
-```
-
-**说明：** 将给定的值限制在unsigned short可表示的范围之内。
-
-<br>
-
-#### <span id="fcv_cast_s8">`fcv_cast_s8`</span>
-
-**声明文件：** modules/core/basic_math/interface/basic_math.h
-
-**函数原型**
-
-```cpp
-template<class T>
-static inline constexpr signed char fcv_cast_s8(const T& val);
-```
-
-**说明：** 将给定的值限制在signed char可表示的范围之内。
-
-<br>
-
-#### <span id="fcv_cast_u8">`fcv_cast_u8`</span>
-
-**声明文件：** modules/core/basic_math/interface/basic_math.h
-
-**函数原型**
-
-```cpp
-template<class T>
-static inline constexpr unsigned char fcv_cast_u8(const T& val);
-```
-
-**说明：** 将给定的值限制在unsigned char可表示的范围之内。
-
-<br>
-
-#### <span id="parallel_run">`parallel_run`</span>
-
-**声明文件：** modules/core/parallel/interface/parallel.h
-
-**函数原型**
-
-```cpp
-int parallel_run(
-        const Range& range,
-        const ParallelTask& task,
-        int nstripes = -1);
-```
-
-**说明：** 多线程并行运行接口函数。
-
-<br>
-
-#### <span id="set_thread_num">`set_thread_num`</span>
-
-**声明文件：** modules/core/parallel/interface/parallel.h
-
-**函数原型**
-
-```cpp
-void set_thread_num(int num);
-```
-
-**说明：** 设置线程池线程数。
-
-<br>
-
-#### <span id="get_thread_num">`get_thread_num`</span>
-
-**声明文件：** modules/core/parallel/interface/parallel.h
-
-**函数原型**
-
-```cpp
-int get_thread_num();
-```
-
-**说明：** 获取线程池线程数。
+|参数|类型|说明|
+|:--|:--|:--|
+|mat|CMat*|指向CMat数据的指针|
 
 <br>
 
