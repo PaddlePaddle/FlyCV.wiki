@@ -94,14 +94,6 @@
 > - <a href="#fcvImencode"> fcvImencode </a>
 </details>
 
-
-<details open><summary><h3><a href="#math_operator">:book: math_operator</a></h3></summary>
-
-- <a href="#math-operator-functions">Functions</a>
-> - <a href="#get_l2"> get_l2 </a>
-> - <a href="#dot_vectors"> dot_vectors </a>
-</details>
-
 <hr>
 <br>
 
@@ -116,14 +108,14 @@
 
 ### <span name="core-enumeration">枚举类型</span>
 
-#### <span id="FCVImageType">`FCVImageType`</span>
+#### <span id="CFCVImageType">`CFCVImageType`</span>
 
-**声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/cmat/interface/basic_types_c.h
 
 **说明：** 图像类型枚举
 
 ```cpp
-enum class FCVImageType {
+enum CFCVImageType {
     GRAY_U8 = 0,            // 单通道，unsigned char存储
     GRAY_U16,               // 单通道，unsigned short存储
     GRAY_S16,               // 单通道，signed short存储
@@ -160,14 +152,14 @@ enum class FCVImageType {
 
 <br>
 
-#### <span id="InterpolationType">`InterpolationType`</span>
+#### <span id="CInterpolationType">`CInterpolationType`</span>
 
-**声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/cmat/interface/basic_types_c.h
 
 **说明：** 插值类型枚举
 
 ```cpp
-enum class InterpolationType {
+enum CInterpolationType {
     INTER_NEAREST = 0,          // 最近邻插值
     INTER_LINEAR,               // 双线性插值
     INTER_CUBIC,                // 立方插值
@@ -178,14 +170,14 @@ enum class InterpolationType {
 
 <br>
 
-#### <span id="BorderType">`BorderType`</span>
+#### <span id="CBorderType">`CBorderType`</span>
 
-**声明文件：** modules/core/base/interface/basic_types.h
+**声明文件：** modules/core/cmat/interface/basic_types_c.h
 
 **说明：** 边缘填充类型
 
 ```cpp
-enum class BorderType {
+enum CBorderType {
     BORDER_CONSTANT    = 0, //!< `iiiiii|abcdefgh|iiiiiii`  with some specified `i`
     BORDER_REPLICATE   = 1, //!< `aaaaaa|abcdefgh|hhhhhhh`
     BORDER_REFLECT     = 2, //!< `fedcba|abcdefgh|hgfedcb`
