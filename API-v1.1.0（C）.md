@@ -352,12 +352,12 @@ int fcvReleaseCMat(CMat* mat);
 
 ### <span name="img-transform-enumeration">枚举类型</span>
 
-#### <span id="ColorConvertType">`ColorConvertType`</span>
+#### <span id="CColorConvertType">`CColorConvertType`</span>
 
 **说明：** 颜色空间转换枚举
 
 ```cpp
-enum class ColorConvertType {
+enum CColorConvertType {
     CVT_PA_BGR2GRAY = 0,
     CVT_PA_RGB2GRAY,
 
@@ -414,11 +414,10 @@ enum class ColorConvertType {
 
 ```
 
-**说明：** ColorConvertType类型名中的PA指代`Package排列`，PL为`Planar排列`，左侧指源格式，右侧指目标格式。
+**说明：** CColorConvertType类型名中的PA指代`Package排列`，PL为`Planar排列`，左侧指源格式，右侧指目标格式。
 
 |类型|源格式|目标格式|
 |:--|:-- |:--|
-|CVT_INVALID|无效的转换类型||
 |CVT_PA_BGR2GRAY|PACKAGE排列，三通道，BGR图像|单通道，灰度图|
 |CVT_PA_RGB2GRAY|PACKAGE排列，三通道，RGB图像|单通道，灰度图|
 |CVT_PA_BGR2PA_RGB|PACKAGE排列，三通道，BGR图像|PACKAGE排列，三通道，RGB图像|
@@ -464,12 +463,12 @@ enum class ColorConvertType {
 
 <br>
 
-#### <span id="FlipType">`FlipType`</span>
+#### <span id="CFlipType">`CFlipType`</span>
 
 **说明：** 翻转类型枚举
 
 ```cpp
-enum class FlipType {
+enum CFlipType {
     X = 0,  // 沿X轴翻转
     Y,      // 沿Y轴翻转
     XY,     // 沿XY轴翻转
@@ -480,41 +479,23 @@ enum class FlipType {
 
 ### <span name="img-transform-functions">函数</span>
 
-#### <span id="cvt_color">`cvt_color`</span>
+#### <span id="fcvCvtColor">`fcvCvtColor`</span>
 
-**声明文件：** modules/img_transform/color_convert/interface/color_convert.h
+**声明文件：** modules/img_transform/color_convert/interface/color_convert_c.h
 
 ```cpp
-int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
+int fcvCvtColor(CMat* src, CMat* dst, CColorConvertType cvt_type);
 ```
 
 **说明：** 该接口主要用于输入图像数据连续的情况下，进行颜色空间转换，支持单通道、三通道，支持u8数据。
 
 返回值为0表示转换成功，不为0则表示转换失败。
 
-| 参数        | 类型             | 说明                                                  |
-| ----------- | ---------------- | ----------------------------------------------------- |
-| src         | Mat              | 输入图像的Mat对象，**务必确保其图像数据在内存中连续** |
-| dst         | Mat              | 输出图像的Mat对象                                     |
-| cvt_type    | ColorConvertType | 颜色空间转换类型                                      |
-
-<br> 
-
-```cpp
-int cvt_color(const Mat& src_y, Mat& src_u, Mat& src_v, Mat& dst, ColorConvertType cvt_type);
-```
-
-**说明：** 该接口主要用于对通道分离的YUV图像进行颜色空间转换，目前仅支持转成RGB。
-
-返回值为0表示转换成功，不为0则表示转换失败。
-
-| 参数        | 类型             | 说明                                                    |
-| ----------- | ---------------- | ----------------------------------------------------- |
-| src_y         | Mat              | YUV图像的Y通道的Mat对象                                |
-| src_u         | Mat              | YUV图像的U通道的Mat对象                                |
-| src_v         | Mat              | YUV图像的V通道的Mat对象                                |
-| dst           | Mat              | 输出图像的Mat对象                                      |
-| cvt_type      | ColorConvertType | 颜色空间转换类型，仅支持CVT_I4202PA_BGR                  |
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|输入数据指针|
+|dst|CMat*|输出数据指针|
+|cvt_type|CColorConvertType|颜色空间转换类型|
 
 <br>
 
