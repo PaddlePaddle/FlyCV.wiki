@@ -548,7 +548,7 @@ int fcvCrop(CMat* src, CMat* dst, CRect* rect)
 
 <br>
 
-#### <span id="flip">`flip`</span>
+#### <span id="fcvFlip">`fcvFlip`</span>
 
 **声明文件：** modules/img_transform/flip/interface/flip_c.h
 
@@ -566,78 +566,70 @@ int fcvFlip(CMat* src, CMat* dst, CFlipType type);
 
 <br>
 
-#### <span id="remap">`remap`</span>
+#### <span id="fcvRemap">`fcvRemap`</span>
 
-**声明文件：** modules/img_transform/remap/interface/remap.h
+**声明文件：** modules/img_transform/remap/interface/remap_c.h
 
 ```cpp
-int remap(
-        const Mat& src,
-        Mat& dst,
-        const Mat& map1,
-        const Mat& map2,
-        InterpolationType inter_type = InterpolationType::INTER_LINEAR,
-        BorderTypes border_method = BorderTypes::BORDER_CONSTANT,
-        const Scalar border_value = {0});
+int fcvRemap(
+        CMat* src,
+        CMat* dst,
+        CMat* map1,
+        CMat* map2,
+        CInterpolationType inter_type,
+        CBorderType border_method,
+        CScalar* border_value);
 ```
 
 **说明：** 重映射计算。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|const Mat&|源图像，支持单通道、三通道，支持u8/f32|
-|dst|Mat&|目标图像|
-|map1|const Mat&|表示(x,y)坐标点或是x坐标，类型为GRAY\_S16或者GRAY\_F32|
-|map2|const Mat&|表示y坐标|
-|inter\_type|InterpolationType|使用的插值算法，仅支持双线性插值|
-|border\_method|BorderTypes|使用的边界填充算法，仅支持常量填充|
-|border\_value|const Scalar|边界填充值|
+|src|CMat*|源图像地址，支持单通道、三通道，支持u8/f32|
+|dst|CMat*|目标图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
+|map1|CMat*|表示(x,y)坐标点或是x坐标，类型为GRAY\_S16或者GRAY\_F32|
+|map2|CMat*|表示y坐标|
+|inter\_type|CInterpolationType|使用的插值算法，仅支持双线性插值|
+|border\_method|CBorderType|使用的边界填充算法，仅支持常量填充|
+|border\_value|CScalar*|边界填充值|
 
 <br>
 
-#### <span id="resize">`resize`</span>
+#### <span id="fcvResize">`fcvResize`</span>
 
-**声明文件：** modules/img_transform/resize/interface/resize.h
+**声明文件：** modules/img_transform/resize/interface/resize_c.h
 
 ```cpp
-int resize(
-        Mat& src,
-        Mat& dst,
-        const Size& dsize,
-        double fx = 0,
-        double fy = 0,
-        InterpolationType interpolation = InterpolationType::INTER_LINEAR);
+int fcvResize(
+        CMat* src,
+        CMat* dst,
+        CInterpolationType interpolation);
 ```
 
 **说明：** 图像缩放方法。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|Mat|输入图像Mat对象，支持1,3,4通道|
-|dst|Mat|输出图像Mat对象|
-|dsize|Size|目标宽高size对象，若已同时设置fx与fy参数，此项可忽略|
-|fx|double|横向缩放系数（fx=目标宽度/输入图像宽度），若已设置dsize，此项可忽略|
-|fy|double|纵向缩放系数（fy=目前高度/输入图像高度），若已设置dsize，此项可忽略|
-|interpolation|InterpolationType|缩放插值计算方式，默认为双线性插值|
+|src|CMat*|输入图像地址，支持1,3,4通道|
+|dst|CMat*|输出图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
+|interpolation|CInterpolationType|缩放插值计算方式，默认为双线性插值|
 
 <br>
 
-#### <span id="transpose">`transpose`</span>
+#### <span id="fcvTranspose">`fcvTranspose`</span>
 
-**声明文件：** modules/img_transform/rotation/interface/rotation.h
+**声明文件：** modules/img_transform/rotation/interface/rotation_c.h
 
 ```cpp
-int transpose(Mat& src, Mat& dst);
+int fcvTranspose(CMat* src, CMat* dst);
 ```
 
-**说明：** 对源矩阵进行矩阵转置后输出结果至目标矩阵
+**说明：** 对源矩阵进行矩阵转置后输出结果至目标矩阵。返回值为0表示转置成功，不为0表示转置失败。
 
-返回值为0表示转置成功，不为0表示转置失败。
-
-| 参数 | 类型 | 说明                |
-| ---- | ---- | ------------------- |
-| src  | Mat& | 源图像Mat对象引用，支持多通道，支持u8/f32   |
-| dst  | Mat& | 输出图像Mat对象引用 |
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|源图像地址，支持多通道，支持u8/f32|
+|dst|CMat*|输出图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
 
 <br>
 
