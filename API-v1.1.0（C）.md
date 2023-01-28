@@ -896,81 +896,82 @@ CScalar fcvMean(CMat* src);
 
 <br>
 
-#### <span id="mean_stddev">`mean_stddev`</span>
+#### <span id="fcvMeanStddev">`fcvMeanStddev`</span>
 
-**声明文件：** modules/img_calculation/mean/interface/mean.h
+**声明文件：** modules/img_calculation/mean/interface/mean_c.h
 
 ```cpp
-void mean_stddev(const Mat& src, Mat& mean, Mat& stddev);
+int fcvMeanStddev(CMat* src, CMat* mean, CMat* stddev);
 ```
 
-**说明：** 对输入Mat的各个通道，分别求均值和标准差，计算结果以矩阵形式存储（支持格式为1~4通道RGB颜色空间图像数据）
+**说明：** 对输入数据的各个通道，分别求均值和标准差，计算结果以矩阵形式存储（支持格式为1~4通道RGB颜色空间图像数据）
 
-|  参数  | 类型        | 说明                             |
-| ------ | ----------- | -------------------------------- |
-| src    | const Mat&  | 源图像Mat对象引用                |
-| mean   | Mat&        | 计算均值结果，输出矩阵引用   |
-| stddev | Mat&        | 计算标准差结果，输出矩阵引用 |
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|源图像数据地址|
+|mean|CMat*|均值结果（需要在调用前初始化，开辟空间，不可传空指针）|
+|stddev|CMat*|标准差结果（需要在调用前初始化，开辟空间，不可传空指针）|
 
 <br>
 
-#### <span id="min_area_rect">`min_area_rect`</span>
+#### <span id="fcvMinAreaRect">`fcvMinAreaRect`</span>
 
-**声明文件：** modules/img_calculation/min_area_rect/interface/min_area_rect.h
+**声明文件：** modules/img_calculation/min_area_rect/interface/min_area_rect_c.h
 
 ```cpp
-RotatedRect min_area_rect(std::vector<Point>& pts);
+CRotatedRect fcvMinAreaRect(CPoint* pts, int pts_num);
 ```
 
 **说明：** 计算最小外接矩形。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|pts|std::vector<Point>&|pts|
+|pts|CPoint*|坐标点数据地址|
+|pts_num|int|坐标点数量|
 
 <br>
 
-#### <span id="min_max_loc">`min_max_loc`</span>
+#### <span id="fcvMinMaxLoc">`fcvMinMaxLoc`</span>
 
-**声明文件：** modules/img_calculation/min_max_loc/interface/min_max_loc.h
+**声明文件：** modules/img_calculation/min_max_loc/interface/min_max_loc_c.h
 
 ```cpp
-int min_max_loc(
-        const Mat& src,
+int fcvMinMaxLoc(
+        CMat* src,
         double* min_val,
         double* max_val,
-        Point* min_loc,
-        Point* max_loc,
-        const Mat& mask = Mat());
+        CPoint* min_loc,
+        CPoint* max_loc,
+        CMat* mask);
 ```
 
-**说明：** 计算最大、最小值。
+**说明：** 计算输入数据最大、最小值。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|const Mat&|源图，仅支持单通道|
+|src|CMat*|源图地址，仅支持单通道|
 |min\_val|double*|存储最小值的地址|
 |max\_val|double*|存储最大值的地址|
-|min\_loc|Point*|存储最小值在原图中的位置|
-|max\_loc|Point*|存储最大值在原图中的位置|
-|mask|const Mat&|指定参与计算的范围，与原图同样大小的gray\_u8数据|
+|min\_loc|CPoint*|存储最小值在原图中的位置|
+|max\_loc|CPoint*|存储最大值在原图中的位置|
+|mask|CMat*|指定参与计算的范围，与原图同样大小的gray\_u8数据|
 
 <br>
 
-#### <span id="norm">`norm`</span>
+#### <span id="fcvNorm">`fcvNorm`</span>
 
-**声明文件：** modules/img_calculation/norm/interface/norm.h
+**声明文件：** modules/img_calculation/norm/interface/norm_c.h
 
 ```cpp
-double norm(Mat& src, NormType norm_type = NormType::NORM_L2);
+double fcvNorm(CMat* src, CNormType norm_type);
 ```
 
 **说明：** 范数计算。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|Mat&|源图，支持1-4通道|
-|norm\_type|NormType|范数计算类型，支持L1、L2、INF|
+|src|CMat*|源图地址，支持1-4通道|
+|norm\_type|CNormType|范数计算类型，支持L1、L2、INF|
 
 <br>
 
@@ -978,68 +979,64 @@ double norm(Mat& src, NormType norm_type = NormType::NORM_L2);
 
 ### <span name="fusion-api-functions">函数</span>
 
-#### <span id="nv12_to_resize_to_bgr">`nv12_to_resize_to_bgr`</span>
+#### <span id="fcvNv12ToResizeToBgr">`fcvNv12ToResizeToBgr`</span>
 
-**声明文件：** modules/fusion_api/y420sp_to_resize_to_bgr/interface/y420sp_to_resize_to_bgr.h
+**声明文件：** modules/fusion_api/y420sp_to_resize_to_bgr/interface/y420sp_to_resize_to_bgr_c.h
 
 ```cpp
-int nv12_to_resize_to_bgr(
-        Mat& src,
-        Mat& dst,
-        Size size = Size(0, 0),
-        InterpolationType interpolation = InterpolationType::INTER_LINEAR);
+int fcvNv12ToResizeToBgr(
+        CMat* src,
+        CMat* dst,
+        CInterpolationType interpolation);
 ```
 
 **说明：** 对输入NV12格式源图像，缩放至目标图像大小，并同时转换为PACKAGE\_BGR\_U8格式。
 
 返回值为0表示运行成功，不为0表示运行失败
 
-| 参数 | 类型 | 说明                |
-| ---- | ---- | ------------------- |
-| src  | Mat& | 源图像Mat对象引用，u8数据   |
-| dst  | Mat& | 输出图像Mat对象引用，u8数据 |
-| size  | Size | 指定输出图像的大小，与源图像大小不一致时会进行缩放 |
-| interpolation |  InterpolationType| 使用的插值算法，仅支持双线性插值和最近邻插值|
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|源图像数据地址，u8数据|
+|dst|CMat*|输出图像数据地址，u8数据（需要在调用前初始化，开辟空间，不可传空指针）|
+|interpolation|CInterpolationType| 使用的插值算法，仅支持双线性插值和最近邻插值|
 
 <br>
 
-#### <span id="nv21_to_resize_to_bgr">`nv21_to_resize_to_bgr`</span>
+#### <span id="fcvNv21ToResizeToBgr">`fcvNv21ToResizeToBgr`</span>
 
-**声明文件：** modules/fusion_api/y420sp_to_resize_to_bgr/interface/y420sp_to_resize_to_bgr.h
+**声明文件：** modules/fusion_api/y420sp_to_resize_to_bgr/interface/y420sp_to_resize_to_bgr_c.h
 
 ```cpp 
-int nv21_to_resize_to_bgr(
-        Mat& src,
-        Mat& dst,
-        Size size = Size(0, 0),
-        InterpolationType interpolation = InterpolationType::INTER_LINEAR);
+int fcvNv21ToResizeToBgr(
+        CMat* src,
+        CMat* dst,
+        CInterpolationType interpolation);
 ```
 
 **说明：** 对输入NV21格式源图像，缩放至目标图像大小，并同时转换为PACKAGE\_BGR\_U8格式
 
 返回值为0表示运行成功，不为0表示运行失败
 
-| 参数 | 类型 | 说明                |
-| ---- | ---- | ------------------- |
-| src  | Mat& | 源图像Mat对象引用，u8数据   |
-| dst  | Mat& | 输出图像Mat对象引用，u8数据 |
-| size  | Size | 指定输出图像的大小，与源图像大小不一致时会进行缩放 |
-| interpolation |  InterpolationType| 使用的插值算法，仅支持双线性插值和最近邻插值|
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|源图像数据地址，u8数据|
+|dst|CMat*|输出图像数据地址，u8数据（需要在调用前初始化，开辟空间，不可传空指针）|
+|interpolation|CInterpolationType|使用的插值算法，仅支持双线性插值和最近邻插值|
 
 <br>
 
-#### <span id="normalize_to_submean_to_reorder">`normalize_to_submean_to_reorder`</span>
+#### <span id="fcvNormalizeToSubmeanToReorder">`fcvNormalizeToSubmeanToReorder`</span>
 
-**声明文件：** modules/fusion_api/normalize_to_submean_to_reorder/interface/normalize_to_submean_to_reorder.h
+**声明文件：** modules/fusion_api/normalize_to_submean_to_reorder/interface/normalize_to_submean_to_reorder_c.h
 
 ```cpp
-int normalize_to_submean_to_reorder(
-        const Mat& src,
-        const std::vector<float>& mean_params,
-        const std::vector<float>& std_params,
-        const std::vector<uint32_t>& channel_reorder_index,
-        Mat& dst,
-        bool output_package = false);
+int fcvNormalizeToSubmeanToReorder(
+        CMat* src,
+        float mean_params[],
+        float std_params[],
+        int channel_reorder_index[],
+        CMat* dst,
+        bool output_package);
 ```
 
 说明：对输入PACKAGE\_BGR\_U8格式源图像，按次序进行如下操作：
@@ -1058,64 +1055,63 @@ int normalize_to_submean_to_reorder(
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|Mat&|源图像Mat，支持bgr/rgb u8/f32数据|
-|mean\_params|const std::vector<float>&|三通道减法系数|
-|std\_params|const std::vector<float>&|三通道除法系数|
-|channel\_reorder\_index|const std::vector<uint32_t>&|通道重排序索引，注：该参数支持为空对象引用（即不重排序），非空对象引用，则实际元素取值范围仅限[0, 1, 2]|
-|dst|Mat&|输出图像Mat|
+|src|CMat*|源图像地址，支持bgr/rgb u8/f32数据|
+|mean\_params|float[]|三通道减法系数|
+|std\_params|float[]|三通道除法系数|
+|channel\_reorder\_index|int[]|通道重排序索引，注：该参数支持为空对象引用（即不重排序），非空对象引用，则实际元素取值范围仅限[0, 1, 2]|
+|dst|CMat*|输出图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
 |output_package|bool|输出数据是否为package格式，false:planar, true:package|
 
 <br>
 
-#### <span id="bgr_to_rgba_with_mask">`bgr_to_rgba_with_mask`</span>
+#### <span id="fcvBgrToRgbaWithMask">`fcvBgrToRgbaWithMask`</span>
 
-**声明文件：** modules/fusion_api/bgr_to_rgba_with_mask/interface/bgr_to_rgba_with_mask.h
+**声明文件：** modules/fusion_api/bgr_to_rgba_with_mask/interface/bgr_to_rgba_with_mask_c.h
 
 ```cpp
-int bgr_to_rgba_with_mask(Mat& src, Mat& mask, Mat& dst);
+int fcvBgrToRgbaWithMask(CMat* src, CMat* mask, CMat* dst);
 ```
 
 **说明：** 输入bgr三通道package格式u8图像，与单通道u8图像（Alpha通道），输出rgba四通道package格式u8图像。
 
 返回值为0表示运行成功，不为0表示运行失败
 
-| 参数 | 类型 | 说明        |
-| ---- | ---- | ----------- |
-| src  | Mat& | 源图像Mat，仅支持三通道、u8、package格式数据 |
-| mask | Mat& | Alpha通道   单通道u8|
-| dst  | Mat& | 输出图像Mat |
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|源图像地址，仅支持三通道、u8、package格式数据|
+|mask|CMat*|Alpha通道，单通道u8|
+|dst|CMat*|输出图像地址（需要在调用前初始化，开辟空间，不可传空指针）|
 
 <br>
 
-#### <span id="split_to_memcpy">`split_to_memcpy`</span>
+#### <span id="fcvSplitToMemcpy">`fcvSplitToMemcpy`</span>
 
-**声明文件：** modules/fusion_api/split_to_memcpy/interface/split_to_memcpy.h
+**声明文件：** modules/fusion_api/split_to_memcpy/interface/split_to_memcpy_c.h
 
 ```cpp
-int split_to_memcpy(const Mat& src, float* dst);
+int fcvSplitToMemcpy(CMat* src, float* dst);
 ```
 
 **说明：** 输入bgr三通道package格式float图像，转换为planar形式，并拷贝至指定目标地址
 
 返回值为0表示运行成功，不为0表示运行失败。
 
-| 参数 | 类型   | 说明                                                   |
-| ---- | ------ | ------------------------------------------------------ |
-| src  | Mat&   | 源图像Mat，**注：仅支持三/四通道package格式float图像** |
-| dst  | float* | 输出数据地址                                           |
+|参数|类型|说明|
+|:--|:--|:--|
+|src|CMat*|源图像地址，仅支持三/四通道package格式float图像|
+|dst|float*|输出数据地址|
 
 <br>
 
-#### <span id="bgra_to_resize_to_bgr">`bgra_to_resize_to_bgr`</span>
+#### <span id="fcvBgraToResizeToBgr">`fcvBgraToResizeToBgr`</span>
 
-**声明文件：** modules/fusion_api/bgra_to_resize_to_bgr/interface/bgra_to_resize_to_bgr.h
+**声明文件：** modules/fusion_api/bgra_to_resize_to_bgr/interface/bgra_to_resize_to_bgr_c.h
 
 ```cpp
-int bgra_to_resize_to_bgr(
-    Mat& src,
-    Mat& dst,
-    const Size& dsize,
-    InterpolationType interpolation = InterpolationType::INTER_LINEAR);
+int fcvBgraToResizeToBgr(
+        CMat* src,
+        CMat* dst,
+        CInterpolationType interpolation);
 ```
 
 **说明：** 输入bgra四通道package格式图像，转换为bgr三通道package格式，并进行缩放。
@@ -1124,10 +1120,9 @@ int bgra_to_resize_to_bgr(
 
 |参数|类型|说明|
 |:--|:--|:--|
-|src|Mat&|源图像，支持u8数据|
-|dst|Mat&|目标图像，支持u8数据|
-|dsize|const Size&|目标图像大小|
-|interpolation|InterpolationType|插值方式，仅支持双线性插值|
+|src|CMat*|源图像，支持u8数据|
+|dst|CMat*|目标图像，支持u8数据（需要在调用前初始化，开辟空间，不可传空指针）|
+|interpolation|CInterpolationType|插值方式，仅支持双线性插值|
 
 <br>
 
@@ -1135,10 +1130,10 @@ int bgra_to_resize_to_bgr(
 
 ### <span name="img-draw-enumeration">枚举类型</span>
 
-#### <span id="LineTypes">`LineTypes`</span>
+#### <span id="CLineType">`CLineType`</span>
 
 ```
-enum class LineTypes {
+enum CLineType {
     FILLED = -1,
     LINE_4 = 4,   //!< 4-connected line
     LINE_8 = 8,   //!< 8-connected line
@@ -1150,104 +1145,108 @@ enum class LineTypes {
 
 ### <span name="img-draw-functions">函数</span>
 
-#### <span id="circle">`circle`</span>
+#### <span id="fcvCircle">`fcvCircle`</span>
 
-**声明文件：** modules/img_draw/circle/interface/circle.h
+**声明文件：** modules/img_draw/circle/interface/circle_c.h
 
 ```cpp
-void circle(Mat& img,
-        Point center,
+int fcvCircle(
+        CMat* img,
+        CPoint center,
         int radius,
-        const Scalar& color,
-        int thickness = 1,
-        int lineType = 8,
-        int shift = 0);
+        CScalar* color,
+        int thickness,
+        CLineType line_type, 
+        int shift);
 ```
 
 **说明：** 绘制圆形。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|img|Mat&|源图像|
-|center|Point|中心点坐标|
+|img|CMat*|源图像|
+|center|CPoint|中心点坐标|
 |radius|int|半径|
-|color|const Scalar|颜色|
+|color|CScalar*|颜色|
 |thickness|int|正数，表示组成圆的线条的粗细程度。否则，表示圆是否被填充|
-|line_type|int|圆边界类型，支持LINE_4，LINE_8|
+|line_type|CLineType|圆边界类型，支持LINE_4，LINE_8|
 |shift|int|中心坐标和半径值中的小数位数|
 
 <br>
 
-#### <span id="line">`line`</span>
+#### <span id="fcvLine">`fcvLine`</span>
 
-**声明文件：** modules/img_draw/line_poly/interface/line_poly.h
+**声明文件：** modules/img_draw/line/interface/line_c.h
 
 ```cpp
-void line(Mat& img,
-        Point pt1,
-        Point pt2,
-        const Scalar& color,
-        int thickness = 1,
-        int lineType = LINE_8,
-        int shift = 0);
+ int fcvLine(
+        CMat* img,
+        CPoint pt1,
+        CPoint pt2,
+        CScalar* color,
+        int thickness,
+        CLineType line_type,
+        int shift);
 ```
 
 **说明：** 绘制直线。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|img|Mat&|源图像|
-|pt1|Point|直线端点坐标|
-|pt2|Point|直线端点坐标|
-|color|const Scalar|颜色|
+|img|CMat*|源图像|
+|pt1|CPoint|直线端点坐标|
+|pt2|CPoint|直线端点坐标|
+|color|CScalar*|颜色|
 |thickness|int|正数，表示组成圆的线条的粗细程度。否则，表示圆是否被填充|
-|line_type|int|边界类型|
+|line_type|CLineType|边界类型|
 |shift|int|坐标点小数点位数|
 
 <br>
 
-#### <span id="fill_poly">`fill_poly`</span>
+#### <span id="fcvFillPoly">`fcvFillPoly`</span>
 
-**声明文件：** modules/img_draw/line_poly/interface/line_poly.h
+**声明文件：** modules/img_draw/fill_poly/interface/fill_poly_c.h
 
 ```cpp
-void fill_poly(Mat& img,
-        const Point** pts,
+int fcvFillPoly(
+        CMat* img,
+        const CPoint** pts,
         const int* npts,
         int ncontours,
-        const Scalar& color,
-        int lineType = LINE_8,
-        int shift = 0,
-        Point offset = Point(0, 0));
+        CScalar* color,
+        CLineType line_type,
+        int shift,
+        CPoint* offset);
 ```
 
 **说明：** 多边形绘制填充。
 
 |参数|类型|说明|
 |:--|:--|:--|
-|img|Mat&|源图像|
+|img|CMat*|源图像地址|
 |pts|const Point** pts|多边形曲线数组|
 |npts|const int*|多边形顶点计数器数组|
 |ncontours|int|曲线数|
-|color|const Scalar|颜色|
-|line\_type|int|边界类型|
+|color|CScalar*|颜色|
+|line\_type|CLineType|边界类型|
 |shift|int|坐标点小数点位数|
-|offset|Point|轮廓点偏移量|
+|offset|CPoint*|轮廓点偏移量|
 
 <br>
 
-#### <span id="poly_lines">`poly_lines`</span>
+#### <span id="fcvPolyLines">`fcvPolyLines`</span>
 
-**声明文件：** modules/img_draw/poly_lines/interface/po**_lines.h
+**声明文件：** modules/img_draw/poly_lines/interface/poly_lines_c.h
 
 ```cpp
-int poly_lines(Mat& img,
-        const Point2l* v,
+int fcvPolyLines(
+        CMat* img,
+        const CPoint2l* v,
         int count,
         bool is_closed,
         const void* color,
         int thickness,
-        LineTypes line_type,
+        CLineType line_type,
         int shift);
 ```
 
@@ -1255,12 +1254,12 @@ int poly_lines(Mat& img,
 
 |参数|类型|说明|
 |:--|:--|:--|
-|img|Mat&|源图像|
-|v|const Point2l*|多边形曲线数组|
+|img|CMat*|源图像地址|
+|v|const CPoint2l*|多边形曲线数组|
 |count|int|绘制多边形的个数|
 |is\_closed|bool|表示多边形是否闭合, 1:闭合，0:不闭合|
 |thickness|int|线条宽度|
-|line\_type|int|边界类型|
+|line\_type|CLineType|边界类型|
 |shift|int|坐标点小数点位数|
 
 <br>
@@ -1269,22 +1268,22 @@ int poly_lines(Mat& img,
 
 ### <span name="media-io-functions">函数</span>
 
-#### <span id="imread">`imread`</span>
+#### <span id="fcvImread">`fcvImread`</span>
 
-**声明文件：** modules/imgcodecs/interface/imgcodecs.h
+**声明文件：** modules/imgcodecs/interface/imgcodecs_c.h
 
 ```cpp
-Mat imread(const std::string& file_name, int flags = 0);
+CMat* fcvImread(const char* file_name, int flags);
 ```
 
-**说明：** 读取指定路径的图像文件，**文件格式及后缀仅支持jpg或jpeg**，返回Mat对象（**仅支持PKG_BGR_U8或GRAY_U8**）
+**说明：** 读取指定路径的图像文件，文件格式及后缀仅支持jpg或jpeg，（**仅支持PKG_BGR_U8或GRAY_U8**）
 
 返回对象非空表示运行成功，为空则表示运行失败
 
-| 参数      | 类型               | 说明             |
-| --------- | ------------------ | ---------------- |
-| file_name | const std::string& | 待读取文件路径   |
-| flags     | int                | 保留字段，可忽略 |
+|参数|类型|说明|
+|:--|:--|:--|
+|file_name|const char*|待读取文件路径|
+|flags|int|保留字段，可忽略|
 
 <br>
 
