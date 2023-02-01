@@ -40,7 +40,9 @@ link_directories(${CMAKE_CURRENT_SOURCE_DIR}/flycv/${ARCH})
 add_executable(${PROJECT_NAME} main.cpp)
 target_link_libraries(${PROJECT_NAME}
     libflycv_static.a
-    libturbojpeg.a)
+    libpng16.a
+    libturbojpeg.a
+    libz.a)
 ```
 
 **step 3:** compile on armlinux
