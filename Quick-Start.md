@@ -5,7 +5,7 @@
 
 ## 目录
 
-* <a href="#run-in-5minutes-armlinux">Run in 5 minutes（armlinux</a>
+* <a href="#run-in-5minutes-armlinux">Run in 5 minutes（armlinux）</a>
 * <a href="#run-in-5minutes-android">Run in 5 minutes（android）</a>
 
 <hr>
