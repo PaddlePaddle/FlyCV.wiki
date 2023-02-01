@@ -3,11 +3,18 @@
 </div>
 <hr>
 
+## 目录
+
+* <a href="#run-in-5minutes-armlinux">Run in 5 minutes（armlinux</a>
+* <a href="#run-in-5minutes-android">Run in 5 minutes（android）</a>
+
+<hr>
+
 We support most major operating systems, here we take armlinux and android as examples.
 
 Let's start quickly with a demo:
 
-### Run in 5 minutes（armlinux）
+### <span name="run-in-5minutes-armlinux">Run in 5 minutes（armlinux）</span>
 
 **step 1:** Download release binary files from [released packages]().
 
@@ -65,7 +72,7 @@ The result file "resize.jpg" will be generated.
 
 <br>
 
-### Run in 5 minutes（Android）
+### <span name="run-in-5minutes-android">Run in 5 minutes（Android）</span>
 
 **step 1:** Download release binary files from [released packages]().
 
