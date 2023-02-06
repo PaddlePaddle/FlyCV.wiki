@@ -77,7 +77,7 @@
 <details open><summary><h3><a href="#img_draw">:book: img_draw</a></h3></summary>
 
 - <a href="#img-draw-enumeration">Enumeration</a>
-> - <a href="#LineTypes"> LineTypes </a>
+> - <a href="#LineType"> LineType </a>
 
 - <a href="#img-draw-functions">Functions</a>
 > - <a href="#circle"> circle </a>
@@ -1603,10 +1603,10 @@ int bgra_to_resize_to_bgr(
 
 ### <span name="img-draw-enumeration">枚举类型</span>
 
-#### <span id="LineTypes">`LineTypes`</span>
+#### <span id="LineType">`LineType`</span>
 
 ```
-enum class LineTypes {
+enum class LineType {
     FILLED = -1,
     LINE_4 = 4,   //!< 4-connected line
     LINE_8 = 8,   //!< 8-connected line
@@ -1628,7 +1628,7 @@ void circle(Mat& img,
         int radius,
         const Scalar& color,
         int thickness = 1,
-        int lineType = 8,
+        LineType line_type = LineType::LINE_8,
         int shift = 0);
 ```
 
@@ -1641,7 +1641,7 @@ void circle(Mat& img,
 |radius|int|半径|
 |color|const Scalar|颜色|
 |thickness|int|正数，表示组成圆的线条的粗细程度。否则，表示圆是否被填充|
-|line_type|int|圆边界类型，支持LINE_4，LINE_8|
+|line_type|LineType|圆边界类型，支持LINE_4，LINE_8|
 |shift|int|中心坐标和半径值中的小数位数|
 
 <br>
@@ -1656,7 +1656,7 @@ void line(Mat& img,
         Point pt2,
         const Scalar& color,
         int thickness = 1,
-        int lineType = LINE_8,
+        LineType line_type = LineType::LINE_8,
         int shift = 0);
 ```
 
@@ -1669,7 +1669,7 @@ void line(Mat& img,
 |pt2|Point|直线端点坐标|
 |color|const Scalar|颜色|
 |thickness|int|正数，表示组成圆的线条的粗细程度。否则，表示圆是否被填充|
-|line_type|int|边界类型|
+|line_type|LineType|边界类型|
 |shift|int|坐标点小数点位数|
 
 <br>
@@ -1684,7 +1684,7 @@ void fill_poly(Mat& img,
         const int* npts,
         int ncontours,
         const Scalar& color,
-        int lineType = LINE_8,
+        LineType lineType = LineType::LINE_8,
         int shift = 0,
         Point offset = Point(0, 0));
 ```
@@ -1698,7 +1698,7 @@ void fill_poly(Mat& img,
 |npts|const int*|多边形顶点计数器数组|
 |ncontours|int|曲线数|
 |color|const Scalar|颜色|
-|line\_type|int|边界类型|
+|line\_type|LineType|边界类型|
 |shift|int|坐标点小数点位数|
 |offset|Point|轮廓点偏移量|
 
@@ -1715,7 +1715,7 @@ int poly_lines(Mat& img,
         bool is_closed,
         const void* color,
         int thickness,
-        LineTypes line_type,
+        LineType line_type,
         int shift);
 ```
 
