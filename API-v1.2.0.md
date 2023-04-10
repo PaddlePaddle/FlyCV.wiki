@@ -101,10 +101,10 @@
 <details open><summary><h3><a href="#media_io">:book: media_io</a></h3></summary>
 
 - <a href="#media-io-functions">Functions</a>
- - <a href="#imread"> imread </a>
- - <a href="#imwrite"> imwrite </a>
- - <a href="#imdecode"> imdecode </a>
- - <a href="#imencode"> imencode </a>
+    - <a href="#imread"> imread </a>
+    - <a href="#imwrite"> imwrite </a>
+    - <a href="#imdecode"> imdecode </a>
+    - <a href="#imencode"> imencode </a>
 </details>
 
 
