@@ -9,92 +9,92 @@
 <details open><summary><h3><a href="#core">:book: core</a></h3></summary>
 
 - <a href="#core-enumeration">Enumeration </a>
- - <a href="#FCVImageType"> FCVImageType </a>
- - <a href="#InterpolationType"> InterpolationType </a>
- - <a href="#BorderType"> BorderType </a>
- - <a href="#NormType"> NormType </a>
+    - <a href="#FCVImageType"> FCVImageType </a>
+    - <a href="#InterpolationType"> InterpolationType </a>
+    - <a href="#BorderType"> BorderType </a>
+    - <a href="#NormType"> NormType </a>
 
 - <a href="#core-class"> Class </a>
- - <a href="#Size_"> Size_ </a>
- - <a href="#Point_"> Point_ </a>
- - <a href="#Rect_"> Rect_ </a>
- - <a href="#RotatedRect"> RotatedRect </a>
- - <a href="#Scalar_"> Scalar_ </a>
- - <a href="#Mat"> Mat </a>
+    - <a href="#Size_"> Size_ </a>
+    - <a href="#Point_"> Point_ </a>
+    - <a href="#Rect_"> Rect_ </a>
+    - <a href="#RotatedRect"> RotatedRect </a>
+    - <a href="#Scalar_"> Scalar_ </a>
+    - <a href="#Mat"> Mat </a>
 
 - <a href="#core-functions"> Functions </a>
- - <a href="#fcv_round"> fcv_round </a>
- - <a href="#fcv_floor"> fcv_floor </a>
- - <a href="#fcv_ceil"> fcv_ceil </a>
- - <a href="#fcv_clamp"> fcv_clamp </a>
- - <a href="#fcv_cast_s16"> fcv_cast_s16 </a>
- - <a href="#fcv_cast_u16"> fcv_cast_u16 </a>
- - <a href="#fcv_cast_s8"> fcv_cast_s8 </a>
- - <a href="#fcv_cast_u8"> fcv_cast_u8 </a>
- - <a href="#parallel_run"> parallel_run </a>
- - <a href="#set_thread_num"> set_thread_num </a>
- - <a href="#get_thread_num"> get_thread_num </a>
+    - <a href="#fcv_round"> fcv_round </a>
+    - <a href="#fcv_floor"> fcv_floor </a>
+    - <a href="#fcv_ceil"> fcv_ceil </a>
+    - <a href="#fcv_clamp"> fcv_clamp </a>
+    - <a href="#fcv_cast_s16"> fcv_cast_s16 </a>
+    - <a href="#fcv_cast_u16"> fcv_cast_u16 </a>
+    - <a href="#fcv_cast_s8"> fcv_cast_s8 </a>
+    - <a href="#fcv_cast_u8"> fcv_cast_u8 </a>
+    - <a href="#parallel_run"> parallel_run </a>
+    - <a href="#set_thread_num"> set_thread_num </a>
+    - <a href="#get_thread_num"> get_thread_num </a>
 </details>
 
 <details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
 
 - <a href="#img-transform-enumeration">Enumeration </a>
- - <a href="#ColorConvertType"> ColorConvertType </a>
- - <a href="#FlipType"> FlipType </a>
+    - <a href="#ColorConvertType"> ColorConvertType </a>
+    - <a href="#FlipType"> FlipType </a>
 
 - <a href="#img-transform-functions">Functions</a>
- - <a href="#cvt_color"> cvt_color </a>
- - <a href="#copy_make_border"> copy_make_border </a>
- - <a href="#crop"> crop </a>
- - <a href="#flip"> flip </a>
- - <a href="#remap"> remap </a>
- - <a href="#resize"> resize </a>
- - <a href="#transpose"> transpose </a>
- - <a href="#subtract"> subtract </a>
- - <a href="#get_affine_transform"> get_affine_transform </a>
- - <a href="#get_rotation_matrix_2D"> get_rotation_matrix_2D </a>
- - <a href="#warp_affine"> warp_affine </a>
- - <a href="#get_perspective_transform"> get_perspective_transform </a>
- - <a href="#warp_perspective"> warp_perspective </a>
- - <a href="#add_weighted"> add_weighted </a>
- - <a href="#extract_channel"> extract_channel </a>
+    - <a href="#cvt_color"> cvt_color </a>
+    - <a href="#copy_make_border"> copy_make_border </a>
+    - <a href="#crop"> crop </a>
+    - <a href="#flip"> flip </a>
+    - <a href="#remap"> remap </a>
+    - <a href="#resize"> resize </a>
+    - <a href="#transpose"> transpose </a>
+    - <a href="#subtract"> subtract </a>
+    - <a href="#get_affine_transform"> get_affine_transform </a>
+    - <a href="#get_rotation_matrix_2D"> get_rotation_matrix_2D </a>
+    - <a href="#warp_affine"> warp_affine </a>
+    - <a href="#get_perspective_transform"> get_perspective_transform </a>
+    - <a href="#warp_perspective"> warp_perspective </a>
+    - <a href="#add_weighted"> add_weighted </a>
+    - <a href="#extract_channel"> extract_channel </a>
 </details>
 
 
 <details open><summary><h3><a href="#img_calculation">:book: img_calculation</a></h3></summary>
 
 - <a href="#img-calculation-functions">Functions</a>
- - <a href="#connected_components"> connected_components </a>
- - <a href="#find_homography"> find_homography </a>
- - <a href="#matrix_mul"> matrix_mul </a>
- - <a href="#mean"> mean </a>
- - <a href="#mean_stddev"> mean_stddev </a>
- - <a href="#min_area_rect"> min_area_rect </a>
- - <a href="#min_max_loc"> min_max_loc </a>
- - <a href="#norm"> norm </a>
+    - <a href="#connected_components"> connected_components </a>
+    - <a href="#find_homography"> find_homography </a>
+    - <a href="#matrix_mul"> matrix_mul </a>
+    - <a href="#mean"> mean </a>
+    - <a href="#mean_stddev"> mean_stddev </a>
+    - <a href="#min_area_rect"> min_area_rect </a>
+    - <a href="#min_max_loc"> min_max_loc </a>
+    - <a href="#norm"> norm </a>
 </details>
 
 <details open><summary><h3><a href="#img_draw">:book: img_draw</a></h3></summary>
 
 - <a href="#img-draw-enumeration">Enumeration</a>
- - <a href="#LineType"> LineType </a>
+    - <a href="#LineType"> LineType </a>
 
 - <a href="#img-draw-functions">Functions</a>
- - <a href="#circle"> circle </a>
- - <a href="#line"> line </a>
- - <a href="#fill_poly"> fill_poly </a>
- - <a href="#poly_lines"> poly_lines </a>
+    - <a href="#circle"> circle </a>
+    - <a href="#line"> line </a>
+    - <a href="#fill_poly"> fill_poly </a>
+    - <a href="#poly_lines"> poly_lines </a>
 </details>
 
 <details open><summary><h3><a href="#fusion_api">:book: fusion_api</a></h3></summary>
 
 - <a href="#fusion-api-functions">Functions</a>
- - <a href="#nv12_to_resize_to_bgr"> nv12_to_resize_to_bgr </a>
- - <a href="#nv21_to_resize_to_bgr"> nv21_to_resize_to_bgr </a>
- - <a href="#normalize_to_submean_to_reorder"> normalize_to_submean_to_reorder </a>
- - <a href="#bgr_to_rgba_with_mask"> bgr_to_rgba_with_mask </a>
- - <a href="#split_to_memcpy"> split_to_memcpy </a>
- - <a href="#bgra_to_resize_to_bgr"> bgra_to_resize_to_bgr </a>
+    - <a href="#nv12_to_resize_to_bgr"> nv12_to_resize_to_bgr </a>
+    - <a href="#nv21_to_resize_to_bgr"> nv21_to_resize_to_bgr </a>
+    - <a href="#normalize_to_submean_to_reorder"> normalize_to_submean_to_reorder </a>
+    - <a href="#bgr_to_rgba_with_mask"> bgr_to_rgba_with_mask </a>
+    - <a href="#split_to_memcpy"> split_to_memcpy </a>
+    - <a href="#bgra_to_resize_to_bgr"> bgra_to_resize_to_bgr </a>
 </details>
 
 
@@ -111,8 +111,8 @@
 <details open><summary><h3><a href="#math_operator">:book: math_operator</a></h3></summary>
 
 - <a href="#math-operator-functions">Functions</a>
- - <a href="#get_l2"> get_l2 </a>
- - <a href="#dot_vectors"> dot_vectors </a>
+    - <a href="#get_l2"> get_l2 </a>
+    - <a href="#dot_vectors"> dot_vectors </a>
 </details>
 
 <hr>
