@@ -926,9 +926,7 @@ enum class FlipType {
 int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
 ```
 
-**说明：** 该接口主要用于输入图像数据连续的情况下，进行颜色空间转换，支持单通道、三通道，支持u8数据。
-
-返回值为0表示转换成功，不为0则表示转换失败。
+**说明：** 颜色空间转换接口。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -936,23 +934,25 @@ int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
 |dst|Mat&|输出图像的Mat对象|
 |cvt_type|ColorConvertType|颜色空间转换类型，详见[ColorConvertType](#ColorConvertType)|
 
+**返回值：** 0：执行成功；非0：执行失败。
+
 <br> 
 
 ```cpp
 int cvt_color(const Mat& src_y, Mat& src_u, Mat& src_v, Mat& dst, ColorConvertType cvt_type);
 ```
 
-**说明：** 该接口主要用于对通道分离的YUV图像进行颜色空间转换，目前仅支持转成RGB。
+**说明：** 用于对通道分离的YUV图像进行颜色空间转换，目前仅支持转成RGB。
 
-返回值为0表示转换成功，不为0则表示转换失败。
+|参数|类型|说明|
+|:--|:--|:--|
+|src_y|const Mat&|YUV图像的Y通道数据|
+|src_u|Mat&|YUV图像的U通道数据|
+|src_v|Mat&|YUV图像的V通道数据|
+|dst|Mat&|输出图像的Mat对象|
+|cvt_type|ColorConvertType|颜色空间转换类型，仅支持CVT_I4202PA_BGR|
 
-| 参数        | 类型             | 说明                                                    |
-| ----------- | ---------------- | ----------------------------------------------------- |
-| src_y         | Mat              | YUV图像的Y通道的Mat对象                                |
-| src_u         | Mat              | YUV图像的U通道的Mat对象                                |
-| src_v         | Mat              | YUV图像的V通道的Mat对象                                |
-| dst           | Mat              | 输出图像的Mat对象                                      |
-| cvt_type      | ColorConvertType | 颜色空间转换类型，仅支持CVT_I4202PA_BGR                  |
+**返回值：** 0：执行成功；非0：执行失败。
 
 <br>
 
@@ -974,11 +974,9 @@ int copy_make_border(
 
 **说明：** 边界填充方法。
 
-返回值为0表示成功，不为0则失败。
-
 |参数|类型|说明|
 |:--|:--|:--|
-|src|Mat&|源图像，仅支持PACKAGE格式图像，支持int8、int16、int32、f32以及f64数据|
+|src|Mat&|源图像，支持GRAY和PKG格式图像|
 |dst|Mat&|目标图像|
 |top|int|图像顶部需要填充的长度|
 |bottom|int|图像底部需要填充的长度|
@@ -986,6 +984,8 @@ int copy_make_border(
 |right|int|图像右边需要填充的长度|
 |border\_type|BorderTypes|边界填充算法，目前只支持`BORDER_CONSTANT`|
 |value|const Scalar&|填充的像素值，默认为全0|
+
+**返回值：** 0：执行成功；非0：执行失败。
 
 <br>
 
@@ -997,15 +997,15 @@ int copy_make_border(
 int crop(Mat& src, Mat& dst, Rect& drect);
 ```
 
-**说明：** 根据源图像内的指定子矩形框进行扣图（目前仅支持PACKAGE排列的RGB颜色空间数据，支持多通道1-4）
+**说明：** 根据源图像内的指定子矩形框进行抠图（目前仅支持PACKAGE排列的RGB颜色空间数据，支持多通道1-4）。
 
-返回值为0表示裁剪成功，不为0表示裁剪失败。
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat&|源图像|
+|dst|Mat&|输出图像|
+|drect|Rect&|裁剪矩形框对象|
 
-| 参数  | 类型  | 说明            |
-| ----- | ----- | --------------- |
-| src   | Mat&  | 源图像Mat对象 |
-| dst   | Mat&  | 输出图像Mat对象 |
-| drect | Rect& | 裁剪矩形框对象  |
+**返回值：** 0：执行成功；非0：执行失败。
 
 <br>
 
