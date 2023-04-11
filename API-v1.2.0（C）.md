@@ -25,6 +25,8 @@
 - <a href="#core-functions">Functions</a>
     - <a href="#fcvCreateCMat"> fcvCreateCMat </a>
     - <a href="#fcvReleaseCMat"> fcvReleaseCMat </a>
+    - <a href="#fcvSetLogStatus"> fcvSetLogStatus </a>
+    - <a href="#fcvGetLogStatus"> fcvGetLogStatus </a>
 </details>
 
 <details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
@@ -345,6 +347,38 @@ int fcvReleaseCMat(CMat* mat);
 |参数|类型|说明|
 |:--|:--|:--|
 |mat|CMat*|指向CMat数据的指针|
+
+<br>
+
+#### <span id="fcvSetLogStatus">`fcvSetLogStatus`</span>
+
+**声明文件：** modules/core/base/interface/log_c.h
+
+**函数原型**
+
+```cpp
+void fcvSetLogStatus(int status);
+```
+
+**说明：** 设置日志开关。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|status|int|设置日志状态，默认开启。0：关闭日志；1：开启日志|
+
+<br>
+
+#### <span id="fcvGetLogStatus">`fcvGetLogStatus`</span>
+
+**声明文件：** modules/core/base/interface/log_c.h
+
+**函数原型**
+
+```cpp
+int fcvGetLogStatus();
+```
+
+**说明：** 获取日志开关状态。
 
 <br>
 
