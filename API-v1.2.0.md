@@ -34,6 +34,8 @@
     - <a href="#parallel_run"> parallel_run </a>
     - <a href="#set_thread_num"> set_thread_num </a>
     - <a href="#get_thread_num"> get_thread_num </a>
+    - <a href="#set_log_status"> set_log_status </a>
+    - <a href="#get_log_status"> get_log_status </a>
 </details>
 
 <details open><summary><h3><a href="#img_transform">:book: img_transform</a></h3></summary>
@@ -749,6 +751,36 @@ int get_thread_num();
 ```
 
 **说明：** 获取线程池线程数。
+
+#### <span id="set_log_status">`set_log_status`</span>
+
+**声明文件：** modules/core/base/interface/log.h
+
+**函数原型**
+
+```cpp
+void set_log_status(int status);
+```
+
+**说明：** 设置日志的开启状态。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|status|int|日志开启状态，默认开启。0：关闭；1：开启|
+
+<br>
+
+#### <span id="get_log_status">`get_log_status`</span>
+
+**声明文件：** modules/core/base/interface/log.h
+
+**函数原型**
+
+```cpp
+int get_log_status();
+```
+
+**说明：** 获取日志的开启状态，0：关闭；1：开启。
 
 <br>
 
