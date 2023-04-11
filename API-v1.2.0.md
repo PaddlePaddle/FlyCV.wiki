@@ -752,6 +752,8 @@ int get_thread_num();
 
 **说明：** 获取线程池线程数。
 
+<br>
+
 #### <span id="set_log_status">`set_log_status`</span>
 
 **声明文件：** modules/core/base/interface/log.h
@@ -928,11 +930,11 @@ int cvt_color(const Mat& src, Mat& dst, ColorConvertType cvt_type);
 
 返回值为0表示转换成功，不为0则表示转换失败。
 
-| 参数        | 类型             | 说明                                                  |
-| ----------- | ---------------- | ----------------------------------------------------- |
-| src         | Mat              | 输入图像的Mat对象，**务必确保其图像数据在内存中连续** |
-| dst         | Mat              | 输出图像的Mat对象                                     |
-| cvt_type    | ColorConvertType | 颜色空间转换类型                                      |
+|参数|类型|说明|
+|:--|:--|:--|
+|src|const Mat&|输入图像的Mat对象|
+|dst|Mat&|输出图像的Mat对象|
+|cvt_type|ColorConvertType|颜色空间转换类型，详见[ColorConvertType](#ColorConvertType)|
 
 <br> 
 
