@@ -997,7 +997,7 @@ int copy_make_border(
 int crop(Mat& src, Mat& dst, Rect& drect);
 ```
 
-**说明：** 根据源图像内的指定子矩形框进行抠图（目前仅支持PACKAGE排列的RGB颜色空间数据，支持多通道1-4）。
+**说明：** 根据指定矩形框进行抠图（目前仅支持PACKAGE排列的RGB颜色空间数据，支持多通道1-4）。
 
 |参数|类型|说明|
 |:--|:--|:--|
@@ -1024,6 +1024,8 @@ int flip(const Mat& src, Mat& dst, FlipType type);
 |src|Mat&|源图像，支持单通道，三通道，支持u8/f32|
 |dst|Mat&|目标图像|
 |type|FlipType|翻转类型，支持X轴、Y轴、XY轴翻转|
+
+**返回值：** 0：执行成功；非0：执行失败。
 
 <br>
 
@@ -1054,6 +1056,8 @@ int remap(
 |border\_method|BorderTypes|使用的边界填充算法，仅支持常量填充|
 |border\_value|const Scalar|边界填充值|
 
+**返回值：** 0：执行成功；非0：执行失败。
+
 <br>
 
 #### <span id="resize">`resize`</span>
@@ -1081,6 +1085,8 @@ int resize(
 |fy|double|纵向缩放系数（fy=目前高度/输入图像高度），若已设置dsize，此项可忽略|
 |interpolation|InterpolationType|缩放插值计算方式，默认为双线性插值|
 
+**返回值：** 0：执行成功；非0：执行失败。
+
 <br>
 
 #### <span id="transpose">`transpose`</span>
@@ -1091,14 +1097,14 @@ int resize(
 int transpose(Mat& src, Mat& dst);
 ```
 
-**说明：** 对源矩阵进行矩阵转置后输出结果至目标矩阵
+**说明：** 矩阵转置。
 
-返回值为0表示转置成功，不为0表示转置失败。
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat&|源图像，支持多通道，支持u8/f32|
+|dst|Mat&|输出图像|
 
-| 参数 | 类型 | 说明                |
-| ---- | ---- | ------------------- |
-| src  | Mat& | 源图像Mat对象引用，支持多通道，支持u8/f32   |
-| dst  | Mat& | 输出图像Mat对象引用 |
+**返回值：** 0：执行成功；非0：执行失败。
 
 <br>
 
@@ -1120,6 +1126,8 @@ int subtract(const Mat& src, Scalar scalar, Mat& dst);
 |scalar|Scalar|各通道需要减去的值|
 |dst|Mat&|目标图像|
 
+**返回值：** 0：执行成功；非0：执行失败。
+
 <br>
 
 #### <span id="get_affine_transform">`get_affine_transform`</span>
@@ -1132,12 +1140,12 @@ Mat get_affine_transform(const Point2f src[], const Point2f dst[]);
 
 **说明：** 该接口主要根据输入的映射源点坐标集与目标坐标集，计算仿射变换的系数矩阵并返回。
 
-返回值Mat不为空表示计算成功，为空表示计算失败。
+|参数|类型|说明|
+|:--|:--|:--|
+|src|const Point2f []|源像素点集|
+|dst|const Point2f []|目标像素点集|
 
-| 参数 | 类型             | 说明               |
-| ---- | ---------------- | ------------------ |
-| src  | const Point2f [] | 源像素点对象集合   |
-| dst  | const Point2f [] | 目标像素点对象集合 |
+**返回值：** 返回Mat不为空表示计算成功，为空表示计算失败。
 
 <br>
 
@@ -1151,13 +1159,13 @@ Mat get_rotation_matrix_2D(Point2f center, double angle, double scale);
 
 **说明：** 该接口主要根据输入的中心点、旋转角度、缩放比例等参数计算仿射变换的系数矩阵并返回。
 
-返回值Mat不为空表示计算成功，为空表示计算失败。
+|参数|类型|说明|
+|:--|:--|:--|
+|center|Point2f|中心点坐标对象|
+|angle|double|旋转角度值|
+|scale|double|缩放系数值|
 
-| 参数   | 类型    | 说明           |
-| ------ | ------- | -------------- |
-| center | Point2f | 中心点坐标对象 |
-| angle  | double  | 旋转角度值     |
-| scale  | double  | 缩放系数值     |
+**返回值：** 返回Mat不为空表示计算成功，为空表示计算失败。
 
 <br>
 
@@ -1177,8 +1185,6 @@ int warp_affine(
 
 **说明：** 执行从源图像到目标图像的仿射变换操作。
 
-返回值为0表示变换成功，不为0表示变换失败。
-
 |参数|类型|说明|
 |:--|:--|:--|
 |src|const Mat&|源图像Mat对象常量引用，支持多通道，支持u8/f32|
@@ -1187,6 +1193,8 @@ int warp_affine(
 |flag|InterpolationType|插值方式，仅支持双线性插值|
 |border_method|BorderTypes|边界填充方式，仅支持常量填充|
 |borderValue|const Scalar|填充的边界值|
+
+**返回值：** 0：执行成功；非0：执行失败。
 
 <br>
 
@@ -1204,6 +1212,8 @@ Mat get_perspective_transform(const Point2f src[], const Point2f dst[]);
 |:--|:--|:--|
 |src|Point2f[]|源点|
 |dst|Point2f[]|目标点|
+
+**返回值：** 返回变换矩阵。
 
 <br>
 
@@ -1232,6 +1242,8 @@ int warp_perspective(
 |border_method|BorderTypes|边界填充方式，仅支持常量填充|
 |border_value|const Scalar|填充的值|
 
+**返回值：** 0：执行成功；非0：执行失败。
+
 <br>
 
 #### <span id="add_weighted">`add_weighted`</span>
@@ -1258,6 +1270,8 @@ int add_weighted(
 |beta|double|第二张输入权重|
 |gamma|double|图一和图二融合后添加的值|
 |dst|Mat&|输出图像|
+
+**返回值：** 0：执行成功；非0：执行失败。
 
 <br>
 
@@ -1307,6 +1321,8 @@ int connected_components(
 |connectivity|int|连通数|
 |ltype|FCVImageType|labels的数据类型，仅支持int32|
 
+**返回值：** 0：执行成功；非0：执行失败。
+
 <br>
 
 #### <span id="find_homography">`find_homography`</span>
@@ -1328,6 +1344,8 @@ Mat find_homography(
 |dst\_points|std::vector<Point2f>|目标点|
 |method|int|计算单映矩阵的方法，默认且仅支持=0|
 
+**返回值：** 返回映射变换矩阵。
+
 <br>
 
 #### <span id="matrix_mul">`matrix_mul`</span>
@@ -1347,6 +1365,8 @@ Mat matrix_mul(
 |src0|const Mat&|点乘左边矩阵，支持f32c1和f64c1|
 |src1|const Mat&|点乘右边矩阵，支持f32c1和f64c1|
 
+**返回值：** 返回矩阵相乘的结果矩阵。
+
 <br>
 
 #### <span id="mean">`mean`</span>
@@ -1361,9 +1381,11 @@ Scalar mean(const Mat& src);
 
 **说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据）
 
-| 参数 | 类型       | 说明              |
-| ---- | ---------- | ----------------- |
-| src  | const Mat& | 源图像Mat对象引用 |
+|参数|类型|说明|
+|:--|:--|:--|
+|src|const Mat&|源图像Mat对象引用|
+
+**返回值：** 返回各通道的均值。
 
 <br>
 
