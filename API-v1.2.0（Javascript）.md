@@ -37,19 +37,19 @@
 - <a href="#rotate"> rotate </a>
 - <a href="#subtract"> subtract </a>
 - <a href="#transpose"> transpose </a>
-- <a href="#get_rotation_matrix_2D"> get_rotation_matrix_2D </a>
-- <a href="#warp_affine"> warp_affine </a>
+- <a href="#getRotationMatrix2D"> getRotationMatrix2D </a>
+- <a href="#warpAffine"> warpAffine </a>
 
 </details>
 
 
 <details open><summary><h3><a href="#img_calculation">:book: img_calculation</a></h3></summary>
 
-- <a href="#connected_components"> connected_components </a>
-- <a href="#find_homography"> find_homography </a>
-- <a href="#matrix_mul"> matrix_mul </a>
+- <a href="#connectedComponents"> connectedComponents </a>
+- <a href="#findHomography"> findHomography </a>
+- <a href="#matrixMul"> matrixMul </a>
 - <a href="#mean"> mean </a>
-- <a href="#min_area_rect"> min_area_rect </a>
+- <a href="#minAreaRect"> minAreaRect </a>
 - <a href="#norm"> norm </a>
 </details>
 
@@ -62,11 +62,12 @@
 
 <details open><summary><h3><a href="#fusion_api">:book: fusion_api</a></h3></summary>
 
-- <a href="#nv12_to_resize_to_bgr"> nv12_to_resize_to_bgr </a>
-- <a href="#nv21_to_resize_to_bgr"> nv21_to_resize_to_bgr </a>
-- <a href="#normalize_to_submean_to_reorder"> normalize_to_submean_to_reorder </a>
-- <a href="#bgr_to_rgba_with_mask"> bgr_to_rgba_with_mask </a>
-- <a href="#bgra_to_resize_to_bgr"> bgra_to_resize_to_bgr </a>
+- <a href="#bgrToRgbaWithMask"> bgrToRgbaWithMask </a>
+- <a href="#bgraToResizeToBgr"> bgraToResizeToBgr </a>
+- <a href="#normalizeToSubmeanToReorder"> normalizeToSubmeanToReorder </a>
+- <a href="#nv12ToResizeToBgr"> nv12ToResizeToBgr </a>
+- <a href="#nv21ToResizeToBgr"> nv21ToResizeToBgr </a>
+
 </details>
 
 
