@@ -9,9 +9,7 @@
 ## 2. API 详细说明
 ## <span id="core">core</span>
 
-### <span name="core-enumeration">枚举类型</span>
-
-#### <span id="FCVImageType">`FCVImageType`</span>
+### <span id="FCVImageType">`FCVImageType`</span>
 
 **说明：** 图像类型枚举
 
@@ -53,7 +51,7 @@ const FCVImageType {
 
 <br>
 
-#### <span id="InterpolationType">`InterpolationType`</span>
+### <span id="InterpolationType">`InterpolationType`</span>
 
 **说明：** 插值类型枚举
 
@@ -69,7 +67,7 @@ const InterpolationType = {
 
 <br>
 
-#### <span id="BorderType">`BorderType`</span>
+### <span id="BorderType">`BorderType`</span>
 
 **说明：** 边缘填充类型
 
@@ -86,7 +84,7 @@ const BorderType = {
 
 <br>
 
-#### <span id="NormType">`NormType`</span>
+### <span id="NormType">`NormType`</span>
 
 **说明：** 范数类型
 
@@ -95,5 +93,47 @@ const NormType = {
     NORM_INF       : 0,    // 无穷范数，所有元素中绝对值最大的数
     NORM_L1,               // L1范数，各个元素绝对值之和
     NORM_L2                // L2范数，各个元素平方和的平方根
+};
+```
+
+<br>
+
+### <span id="RotateType">`RotateType`</span>
+
+**说明：** 旋转类型
+
+```cpp
+const RotateType = {
+    CLOCK_WISE_90,     // 顺时针方向旋转90度
+    CLOCK_WISE_180,    // 顺时针方向旋转180度
+    CLOCK_WISE_270     // 顺时针方向旋转270度
+};
+```
+
+<br>
+
+### <span id="Scalar">`Scalar`</span>
+
+**说明：** 长度为4的数组。
+
+<br>
+
+### <span id="Rect">`Rect`</span>
+
+**说明：** 矩形框类。
+
+```cpp
+class Rect {
+    constructor();
+    constructor(x, y, width, height);
+
+    setX();        // 设置矩形左上角顶点x坐标
+    setY();        // 设置矩形左上角顶点y坐标
+    setWidth();    // 设置矩形宽度
+    setHeight();   // 设置矩形高度
+    x();           // 获取矩形左上角顶点x坐标
+    y();           // 获取矩形左上角顶点y坐标
+    width();       // 获取矩形宽度
+    height();      // 获取矩形高度
 };
 ```
