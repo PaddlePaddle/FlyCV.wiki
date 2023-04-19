@@ -7,9 +7,9 @@
 ## 1. Javascript API 目录
 
 ## 2. API 详细说明
-## <span id="core">core</span>
+### <span id="core">core</span>
 
-### <span id="FCVImageType">`FCVImageType`</span>
+#### <span id="FCVImageType">`FCVImageType`</span>
 
 **说明：** 图像类型枚举
 
@@ -51,7 +51,7 @@ const FCVImageType {
 
 <br>
 
-### <span id="InterpolationType">`InterpolationType`</span>
+#### <span id="InterpolationType">`InterpolationType`</span>
 
 **说明：** 插值类型枚举
 
@@ -67,7 +67,7 @@ const InterpolationType = {
 
 <br>
 
-### <span id="BorderType">`BorderType`</span>
+#### <span id="BorderType">`BorderType`</span>
 
 **说明：** 边缘填充类型
 
@@ -84,7 +84,7 @@ const BorderType = {
 
 <br>
 
-### <span id="NormType">`NormType`</span>
+#### <span id="NormType">`NormType`</span>
 
 **说明：** 范数类型
 
@@ -98,7 +98,7 @@ const NormType = {
 
 <br>
 
-### <span id="RotateType">`RotateType`</span>
+#### <span id="RotateType">`RotateType`</span>
 
 **说明：** 旋转类型
 
@@ -112,13 +112,13 @@ const RotateType = {
 
 <br>
 
-### <span id="Scalar">`Scalar`</span>
+#### <span id="Scalar">`Scalar`</span>
 
 **说明：** 长度为4的数组。
 
 <br>
 
-### <span id="Rect">`Rect`</span>
+#### <span id="Rect">`Rect`</span>
 
 **说明：** 矩形框类。
 
@@ -127,13 +127,116 @@ class Rect {
     constructor();
     constructor(x, y, width, height);
 
-    setX();        // 设置矩形左上角顶点x坐标
-    setY();        // 设置矩形左上角顶点y坐标
-    setWidth();    // 设置矩形宽度
-    setHeight();   // 设置矩形高度
-    x();           // 获取矩形左上角顶点x坐标
-    y();           // 获取矩形左上角顶点y坐标
-    width();       // 获取矩形宽度
-    height();      // 获取矩形高度
+    setX(x);             // 设置矩形左上角顶点x坐标
+    setY(y);             // 设置矩形左上角顶点y坐标
+    setWidth(width);     // 设置矩形宽度
+    setHeight(height);   // 设置矩形高度
+    x();                 // 获取矩形左上角顶点x坐标
+    y();                 // 获取矩形左上角顶点y坐标
+    width();             // 获取矩形宽度
+    height();            // 获取矩形高度
 };
 ```
+
+<br>
+
+#### <span id="Size">`Size`</span>
+
+**说明：** 存储宽高数据（整型数）。
+
+```cpp
+class Size {
+    constructor();
+    constructor(width, height);
+
+    setWidth(width);     // 设置宽度
+    setHeight(height);   // 设置高度
+    width();             // 获取宽度
+    height();            // 获取高度
+};
+```
+
+<br>
+
+#### <span id="Size2f">`Size2f`</span>
+
+**说明：** 存储宽高数据（浮点数）。
+
+```cpp
+class Size2f {
+    constructor();
+    constructor(width, height);
+
+    setWidth(width);     // 设置宽度
+    setHeight(height);   // 设置高度
+    width();             // 获取宽度
+    height();            // 获取高度
+};
+```
+
+<br>
+
+#### <span id="Point">`Point`</span>
+
+**说明：** 存储坐标数据（整型数）。
+
+```cpp
+class Point {
+    constructor();
+    constructor(x, y);
+
+    setX(x);     // 设置x坐标
+    setY(y);     // 设置y左边
+    x();         // 获取x坐标
+    y();         // 获取y坐标
+};
+```
+
+<br>
+
+#### <span id="Point2f">`Point2f`</span>
+
+**说明：** 存储坐标数据（浮点数）。
+
+```cpp
+class Point2f {
+    constructor();
+    constructor(x, y);
+
+    setX(x);     // 设置x坐标
+    setY(y);     // 设置y左边
+    x();         // 获取x坐标
+    y();         // 获取y坐标
+};
+```
+
+<br>
+
+#### <span id="RotatedRect">`RotatedRect`</span>
+
+**说明：** 存储旋转矩形框数据。
+
+```cpp
+class RotatedRect {
+    constructor();
+    constructor(x, y, width, height, angle);
+    constructor(center, size, angle);
+
+    setCenter(center);     // 设置矩形中心点坐标
+    setCenterX(x);         // 设置矩形中心点x坐标
+    setCenterY(y);         // 设置矩形中心点y坐标
+    setSize(size);         // 设置矩形宽高
+    setWidth(width);       // 设置矩形宽度
+    setHeight(height);     // 设置矩形高度
+    setAngle(angle);       // 设置矩形旋转角度
+    center();              // 获取矩形中心点坐标
+    centerX();             // 获取矩形中心点x坐标
+    centerY();             // 获取矩形中心点y坐标
+    size();                // 获取矩形宽高
+    width();               // 获取矩形宽度
+    height();              // 获取矩形高度
+    angle();               // 获取矩形角度
+};
+```
+
+<br>
