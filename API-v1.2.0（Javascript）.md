@@ -11,7 +11,7 @@
 
 #### <span id="FCVImageType">`FCVImageType`</span>
 
-**说明：** 图像类型枚举
+**说明：** 图像类型
 
 ```cpp
 const FCVImageType {
@@ -53,7 +53,7 @@ const FCVImageType {
 
 #### <span id="InterpolationType">`InterpolationType`</span>
 
-**说明：** 插值类型枚举
+**说明：** 插值类型
 
 ```cpp
 const InterpolationType = {
@@ -268,3 +268,284 @@ class Mat {
     convertTo(dst, dst_type, scale, shift);              
 };
 ```
+
+<br>
+
+### <span id="img_transform">img_transform</span>
+
+#### <span id="ColorConvertType">`ColorConvertType`</span>
+
+**说明：** 颜色空间转换类型
+
+```cpp
+const ColorConvertType = {
+    CVT_PA_BGR2GRAY : 0,
+    CVT_PA_RGB2GRAY,
+
+    CVT_PA_BGR2PA_RGB,
+    CVT_PA_RGB2PA_BGR,
+    CVT_PA_BGR2PA_BGRA,
+    CVT_PA_RGB2PA_RGBA,
+    CVT_PA_BGR2PA_RGBA,
+    CVT_PA_RGB2PA_BGRA,
+    CVT_PA_BGRA2PA_BGR,
+    CVT_PA_RGBA2PA_RGB,
+    CVT_PA_RGBA2PA_BGR,
+    CVT_PA_BGRA2PA_RGB,
+    CVT_PA_BGRA2PA_RGBA,
+    CVT_PA_RGBA2PA_BGRA,
+
+    CVT_GRAY2PA_RGB,
+    CVT_GRAY2PA_BGR,
+    CVT_GRAY2PA_BGRA,
+    CVT_GRAY2PA_RGBA,
+
+    CVT_PA_BGR2NV12,
+    CVT_PA_BGR2NV21,
+    CVT_PA_RGB2NV12,
+    CVT_PA_RGB2NV21,
+
+    CVT_PA_BGRA2NV12,
+    CVT_PA_BGRA2NV21,
+    CVT_PA_RGBA2NV12,
+    CVT_PA_RGBA2NV21,
+
+    CVT_NV122PA_RGB,
+    CVT_NV212PA_RGB,
+    CVT_NV122PA_BGR,
+    CVT_NV212PA_BGR,
+    CVT_I4202PA_BGR,
+
+    CVT_NV122PA_BGRA,
+    CVT_NV212PA_BGRA,
+    CVT_NV122PA_RGBA,
+    CVT_NV212PA_RGBA,
+
+    CVT_PA_BGR2PL_BGR,  //bgrbgrbgr... convert to bbb...ggg...rrr
+    CVT_PL_BGR2PA_BGR,  //bb..gg..rr.. convert to bgrbgr..
+
+    CVT_PA_GRAY2PA_BGR565,
+    CVT_PA_BGR2PA_BGR565,
+    CVT_PA_RGB2PA_BGR565,
+    CVT_PA_BGRA2PA_BGR565,
+    CVT_PA_RGBA2PA_BGR565,
+
+    CVT_PA_RGBA2PA_mRGBA,
+};
+
+```
+
+**说明：** ColorConvertType类型名中的PA指代`Package排列`，PL为`Planar排列`，左侧指源格式，右侧指目标格式。
+
+|类型|源格式|目标格式|
+|:--|:-- |:--|
+|CVT_INVALID|无效的转换类型||
+|CVT_PA_BGR2GRAY|PACKAGE排列，三通道，BGR图像|单通道，灰度图|
+|CVT_PA_RGB2GRAY|PACKAGE排列，三通道，RGB图像|单通道，灰度图|
+|CVT_PA_BGR2PA_RGB|PACKAGE排列，三通道，BGR图像|PACKAGE排列，三通道，RGB图像|
+|CVT_PA_RGB2PA_BGR|PACKAGE排列，三通道，RGB图像|PACKAGE排列，三通道，BGR图像|
+|CVT_PA_BGR2PA_BGRA|PACKAGE排列，三通道，BGR图像|PACAKGE排列，四通道，BGRA图像|
+|CVT_PA_RGB2PA_RGBA|PACKAGE排列，三通道，RGB图像|PACAKGE排列，四通道，RGBA图像|
+|CVT_PA_BGR2PA_RGBA|PACKAGE排列，三通道，BGR图像|PACAKGE排列，四通道，RGBA图像|
+|CVT_PA_RGB2PA_BGRA|PACKAGE排列，三通道，RGB图像|PACAKGE排列，四通道，BGRA图像|
+|CVT_PA_BGRA2PA_BGR|PACKAGE排列，四通道，BGRA图像|PACKAGE排列，三通道，BGR图像|
+|CVT_PA_RGBA2PA_RGB|PACKAGE排列，四通道，RGBA图像|PACKAGE排列，三通道，RGB图像|
+|CVT_PA_RGBA2PA_BGR|PACKAGE排列，四通道，RGBA图像|PACKAGE排列，三通道，BGR图像|
+|CVT_PA_BGRA2PA_RGB|PACKAGE排列，四通道，BGRA图像|PACKAGE排列，三通道，RGB图像|
+|CVT_PA_BGRA2PA_RGBA|PACKAGE排列，四通道，BGRA图像|PACKAGE排列，四通道，RGBA图像|
+|CVT_PA_RGBA2PA_BGRA|PACKAGE排列，四通道，RGBA图像|PACKAGE排列，四通道，BGRA图像|
+|CVT_GRAY2PA_RGB|单通道，灰度图|PACKAGE排列，三通道，RGB图像|
+|CVT_GRAY2PA_BGR|单通道，灰度图|PACKAGE排列，三通道，BGR图像|
+|CVT_GRAY2PA_BGRA|单通道，灰度图|PACKAGE排列，四通道，BGRA图像|
+|CVT_GRAY2PA_RGBA|单通道，灰度图|PACKAGE排列，四通道，RGBA图像|
+|CVT_PA_BGR2NV12|PACKAGE排列，三通道，BGR图像|NV12图像|
+|CVT_PA_BGR2NV21|PACKAGE排列，三通道，BGR图像| NV21图像|
+|CVT_PA_RGB2NV12|PACKAGE排列，三通道，RGB图像|NV12图像|
+|CVT_PA_RGB2NV21|PACKAGE排列，三通道，RGB图像|NV21图像|
+|CVT_PA_BGRA2NV12|PACKAGE排列，四通道，BGRA图像|NV12图像|
+|CVT_PA_BGRA2NV21|PACKAGE排列，四通道，BGRA图像|NV21图像|
+|CVT_PA_RGBA2NV12|PACKAGE排列，四通道，RGBA图像|NV12图像|
+|CVT_PA_RGBA2NV21|PACKAGE排列，四通道，RGBA图像|NV21图像|
+|CVT_NV122PA_RGB|NV12图像|PACKAGE排列，三通道，RGB图像|
+|CVT_NV212PA_RGB|NV21图像|PACKAGE排列，三通道，RGB图像|
+|CVT_NV122PA_BGR|NV12图像|PACKAGE排列，三通道，BGR图像|
+|CVT_NV212PA_BGR|NV21图像|PACKAGE排列，三通道，BGR图像|
+|CVT_I4202PA_BGR|I420图像|PACKAGE排列，三通道，BGR图像|
+|CVT_NV122PA_BGRA|NV12图像|PACKAGE排列，四通道，BGRA图像|
+|CVT_NV212PA_BGRA|NV21图像|PACKAGE排列，四通道，BGRA图像|
+|CVT_NV122PA_RGBA|NV12图像|PACKAGE排列，四通道，RGBA图像|
+|CVT_NV212PA_RGBA|NV21图像|PACKAGE排列，四通道，RGBA图像|
+|CVT_PA_BGR2PL_BGR|PACKAGE排列，三通道，BGR图像|PLANAR排列，三通道，BGR图像|
+|CVT_PL_BGR2PA_BGR|PLANAR排列，三通道，BGR图像|PACKAGE排列，三通道，BGR图像|
+|CVT_PA_GRAY2PA_BGR565|单通道，灰度图|PACKAGE排列，三通道，BGR图像|
+|CVT_PA_BGR2PA_BGR565|PACKAGE排列，三通道，BGR图像|PACKAGE排列，三通道，BGR图像（存储位数不一样）|
+|CVT_PA_RGB2PA_BGR565|PACKAGE排列，三通道，RGB图像|PACKAGE排列，三通道，BGR图像|
+|CVT_PA_BGRA2PA_BGR565|PACKAGE排列，四通道，BGRA图像|PACKAGE排列，三通道，BGR图像|
+|CVT_PA_RGBA2PA_BGR565|PACKAGE排列，四通道，RGBA图像|PACKAGE排列，三通道，BGR图像|
+
+<br>
+
+#### <span id="FlipType">`FlipType`</span>
+
+**说明：** 翻转类型
+
+```cpp
+const FlipType = {
+    X ： 0,  // 沿X轴翻转
+    Y,      // 沿Y轴翻转
+    XY,     // 沿XY轴翻转
+};
+```
+
+<br>
+
+#### <span id="addWeighted">`addWeighted`</span>
+
+```cpp
+addWeighted(src1, alpha, src2, beta, gamma, dst);
+```
+
+**说明：** 图像融合方法。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src1|Mat src|第一张输入图像，支持三通道|
+|alpha|Numbers|第一张输入权重|
+|src2|Mat|第二张输入图像，支持三通道|
+|beta|Numbers|第二张输入权重|
+|gamma|Numbers|图一和图二融合后添加的值|
+|dst|Mat|输出图像|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="cvtColor">`cvtColor`</span>
+
+```cpp
+cvt_color(src, dst, cvtType);
+```
+
+**说明：** 颜色空间转换接口。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|输入图像的Mat对象|
+|dst|Mat|输出图像的Mat对象|
+|cvtType|ColorConvertType|颜色空间转换类型，详见[ColorConvertType](#ColorConvertType)|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="copyMakeBorder">`copyMakeBorder`</span>
+
+```cpp
+copyMakeBorder(src, dst, top, bottom, left, right, borderType, value);
+```
+
+**说明：** 边界填充方法。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像，支持GRAY和PKG格式图像|
+|dst|Mat|目标图像|
+|top|Numbers|图像顶部需要填充的长度|
+|bottom|Numbers|图像底部需要填充的长度|
+|left|Numbers|图像左边需要填充的长度|
+|right|Numbers|图像右边需要填充的长度|
+|borderType|BorderTypes|边界填充算法，目前只支持`BORDER_CONSTANT`|
+|value|Scalar|填充的像素值|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="crop">`crop`</span>
+
+```cpp
+crop(src, dst, drect);
+```
+
+**说明：** 根据指定矩形框进行抠图（目前仅支持PACKAGE排列的RGB颜色空间数据，支持多通道1-4）。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像|
+|dst|Mat|输出图像|
+|drect|Rect|裁剪矩形框对象|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="extractChannel">`extractChannel`</span>
+
+```cpp
+extractChannel(src, dst, index);
+```
+
+**说明：** 原图中提取某一个指定的单通道。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|输入图像，仅支持PKG_BGR_U8格式图像|
+|dst|Mat|输出图像|
+|index|Numbers|提取通道的索引位置|
+
+<br>
+
+#### <span id="flip">`flip`</span>
+
+```cpp
+flip(src, dst, type);
+```
+
+**说明：** 图像翻转方法。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像，支持单通道，三通道，支持u8/f32|
+|dst|Mat|目标图像|
+|type|FlipType|翻转类型，支持X轴、Y轴、XY轴翻转|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="resize">`resize`</span>
+
+```cpp
+resize(src, dst, dsize, fx, fy, interpolation);
+```
+
+**说明：** 图像缩放方法。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|输入图像Mat对象，支持1,3,4通道|
+|dst|Mat|输出图像Mat对象|
+|dsize|Size|目标宽高size对象，若已同时设置fx与fy参数，此项可忽略|
+|fx|Numbers|横向缩放系数（fx=目标宽度/输入图像宽度），若已设置dsize，此项可忽略|
+|fy|Numbers|纵向缩放系数（fy=目前高度/输入图像高度），若已设置dsize，此项可忽略|
+|interpolation|InterpolationType|缩放插值计算方式，默认为双线性插值|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="transpose">`transpose`</span>
+
+```js
+transpose(src, dst);
+```
+
+**说明：** 矩阵转置。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像，支持多通道，支持u8/f32|
+|dst|Mat|输出图像|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
