@@ -240,3 +240,31 @@ class RotatedRect {
 ```
 
 <br>
+
+#### <span id="Mat">`Mat`</span>
+
+**说明：** 图像数据类。
+
+```cpp
+class Mat {
+    constructor();
+    constructor(width, height, type);
+    constructor(width, height, type, data, stride);
+
+    width();                  // 获取图像宽度
+    height();                 // 获取图像高度
+    channels();               // 获取图像通道数
+    type();                   // 返回图像类型
+    data();                   // 返回数据数组
+    clone();                  // 拷贝图像
+
+    /* 
+     * 缩放、平移，转化为指定数据类型
+     * dst：目标图像
+     * dst_type：指定目标图像的类型。
+     * scale：缩放系数
+     * shift：平移值
+     */
+    convertTo(dst, dst_type, scale, shift);              
+};
+```
