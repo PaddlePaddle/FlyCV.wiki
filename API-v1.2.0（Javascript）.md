@@ -76,13 +76,7 @@
 - <a href="#imshow"> imshow </a>
 </details>
 
-
-<details open><summary><h3><a href="#math_operator">:book: math_operator</a></h3></summary>
-
-- <a href="#math-operator-functions">Functions</a>
-    - <a href="#get_l2"> get_l2 </a>
-    - <a href="#dot_vectors"> dot_vectors </a>
-</details>
+<hr>
 
 ## 2. API 详细说明
 ### <span id="core">core</span>
@@ -92,7 +86,7 @@
 **说明：** 图像类型
 
 ```cpp
-const FCVImageType {
+const FCVImageType = {
     GRAY_U8 : 0,            // 单通道，unsigned char存储
     GRAY_U16,               // 单通道，unsigned short存储
     GRAY_S16,               // 单通道，signed short存储
@@ -196,28 +190,6 @@ const RotateType = {
 
 <br>
 
-#### <span id="Rect">`Rect`</span>
-
-**说明：** 矩形框类。
-
-```cpp
-class Rect {
-    constructor();
-    constructor(x, y, width, height);
-
-    setX(x);             // 设置矩形左上角顶点x坐标
-    setY(y);             // 设置矩形左上角顶点y坐标
-    setWidth(width);     // 设置矩形宽度
-    setHeight(height);   // 设置矩形高度
-    x();                 // 获取矩形左上角顶点x坐标
-    y();                 // 获取矩形左上角顶点y坐标
-    width();             // 获取矩形宽度
-    height();            // 获取矩形高度
-};
-```
-
-<br>
-
 #### <span id="Size">`Size`</span>
 
 **说明：** 存储宽高数据（整型数）。
@@ -285,6 +257,28 @@ class Point2f {
     setY(y);     // 设置y左边
     x();         // 获取x坐标
     y();         // 获取y坐标
+};
+```
+
+<br>
+
+#### <span id="Rect">`Rect`</span>
+
+**说明：** 矩形框类。
+
+```cpp
+class Rect {
+    constructor();
+    constructor(x, y, width, height);
+
+    setX(x);             // 设置矩形左上角顶点x坐标
+    setY(y);             // 设置矩形左上角顶点y坐标
+    setWidth(width);     // 设置矩形宽度
+    setHeight(height);   // 设置矩形高度
+    x();                 // 获取矩形左上角顶点x坐标
+    y();                 // 获取矩形左上角顶点y坐标
+    width();             // 获取矩形宽度
+    height();            // 获取矩形高度
 };
 ```
 
