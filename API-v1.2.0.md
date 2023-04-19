@@ -1296,6 +1296,26 @@ void extract_channel(
 
 <br>
 
+#### <span id="rotate">`rotate`</span>
+
+**声明文件：** modules/img_transform/rotation/interface/rotation.h
+
+```cpp
+int rotate(const Mat& src, Mat& dst, RotateType rotate_type);
+```
+
+**说明：** 图像旋转。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|const Mat&|源图像，支持多通道，支持u8/f32|
+|dst|Mat&|输出图像|
+|rotate_type|RotateType|旋转类型|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
 ## <span id="img_calculation">img_calculation</span>
 
 ### <span name="img-calculation-functions">函数</span>
