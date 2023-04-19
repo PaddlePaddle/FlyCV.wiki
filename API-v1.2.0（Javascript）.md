@@ -791,7 +791,7 @@ bgraToResizeToBgr(src, dst, dsize, interpolation);
 
 <br>
 
-### <span id="normalizeToSubmeanToReorder">`normalizeToSubmeanToReorder`</span>
+#### <span id="normalizeToSubmeanToReorder">`normalizeToSubmeanToReorder`</span>
 
 ```javascript
 normalizeToSubmeanToReorder(src, meanParams, stdParams,
@@ -858,3 +858,91 @@ nv21ToResizeToBgr(src, dst, size, interpolation);
 | interpolation |  InterpolationType| 使用的插值算法，仅支持双线性插值和最近邻插值|
 
 **返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+### <span name="img_draw">img_draw</span>
+
+#### <span id="LineType">`LineType`</span>
+
+```
+const LineType = {
+    FILLED : -1,
+    LINE_4 : 4,   //!< 4-connected line
+    LINE_8 : 8,   //!< 8-connected line
+    LINE_AA : 16  //!< antialiased line, not support now
+};
+```
+
+<br>
+
+#### <span id="circle">`circle`</span>
+
+```javascript
+circle(img, center, radius, color, thickness, lineType, shift);
+```
+
+**说明：** 绘制圆形。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|img|Mat|源图像|
+|center|Point|中心点坐标|
+|radius|Numbers|半径|
+|color|Scalar|颜色|
+|thickness|Numbers|正数，表示组成圆的线条的粗细程度。否则，表示圆是否被填充|
+|lineType|LineType|圆边界类型，支持LINE_4，LINE_8|
+|shift|Numbers|中心坐标和半径值中的小数位数|
+
+<br>
+
+#### <span id="line">`line`</span>
+
+```javascript
+line(img, pt1, pt2, color, thickness, lineType, shift);
+```
+
+**说明：** 绘制直线。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|img|Mat|源图像|
+|pt1|Point|直线端点坐标|
+|pt2|Point|直线端点坐标|
+|color|Scalar|颜色|
+|thickness|Numbers|正数，表示组成圆的线条的粗细程度。否则，表示圆是否被填充|
+|lineType|LineType|边界类型|
+|shift|Numbers|坐标点小数点位数|
+
+<br>
+
+### <span id="media_io">media_io</span>
+
+#### <span id="imread">`imread`</span>
+
+```javascript
+imread(src);
+```
+
+**说明：** 读取指定canvas，img的图像数据。
+
+| 参数      | 类型               | 说明             |
+| --------- | ------------------ | ---------------- |
+| src |object | canvas对象、img对象，或者对应className或者ID   |
+
+**返回值：** 返回对象非空表示运行成功，为空则表示运行失败
+
+<br>
+
+#### <span id="imshow">`imshow`</span>
+
+```javascript
+imshow(targetCanvas, mat);
+```
+
+**说明：** 将指定mat数据显示到canvas画布上。
+
+| 参数      | 类型               | 说明                        |
+| --------- | ------------------ | --------------------------- |
+| targetCanvas | object | canvas对象或者className、Id                |
+| mat       | Mat             | 需要显示的Mat对象             |
