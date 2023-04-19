@@ -549,3 +549,205 @@ transpose(src, dst);
 
 **返回值：** 0：执行成功；非0：执行失败。
 
+<br>
+
+#### <span id="rotate">`rotate`</span>
+
+```javascript
+rotate(src, dst, rotateType);
+```
+
+**说明：** 图像旋转。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像，支持多通道，支持u8/f32|
+|dst|Mat|输出图像|
+|rotateType|RotateType|旋转类型|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="subtract">`subtract`</span>
+
+**函数原型**
+
+```javascript
+subtract(src, scalar, dst);
+```
+
+说明：矩阵减法，各个通道像素值减去对应的scalar对应值。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|原图像，仅支持f32，支持多通道|
+|scalar|Scalar|各通道需要减去的值|
+|dst|Mat|目标图像|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="getRotationMatrix2D">`getRotationMatrix2D`</span>
+
+```javascript
+getRotationMatrix2D(center, angle, scale);
+```
+
+**说明：** 该接口主要根据输入的中心点、旋转角度、缩放比例等参数计算仿射变换的系数矩阵并返回。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|center|Point2f|中心点坐标对象|
+|angle|Numbers|旋转角度值|
+|scale|Numbers|缩放系数值|
+
+**返回值：** 返回Mat不为空表示计算成功，为空表示计算失败。
+
+<br>
+
+#### <span id="warpAffine">`warpAffine`</span>
+
+```Javascript
+warpAffine(src, dst, m, flag, borderMethod, borderValue);
+```
+
+**说明：** 执行从源图像到目标图像的仿射变换操作。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像Mat对象常量引用，支持多通道，支持u8/f32|
+|dst|Mat|输出图像Mat对象引用|
+|m|Mat| 变换系数矩阵**（目前仅支持：宽3，高2，单通道，float或double数据类型）** |
+|flag|InterpolationType|插值方式，仅支持双线性插值|
+|borderMethod|BorderTypes|边界填充方式，仅支持常量填充|
+|borderValue|Scalar|填充的边界值|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+### <span id="img_calculation">img_calculation</span>
+
+#### <span id="connectedComponents">`connectedComponents`</span>
+
+```javascript
+connectedComponents(src, labels, connectivity, ltype);
+```
+
+**说明：** 连通域计算。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像，仅支持单通道|
+|labels|Mat|标签|
+|connectivity|int|连通数|
+|ltype|FCVImageType|labels的数据类型，仅支持int32|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="findHomography">`findHomography`</span>
+
+```javascript
+findHomography(srcPoints, dstPoints, int method);
+```
+
+**说明：** 二维点对最优单映射变换矩阵计算。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|srcPoints|VectorPoint2f|源点|
+|dstPoints|VectorPoint2f|目标点|
+|method|int|计算单映矩阵的方法，默认且仅支持=0|
+
+**返回值：** 返回映射变换矩阵。
+
+<br>
+
+#### <span id="matrixMul">`matrixMul`</span>
+
+```javascript
+matrixMul(src0, src1);
+```
+
+**说明：** 矩阵乘。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src0|Mat|点乘左边矩阵，支持f32c1和f64c1|
+|src1|Mat|点乘右边矩阵，支持f32c1和f64c1|
+
+**返回值：** 返回矩阵相乘的结果矩阵。
+
+<br>
+
+#### <span id="mean">`mean`</span>
+
+**直接均值计算**
+
+```javascript
+mean(src);
+```
+
+**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据）
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像Mat|
+
+**返回值：** 返回各通道的均值。
+
+<br>
+
+**指定区域均值计算**
+
+```javascript
+mean(Mat src, Rect rect);
+```
+
+**说明：** 对输入Mat的各个通道，分别求均值并返回结果（支持格式为1~4通道RGB颜色空间图像数据），仅计算指定矩形区域的像素。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像|
+|rect|Rect|计算区域，仅支持输入图像的子矩阵|
+
+**返回值：** 返回各通道的均值。
+
+<br>
+
+#### <span id="minAreaRect">`minAreaRect`</span>
+
+```javascript
+minAreaRect(pts);
+```
+
+**说明：** 计算最小外接矩形。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|pts|VectorPoint|pts|
+
+**返回值：** 返回最小外接矩形。
+
+<br>
+
+#### <span id="norm">`norm`</span>
+
+```javascript
+norm(src, norm_type);
+```
+
+**说明：** 范数计算。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图，支持1-4通道|
+|normType|NormType|范数计算类型，支持L1、L2、INF|
+
+**返回值：** 返回结果范数。
+
+<br>
