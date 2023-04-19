@@ -27,11 +27,11 @@
 
 - <a href="#ColorConvertType"> ColorConvertType </a>
 - <a href="#FlipType"> FlipType </a>
-- <a href="#add_weighted"> add_weighted </a>
-- <a href="#cvt_color"> cvt_color </a>
-- <a href="#copy_make_border"> copy_make_border </a>
+- <a href="#addWeighted"> addWeighted </a>
+- <a href="#cvtColor"> cvtColor </a>
+- <a href="#copyMakeBorder"> copyMakeBorder </a>
 - <a href="#crop"> crop </a>
-- <a href="#extract_channel"> extract_channel </a>
+- <a href="#extractChannel"> extractChannel </a>
 - <a href="#flip"> flip </a>
 - <a href="#resize"> resize </a>
 - <a href="#rotate"> rotate </a>
@@ -606,23 +606,6 @@ resize(src, dst, dsize, fx, fy, interpolation);
 
 <br>
 
-#### <span id="transpose">`transpose`</span>
-
-```js
-transpose(src, dst);
-```
-
-**说明：** 矩阵转置。
-
-|参数|类型|说明|
-|:--|:--|:--|
-|src|Mat|源图像，支持多通道，支持u8/f32|
-|dst|Mat|输出图像|
-
-**返回值：** 0：执行成功；非0：执行失败。
-
-<br>
-
 #### <span id="rotate">`rotate`</span>
 
 ```javascript
@@ -656,6 +639,23 @@ subtract(src, scalar, dst);
 |src|Mat|原图像，仅支持f32，支持多通道|
 |scalar|Scalar|各通道需要减去的值|
 |dst|Mat|目标图像|
+
+**返回值：** 0：执行成功；非0：执行失败。
+
+<br>
+
+#### <span id="transpose">`transpose`</span>
+
+```js
+transpose(src, dst);
+```
+
+**说明：** 矩阵转置。
+
+|参数|类型|说明|
+|:--|:--|:--|
+|src|Mat|源图像，支持多通道，支持u8/f32|
+|dst|Mat|输出图像|
 
 **返回值：** 0：执行成功；非0：执行失败。
 
