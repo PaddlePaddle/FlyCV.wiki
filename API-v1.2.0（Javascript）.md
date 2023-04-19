@@ -13,7 +13,7 @@
 - <a href="#BorderType"> BorderType </a>
 - <a href="#NormType"> NormType </a>
 - <a href="#RotateType"> RotateType </a>
-- <a href="#Scalar"> Scalar_ </a>
+- <a href="#Scalar"> Scalar </a>
 - <a href="#Size"> Size </a>
 - <a href="#Size2f"> Size2f </a>
 - <a href="#Point"> Point </a>
